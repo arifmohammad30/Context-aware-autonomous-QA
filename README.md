@@ -181,14 +181,3 @@ All curated artifacts are stored under `benchmarks/results/` and can be reproduc
 - **Fresh End-to-End Pipeline (`benchmarks/results/e2e_5app_p1_p2_verification_summary.json`):** Verified consecutive `URL -> Phase 1 -> Phase 2` runs across 5 diverse architectures (SauceDemo, OWASP Juice Shop, UI Testing Playground, Playwright TodoMVC, Restful Booker) plus live Phase 3 closed-loop validation on an unseen public application (`quotes.toscrape.com`, where the authentication-rejection oracle detected and 2/2-confirmed the demo site's intentional accept-any-credential login behavior).
 - **Neo4j Cross-Phase Traceability & Cross-Run Memory (`benchmarks/results/phase3_crossrun_and_hybrid_verify.json`):** Verified `100%` readback count match across all 16 Phase 1 categories, Phase 2 intents, and Phase 3 executions, plus cross-run hydration of prior confirmed defects into subsequent planning (`+0.0525` priority score boost while keeping historical records distinct from current-run reproduction).
 
----
-
-## Current Capabilities & Honest Limitations
-
-- **Supported:** SSR MPAs, hash-routed SPAs, history-API CSR SPAs (with grounded transition recovery on deep-link HTTP 404), authenticated sessions via operator-supplied credentials, blocking modals/drawers/cookie banners, client-side and API-backed validation, 22 UI testing categories, 7-level behavioral oracles, controlled 2/2 confirmation, and optional Neo4j persistence.
-- **Limitations:**
-  - Fresh Playwright browser contexts isolate client state (cookies, `localStorage`, `sessionStorage`), not external backend databases; server-mutating replays retain explicit `server_state_caveat` uncertainty rather than falsely confirming defects.
-  - CAPTCHAs, MFA, and external third-party OAuth redirects are intentionally not bypassed and are reported as `blocked` / `missing_prerequisite`.
-  - Visual verification checks DOM layout geometry (`has_horizontal_overflow`, visibility, focus ring, accessible names) rather than perceptual pixel-diff aesthetics.
-  - Multi-user concurrency and timing race conditions are outside single-session execution scope.
-  - Natural-language LLM-generated behavioral oracles (`llm_grounded_behavioral_oracle`) remain `inconclusive` in deterministic mode and require Hybrid mode for evidence-grounded LLM evaluation.
