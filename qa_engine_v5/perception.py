@@ -145,9 +145,9 @@ _PERCEPTION_JS = r"""
   if (hasVisibleOutsideOverlay('main, [role="main"]')) stableLandmarks.push('main');
   if (hasVisibleOutsideOverlay('aside, [role="complementary"], .left-sidebar, .sidebar')) stableLandmarks.push('sidebar');
   if (hasVisibleOutsideOverlay('footer, [role="contentinfo"]')) stableLandmarks.push('footer');
-  const mainRoot = document.querySelector('main, [role="main"], #main, .main-content, #inventory_container, #cart_contents_container') || document.body;
-  const mainHasForm = Array.from(mainRoot.querySelectorAll('form')).some(f => isVisible(f) && !isInsideTransientOverlay(f) && !f.closest('footer, header, nav'));
-  const mainHasTable = Array.from(mainRoot.querySelectorAll('table')).some(t => isVisible(t) && !isInsideTransientOverlay(t));
+  const mainRoot = document.querySelector('main, [role="main"], #main, .main-content, #inventory_container, #cart_contents_container') || document.body || document.documentElement;
+  const mainHasForm = mainRoot ? Array.from(mainRoot.querySelectorAll('form')).some(f => isVisible(f) && !isInsideTransientOverlay(f) && !f.closest('footer, header, nav')) : false;
+  const mainHasTable = mainRoot ? Array.from(mainRoot.querySelectorAll('table')).some(t => isVisible(t) && !isInsideTransientOverlay(t)) : false;
   if (mainHasForm) stableLandmarks.push('main_form');
   if (mainHasTable) stableLandmarks.push('main_table');
 

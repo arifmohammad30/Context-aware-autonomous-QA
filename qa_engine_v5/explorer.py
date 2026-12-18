@@ -107,9 +107,11 @@ async def _resolve_locator(page: Page, ctrl: ControlNode) -> Locator | None:
 class WorkflowExplorerV5:
     """Goal-Driven Atomic Form, Readiness-Aware & Safe-Snapshot Explorer (Phase 1 V5.1)."""
 
-    def __init__(self, config: ExplorationConfig) -> None:
+    def __init__(self, config: ExplorationConfig, progress_callback: Any | None = None) -> None:
         self.config = config
         self.budgets = config.budgets
+        self.progress_callback = progress_callback
+        self._last_frame_ts: float = 0.0
         self.llm = (
             HybridLLMClient(
                 model=config.llm_model,
@@ -699,6 +701,45 @@ class WorkflowExplorerV5:
         cands.sort(key=_score, reverse=True)
         return cands[0]
 
+    async def _emit_progress(
+        self,
+        session: BrowserSessionV5,
+        message: str,
+        t0: float,
+        *,
+        force_frame: bool = False,
+    ) -> None:
+        if self.progress_callback is None or session.page is None:
+            return
+        frame_bytes: bytes | None = None
+        now = time.perf_counter()
+        if force_frame or (now - self._last_frame_ts) >= 0.75:
+            try:
+                frame_bytes = await session.page.screenshot(type="jpeg", quality=62, timeout=2000)
+                self._last_frame_ts = now
+            except Exception:
+                frame_bytes = None
+        try:
+            self.progress_callback(
+                {
+                    "stage": "phase1_modeling",
+                    "message": message,
+                    "current_url": session.page.url,
+                    "actions_attempted": self.actions_attempted,
+                    "max_actions": self.budgets.max_actions,
+                    "templates": len(self.templates),
+                    "substates": len(self.substates),
+                    "controls": len(self.controls),
+                    "routes_visited": len(self.visited_routes),
+                    "routes_discovered": max(len(self.discovered_urls), len(self.visited_routes)),
+                    "apis": len({(e.method, e.url_pattern) for e in self.all_exchanges}),
+                    "elapsed_seconds": round(now - t0, 1),
+                    "frame_jpeg": frame_bytes,
+                }
+            )
+        except Exception:
+            pass
+
     async def run(self) -> ApplicationModelV5:
         t0 = time.perf_counter()
         session = BrowserSessionV5(self.config.target_url, headless=self.config.headless)
@@ -725,6 +766,12 @@ class WorkflowExplorerV5:
                     workflow_depth=0,
                 )
                 self.clean_snapshots[current_sub.substate_id] = await session.capture_snapshot()
+                await self._emit_progress(
+                    session,
+                    f"Loaded {current_sub.route_pattern} ({len(current_sub.control_ids)} controls discovered)",
+                    t0,
+                    force_frame=True,
+                )
                 escape_attempts = 0
 
                 while True:
@@ -746,7 +793,13 @@ class WorkflowExplorerV5:
                         and (not current_sub.has_blocking_modal or self.forms[fid].in_modal)
                     ]
                     if pending_forms:
+                        form_lbl = pending_forms[0].title or pending_forms[0].form_id
                         current_sub = await self._complete_form_atomically(session, current_sub, pending_forms[0], t0)
+                        await self._emit_progress(
+                            session,
+                            f"Completed form '{form_lbl[:40]}' -> {current_sub.route_pattern}",
+                            t0,
+                        )
                         if not current_sub.is_mutated_branch and current_sub.substate_id not in self.clean_snapshots:
                             self.clean_snapshots[current_sub.substate_id] = await session.capture_snapshot()
                         continue
@@ -803,6 +856,11 @@ class WorkflowExplorerV5:
                             )
                         )
                         current_sub = next_sub
+                        await self._emit_progress(
+                            session,
+                            f"[{self.actions_attempted}/{self.budgets.max_actions}] {nxt.action_type.value} '{nxt.label[:38]}' -> {outcome} ({current_sub.route_pattern})",
+                            t0,
+                        )
                         if not current_sub.is_mutated_branch and current_sub.substate_id not in self.clean_snapshots:
                             self.clean_snapshots[current_sub.substate_id] = await session.capture_snapshot()
                         continue
