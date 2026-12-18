@@ -1,0 +1,70 @@
+{
+  "cross_run_neo4j_memory": {
+    "run1_id": "runv5_00a7c58591ac",
+    "run1_verdicts": {
+      "validated_defect": 1
+    },
+    "run1_neo4j_p3_saved": 1,
+    "run2_id": "runv5_ec4bb5c2a4f9",
+    "hydrated_count": 1,
+    "hydrated_sample": [
+      {
+        "defect_key": "http://127.0.0.1:56136|order_submission|http_5xx:GET /api/order-500 (500)",
+        "origin": "http://127.0.0.1:56136",
+        "prior_run_id": "runv5_00a7c58591ac",
+        "functionality_name": "order_submission",
+        "testing_category": "error_handling",
+        "route": "/",
+        "title": "Verify order submission health",
+        "oracle_reason": "Server HTTP 5xx failure observed: GET /api/order-500 (500) [Confirmed 2/2 in fresh context]",
+        "fault_signature": "http_5xx:GET /api/order-500 (500)",
+        "attribution_summary": "Confirmed reproducible (2/2 in fresh browser context) on / [order_submission / error_handling] -> http_5xx:GET /api/order-500 (500)",
+        "verdict": "validated_defect",
+        "reproduced_on_confirmation": true,
+        "historical_prior_run": true,
+        "reproduced_in_current_run": false,
+        "hydrated_into_rag": true,
+        "hydration_note": "learned_30",
+        "matched_functionality_id": "fn_order"
+      }
+    ],
+    "order_score_without_memory": 0.6889,
+    "order_score_with_memory": 0.7414,
+    "score_boost_delta": 0.0525,
+    "cypher_validated_defect_readback": {
+      "validated_defects": 1,
+      "linked_executions": 1,
+      "signatures": [
+        "http_5xx:GET /api/order-500 (500)"
+      ]
+    }
+  },
+  "det_vs_hybrid_llm_oracle": {
+    "intent_title": "Completed filter add invariant preventing duplicate completion",
+    "deterministic": {
+      "verdict": "inconclusive",
+      "llm_calls": 0,
+      "reason": "Execution completed cleanly, but behavioral oracle (llm_grounded_behavioral_oracle) was inconclusive: Prose LLM behavioral oracle requires Hybrid LLM judge; retained inconclusive in deterministic mode"
+    },
+    "hybrid": {
+      "verdict": "inconclusive",
+      "llm_calls": 1,
+      "reason": "Execution completed cleanly, but behavioral oracle (llm_grounded_behavioral_oracle) was inconclusive: The observed evidence shows the todo list count remained at 1 and the sample item has a title of 'todos' with empty text. There is no positive evidence confirming the new item appeared with active sta [evidence: items_after_sample: [{\"title\": \"todos\", \"price\": \"\", \"text\": \"todos\"}]; items_after_count: 1; items_]",
+      "oracle_results": [
+        {
+          "oracle_level": "invariant",
+          "check_kind": "llm_grounded_behavioral_oracle",
+          "description": "When adding a new todo while on the completed_filter route, the new item must appear in the todos_list under the active state and must NOT automatically be marked as completed or moved to the complete",
+          "status": "inconclusive",
+          "detail": "The observed evidence shows the todo list count remained at 1 and the sample item has a title of 'todos' with empty text. There is no positive evidence confirming the new item appeared with active sta [evidence: items_after_sample: [{\"title\": \"todos\", \"price\": \"\", \"text\": \"todos\"}]; items_after_count: 1; items_]",
+          "evidence_channels_used": [
+            "dom",
+            "api",
+            "llm_judge"
+          ],
+          "llm_assisted": true
+        }
+      ]
+    }
+  }
+}

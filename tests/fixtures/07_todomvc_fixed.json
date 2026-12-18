@@ -1,0 +1,1715 @@
+{
+  "schema_version": "5.1.0",
+  "run_id": "runv5_6fd58c64174b",
+  "target_url": "https://demo.playwright.dev/todomvc/#/",
+  "mode": "hybrid",
+  "auth_scope": "anonymous",
+  "started_at": "2026-12-17T21:09:32.848585+00:00",
+  "finished_at": "2026-12-17T21:09:32.848510+00:00",
+  "duration_seconds": 20.01,
+  "llm_requests": 1,
+  "llm_invocations": [
+    {
+      "invocation_id": "llm_708f5e49f4b4",
+      "purpose": "post_crawl_semantic_synthesis",
+      "provider": "openrouter",
+      "model": "z-ai/glm-5.3:free",
+      "key_slot": 1,
+      "duration_ms": 15756.98,
+      "status": "succeeded",
+      "accepted": true,
+      "changes_applied": [
+        "domain->todomvc_todo_app",
+        "summary_refined",
+        "func:fn_fa2ffc5a3576->manage_todo_list",
+        "func:fn_7c570bd8cd29->filter_active_todos",
+        "func:fn_28a77abbb2b1->filter_completed_todos",
+        "workflow:wf_8b413650f2a8->add_new_todo",
+        "workflow:wf_5250963aba4b->switch_filters_and_add_todo"
+      ],
+      "rejected_reason": null,
+      "error_message": null
+    }
+  ],
+  "termination_reason": "exhausted_frontier",
+  "architecture": "spa_hash",
+  "domain": "todomvc_todo_app",
+  "summary": "A React-based TodoMVC single-page application for adding todo items and filtering them by all, active, and completed status.",
+  "templates": [
+    {
+      "template_id": "tpl_9f9bb7b4c22c",
+      "route_pattern": "/#/",
+      "representative_url": "https://demo.playwright.dev/todomvc/#/",
+      "title": "React • TodoMVC",
+      "primary_heading": "todos",
+      "landmark_signature": "0abdadc01fdd",
+      "auth_state": "unknown",
+      "headings": [
+        "todos"
+      ],
+      "heading_regions": [
+        {
+          "text": "todos",
+          "tag": "h1",
+          "region": "header_brand"
+        }
+      ],
+      "repeat_groups_capped": {},
+      "card_schemas": [],
+      "table_schemas": [],
+      "visit_count": 3
+    },
+    {
+      "template_id": "tpl_8a169afabe53",
+      "route_pattern": "/#/active",
+      "representative_url": "https://demo.playwright.dev/todomvc/#/active",
+      "title": "React • TodoMVC",
+      "primary_heading": "Active",
+      "landmark_signature": "0abdadc01fdd",
+      "auth_state": "unknown",
+      "headings": [
+        "Active"
+      ],
+      "heading_regions": [
+        {
+          "text": "todos",
+          "tag": "h1",
+          "region": "header_brand"
+        }
+      ],
+      "repeat_groups_capped": {},
+      "card_schemas": [],
+      "table_schemas": [],
+      "visit_count": 1
+    },
+    {
+      "template_id": "tpl_345248db51fb",
+      "route_pattern": "/#/completed",
+      "representative_url": "https://demo.playwright.dev/todomvc/#/completed",
+      "title": "React • TodoMVC",
+      "primary_heading": "Completed",
+      "landmark_signature": "0abdadc01fdd",
+      "auth_state": "unknown",
+      "headings": [
+        "Completed"
+      ],
+      "heading_regions": [
+        {
+          "text": "todos",
+          "tag": "h1",
+          "region": "header_brand"
+        }
+      ],
+      "repeat_groups_capped": {},
+      "card_schemas": [],
+      "table_schemas": [],
+      "visit_count": 2
+    }
+  ],
+  "substates": [
+    {
+      "substate_id": "sub_ead25d3c34a5",
+      "template_id": "tpl_9f9bb7b4c22c",
+      "route_pattern": "/#/",
+      "representative_url": "https://demo.playwright.dev/todomvc/#/",
+      "auth_state": "unknown",
+      "active_modal_title": null,
+      "active_overlay_kind": null,
+      "has_blocking_modal": false,
+      "selected_tabs": [],
+      "alert_messages": [],
+      "api_status_bucket": "none",
+      "control_ids": [
+        "ctl_6afb734daa4a",
+        "ctl_81a55761cc70",
+        "ctl_13fcb473bf49",
+        "ctl_1f98ec2ad01e"
+      ],
+      "form_ids": [],
+      "snapshot_storage": null,
+      "is_mutated_branch": false,
+      "depth": 0,
+      "structural_depth": 0,
+      "workflow_depth": 0
+    },
+    {
+      "substate_id": "sub_118a43b87178",
+      "template_id": "tpl_8a169afabe53",
+      "route_pattern": "/#/active",
+      "representative_url": "https://demo.playwright.dev/todomvc/#/active",
+      "auth_state": "unknown",
+      "active_modal_title": null,
+      "active_overlay_kind": null,
+      "has_blocking_modal": false,
+      "selected_tabs": [],
+      "alert_messages": [],
+      "api_status_bucket": "none",
+      "control_ids": [
+        "ctl_e108654b4e71",
+        "ctl_46ac1e41f8a8",
+        "ctl_b490927aa222",
+        "ctl_a4295466f1cd",
+        "ctl_cb79e3e2ff8d",
+        "ctl_f0271dd47baf",
+        "ctl_144f57ca2894"
+      ],
+      "form_ids": [],
+      "snapshot_storage": null,
+      "is_mutated_branch": false,
+      "depth": 1,
+      "structural_depth": 1,
+      "workflow_depth": 0
+    },
+    {
+      "substate_id": "sub_adc9c5831409",
+      "template_id": "tpl_345248db51fb",
+      "route_pattern": "/#/completed",
+      "representative_url": "https://demo.playwright.dev/todomvc/#/completed",
+      "auth_state": "unknown",
+      "active_modal_title": null,
+      "active_overlay_kind": null,
+      "has_blocking_modal": false,
+      "selected_tabs": [],
+      "alert_messages": [],
+      "api_status_bucket": "none",
+      "control_ids": [
+        "ctl_50429559c375",
+        "ctl_d012b56317da",
+        "ctl_462dd4aa2d61",
+        "ctl_69450d8728cb",
+        "ctl_c1684646e09d",
+        "ctl_f4122f801bd1",
+        "ctl_7fbabc3bb198"
+      ],
+      "form_ids": [],
+      "snapshot_storage": null,
+      "is_mutated_branch": false,
+      "depth": 2,
+      "structural_depth": 2,
+      "workflow_depth": 0
+    }
+  ],
+  "controls": [
+    {
+      "control_id": "ctl_6afb734daa4a",
+      "canonical_key": "/#/|main|click|link|real todomvc app.",
+      "label": "real TodoMVC app.",
+      "role": "link",
+      "tag": "a",
+      "action_type": "click",
+      "region": "main",
+      "form_id": null,
+      "container_signature": null,
+      "repeat_group_key": null,
+      "repeat_index": 0,
+      "input_type": null,
+      "required": false,
+      "constraints": {},
+      "href": "https://todomvc.com/",
+      "mutation_risk": "read_only",
+      "obstructed_by_modal": false,
+      "readiness_status": "blocked_policy",
+      "overlay_kind": null,
+      "interception_detail": null,
+      "phase2_opportunity": false,
+      "authorized": false,
+      "block_reason": "external_origin",
+      "locators": [
+        {
+          "strategy": "aria",
+          "value": "link:real TodoMVC app.",
+          "role": "link",
+          "name": "real TodoMVC app.",
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "href",
+          "value": "https://todomvc.com/",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "css",
+          "value": "html > body > div > a",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        }
+      ],
+      "attempts": 0,
+      "executed": false,
+      "last_outcome": null,
+      "last_duration_ms": 0.0
+    },
+    {
+      "control_id": "ctl_81a55761cc70",
+      "canonical_key": "/#/|header|fill|textbox|what needs to be done?",
+      "label": "What needs to be done?",
+      "role": "textbox",
+      "tag": "input",
+      "action_type": "fill",
+      "region": "header",
+      "form_id": null,
+      "container_signature": null,
+      "repeat_group_key": null,
+      "repeat_index": 0,
+      "input_type": "text",
+      "required": false,
+      "constraints": {},
+      "href": null,
+      "mutation_risk": "read_only",
+      "obstructed_by_modal": false,
+      "readiness_status": "actionable",
+      "overlay_kind": null,
+      "interception_detail": null,
+      "phase2_opportunity": false,
+      "authorized": true,
+      "block_reason": null,
+      "locators": [
+        {
+          "strategy": "aria",
+          "value": "textbox:What needs to be done?",
+          "role": "textbox",
+          "name": "What needs to be done?",
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "css",
+          "value": "html > body > section > div > header > input",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        }
+      ],
+      "attempts": 1,
+      "executed": true,
+      "last_outcome": "succeeded",
+      "last_duration_ms": 344.84
+    },
+    {
+      "control_id": "ctl_13fcb473bf49",
+      "canonical_key": "/#/|footer|click|link|remo h. jansen",
+      "label": "Remo H. Jansen",
+      "role": "link",
+      "tag": "a",
+      "action_type": "click",
+      "region": "footer",
+      "form_id": null,
+      "container_signature": null,
+      "repeat_group_key": null,
+      "repeat_index": 0,
+      "input_type": null,
+      "required": false,
+      "constraints": {},
+      "href": "http://github.com/remojansen/",
+      "mutation_risk": "read_only",
+      "obstructed_by_modal": false,
+      "readiness_status": "blocked_policy",
+      "overlay_kind": null,
+      "interception_detail": null,
+      "phase2_opportunity": false,
+      "authorized": false,
+      "block_reason": "external_origin",
+      "locators": [
+        {
+          "strategy": "aria",
+          "value": "link:Remo H. Jansen",
+          "role": "link",
+          "name": "Remo H. Jansen",
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "href",
+          "value": "http://github.com/remojansen/",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "css",
+          "value": "html > body > footer > p:nth-of-type(2) > a",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        }
+      ],
+      "attempts": 0,
+      "executed": false,
+      "last_outcome": null,
+      "last_duration_ms": 0.0
+    },
+    {
+      "control_id": "ctl_1f98ec2ad01e",
+      "canonical_key": "/#/|footer|click|link|todomvc",
+      "label": "TodoMVC",
+      "role": "link",
+      "tag": "a",
+      "action_type": "click",
+      "region": "footer",
+      "form_id": null,
+      "container_signature": null,
+      "repeat_group_key": null,
+      "repeat_index": 0,
+      "input_type": null,
+      "required": false,
+      "constraints": {},
+      "href": "http://todomvc.com",
+      "mutation_risk": "read_only",
+      "obstructed_by_modal": false,
+      "readiness_status": "blocked_policy",
+      "overlay_kind": null,
+      "interception_detail": null,
+      "phase2_opportunity": false,
+      "authorized": false,
+      "block_reason": "external_origin",
+      "locators": [
+        {
+          "strategy": "aria",
+          "value": "link:TodoMVC",
+          "role": "link",
+          "name": "TodoMVC",
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "href",
+          "value": "http://todomvc.com",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "css",
+          "value": "html > body > footer > p:nth-of-type(3) > a",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        }
+      ],
+      "attempts": 0,
+      "executed": false,
+      "last_outcome": null,
+      "last_duration_ms": 0.0
+    },
+    {
+      "control_id": "ctl_e108654b4e71",
+      "canonical_key": "/#/active|main|click|link|real todomvc app.",
+      "label": "real TodoMVC app.",
+      "role": "link",
+      "tag": "a",
+      "action_type": "click",
+      "region": "main",
+      "form_id": null,
+      "container_signature": null,
+      "repeat_group_key": null,
+      "repeat_index": 0,
+      "input_type": null,
+      "required": false,
+      "constraints": {},
+      "href": "https://todomvc.com/",
+      "mutation_risk": "read_only",
+      "obstructed_by_modal": false,
+      "readiness_status": "blocked_policy",
+      "overlay_kind": null,
+      "interception_detail": null,
+      "phase2_opportunity": false,
+      "authorized": false,
+      "block_reason": "external_origin",
+      "locators": [
+        {
+          "strategy": "aria",
+          "value": "link:real TodoMVC app.",
+          "role": "link",
+          "name": "real TodoMVC app.",
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "href",
+          "value": "https://todomvc.com/",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "css",
+          "value": "html > body > div > a",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        }
+      ],
+      "attempts": 0,
+      "executed": false,
+      "last_outcome": null,
+      "last_duration_ms": 0.0
+    },
+    {
+      "control_id": "ctl_46ac1e41f8a8",
+      "canonical_key": "/#/active|header|fill|textbox|what needs to be done?",
+      "label": "What needs to be done?",
+      "role": "textbox",
+      "tag": "input",
+      "action_type": "fill",
+      "region": "header",
+      "form_id": null,
+      "container_signature": null,
+      "repeat_group_key": null,
+      "repeat_index": 0,
+      "input_type": "text",
+      "required": false,
+      "constraints": {},
+      "href": null,
+      "mutation_risk": "read_only",
+      "obstructed_by_modal": false,
+      "readiness_status": "actionable",
+      "overlay_kind": null,
+      "interception_detail": null,
+      "phase2_opportunity": false,
+      "authorized": true,
+      "block_reason": null,
+      "locators": [
+        {
+          "strategy": "aria",
+          "value": "textbox:What needs to be done?",
+          "role": "textbox",
+          "name": "What needs to be done?",
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "css",
+          "value": "html > body > section > div > header > input",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        }
+      ],
+      "attempts": 0,
+      "executed": false,
+      "last_outcome": null,
+      "last_duration_ms": 0.0
+    },
+    {
+      "control_id": "ctl_b490927aa222",
+      "canonical_key": "/#/active|footer|click|link|all",
+      "label": "All",
+      "role": "link",
+      "tag": "a",
+      "action_type": "click",
+      "region": "footer",
+      "form_id": null,
+      "container_signature": null,
+      "repeat_group_key": "ul.filters>li",
+      "repeat_index": 0,
+      "input_type": null,
+      "required": false,
+      "constraints": {},
+      "href": "https://demo.playwright.dev/todomvc/#/",
+      "mutation_risk": "read_only",
+      "obstructed_by_modal": false,
+      "readiness_status": "actionable",
+      "overlay_kind": null,
+      "interception_detail": null,
+      "phase2_opportunity": false,
+      "authorized": true,
+      "block_reason": null,
+      "locators": [
+        {
+          "strategy": "aria",
+          "value": "link:All",
+          "role": "link",
+          "name": "All",
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "href",
+          "value": "#/",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "css",
+          "value": "section > div > footer > ul > li:nth-of-type(1) > a",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        }
+      ],
+      "attempts": 0,
+      "executed": false,
+      "last_outcome": null,
+      "last_duration_ms": 0.0
+    },
+    {
+      "control_id": "ctl_a4295466f1cd",
+      "canonical_key": "/#/active|footer|click|link|active",
+      "label": "Active",
+      "role": "link",
+      "tag": "a",
+      "action_type": "click",
+      "region": "footer",
+      "form_id": null,
+      "container_signature": null,
+      "repeat_group_key": "ul.filters>li",
+      "repeat_index": 1,
+      "input_type": null,
+      "required": false,
+      "constraints": {},
+      "href": "https://demo.playwright.dev/todomvc/#/active",
+      "mutation_risk": "read_only",
+      "obstructed_by_modal": false,
+      "readiness_status": "actionable",
+      "overlay_kind": null,
+      "interception_detail": null,
+      "phase2_opportunity": false,
+      "authorized": true,
+      "block_reason": null,
+      "locators": [
+        {
+          "strategy": "aria",
+          "value": "link:Active",
+          "role": "link",
+          "name": "Active",
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "href",
+          "value": "#/active",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "css",
+          "value": "section > div > footer > ul > li:nth-of-type(2) > a",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        }
+      ],
+      "attempts": 0,
+      "executed": false,
+      "last_outcome": null,
+      "last_duration_ms": 0.0
+    },
+    {
+      "control_id": "ctl_cb79e3e2ff8d",
+      "canonical_key": "/#/active|footer|click|link|completed",
+      "label": "Completed",
+      "role": "link",
+      "tag": "a",
+      "action_type": "click",
+      "region": "footer",
+      "form_id": null,
+      "container_signature": null,
+      "repeat_group_key": "ul.filters>li",
+      "repeat_index": 2,
+      "input_type": null,
+      "required": false,
+      "constraints": {},
+      "href": "https://demo.playwright.dev/todomvc/#/completed",
+      "mutation_risk": "read_only",
+      "obstructed_by_modal": false,
+      "readiness_status": "actionable",
+      "overlay_kind": null,
+      "interception_detail": null,
+      "phase2_opportunity": false,
+      "authorized": true,
+      "block_reason": null,
+      "locators": [
+        {
+          "strategy": "aria",
+          "value": "link:Completed",
+          "role": "link",
+          "name": "Completed",
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "href",
+          "value": "#/completed",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "css",
+          "value": "section > div > footer > ul > li:nth-of-type(3) > a",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        }
+      ],
+      "attempts": 1,
+      "executed": true,
+      "last_outcome": "succeeded",
+      "last_duration_ms": 379.65
+    },
+    {
+      "control_id": "ctl_f0271dd47baf",
+      "canonical_key": "/#/active|footer|click|link|remo h. jansen",
+      "label": "Remo H. Jansen",
+      "role": "link",
+      "tag": "a",
+      "action_type": "click",
+      "region": "footer",
+      "form_id": null,
+      "container_signature": null,
+      "repeat_group_key": null,
+      "repeat_index": 0,
+      "input_type": null,
+      "required": false,
+      "constraints": {},
+      "href": "http://github.com/remojansen/",
+      "mutation_risk": "read_only",
+      "obstructed_by_modal": false,
+      "readiness_status": "blocked_policy",
+      "overlay_kind": null,
+      "interception_detail": null,
+      "phase2_opportunity": false,
+      "authorized": false,
+      "block_reason": "external_origin",
+      "locators": [
+        {
+          "strategy": "aria",
+          "value": "link:Remo H. Jansen",
+          "role": "link",
+          "name": "Remo H. Jansen",
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "href",
+          "value": "http://github.com/remojansen/",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "css",
+          "value": "html > body > footer > p:nth-of-type(2) > a",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        }
+      ],
+      "attempts": 0,
+      "executed": false,
+      "last_outcome": null,
+      "last_duration_ms": 0.0
+    },
+    {
+      "control_id": "ctl_144f57ca2894",
+      "canonical_key": "/#/active|footer|click|link|todomvc",
+      "label": "TodoMVC",
+      "role": "link",
+      "tag": "a",
+      "action_type": "click",
+      "region": "footer",
+      "form_id": null,
+      "container_signature": null,
+      "repeat_group_key": null,
+      "repeat_index": 0,
+      "input_type": null,
+      "required": false,
+      "constraints": {},
+      "href": "http://todomvc.com",
+      "mutation_risk": "read_only",
+      "obstructed_by_modal": false,
+      "readiness_status": "blocked_policy",
+      "overlay_kind": null,
+      "interception_detail": null,
+      "phase2_opportunity": false,
+      "authorized": false,
+      "block_reason": "external_origin",
+      "locators": [
+        {
+          "strategy": "aria",
+          "value": "link:TodoMVC",
+          "role": "link",
+          "name": "TodoMVC",
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "href",
+          "value": "http://todomvc.com",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "css",
+          "value": "html > body > footer > p:nth-of-type(3) > a",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        }
+      ],
+      "attempts": 0,
+      "executed": false,
+      "last_outcome": null,
+      "last_duration_ms": 0.0
+    },
+    {
+      "control_id": "ctl_50429559c375",
+      "canonical_key": "/#/completed|main|click|link|real todomvc app.",
+      "label": "real TodoMVC app.",
+      "role": "link",
+      "tag": "a",
+      "action_type": "click",
+      "region": "main",
+      "form_id": null,
+      "container_signature": null,
+      "repeat_group_key": null,
+      "repeat_index": 0,
+      "input_type": null,
+      "required": false,
+      "constraints": {},
+      "href": "https://todomvc.com/",
+      "mutation_risk": "read_only",
+      "obstructed_by_modal": false,
+      "readiness_status": "blocked_policy",
+      "overlay_kind": null,
+      "interception_detail": null,
+      "phase2_opportunity": false,
+      "authorized": false,
+      "block_reason": "external_origin",
+      "locators": [
+        {
+          "strategy": "aria",
+          "value": "link:real TodoMVC app.",
+          "role": "link",
+          "name": "real TodoMVC app.",
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "href",
+          "value": "https://todomvc.com/",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "css",
+          "value": "html > body > div > a",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        }
+      ],
+      "attempts": 0,
+      "executed": false,
+      "last_outcome": null,
+      "last_duration_ms": 0.0
+    },
+    {
+      "control_id": "ctl_d012b56317da",
+      "canonical_key": "/#/completed|header|fill|textbox|what needs to be done?",
+      "label": "What needs to be done?",
+      "role": "textbox",
+      "tag": "input",
+      "action_type": "fill",
+      "region": "header",
+      "form_id": null,
+      "container_signature": null,
+      "repeat_group_key": null,
+      "repeat_index": 0,
+      "input_type": "text",
+      "required": false,
+      "constraints": {},
+      "href": null,
+      "mutation_risk": "read_only",
+      "obstructed_by_modal": false,
+      "readiness_status": "actionable",
+      "overlay_kind": null,
+      "interception_detail": null,
+      "phase2_opportunity": false,
+      "authorized": true,
+      "block_reason": null,
+      "locators": [
+        {
+          "strategy": "aria",
+          "value": "textbox:What needs to be done?",
+          "role": "textbox",
+          "name": "What needs to be done?",
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "css",
+          "value": "html > body > section > div > header > input",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        }
+      ],
+      "attempts": 1,
+      "executed": true,
+      "last_outcome": "succeeded",
+      "last_duration_ms": 311.75
+    },
+    {
+      "control_id": "ctl_462dd4aa2d61",
+      "canonical_key": "/#/completed|footer|click|link|all",
+      "label": "All",
+      "role": "link",
+      "tag": "a",
+      "action_type": "click",
+      "region": "footer",
+      "form_id": null,
+      "container_signature": null,
+      "repeat_group_key": "ul.filters>li",
+      "repeat_index": 0,
+      "input_type": null,
+      "required": false,
+      "constraints": {},
+      "href": "https://demo.playwright.dev/todomvc/#/",
+      "mutation_risk": "read_only",
+      "obstructed_by_modal": false,
+      "readiness_status": "actionable",
+      "overlay_kind": null,
+      "interception_detail": null,
+      "phase2_opportunity": false,
+      "authorized": true,
+      "block_reason": null,
+      "locators": [
+        {
+          "strategy": "aria",
+          "value": "link:All",
+          "role": "link",
+          "name": "All",
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "href",
+          "value": "#/",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "css",
+          "value": "section > div > footer > ul > li:nth-of-type(1) > a",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        }
+      ],
+      "attempts": 1,
+      "executed": true,
+      "last_outcome": "succeeded",
+      "last_duration_ms": 353.74
+    },
+    {
+      "control_id": "ctl_69450d8728cb",
+      "canonical_key": "/#/completed|footer|click|link|active",
+      "label": "Active",
+      "role": "link",
+      "tag": "a",
+      "action_type": "click",
+      "region": "footer",
+      "form_id": null,
+      "container_signature": null,
+      "repeat_group_key": "ul.filters>li",
+      "repeat_index": 1,
+      "input_type": null,
+      "required": false,
+      "constraints": {},
+      "href": "https://demo.playwright.dev/todomvc/#/active",
+      "mutation_risk": "read_only",
+      "obstructed_by_modal": false,
+      "readiness_status": "actionable",
+      "overlay_kind": null,
+      "interception_detail": null,
+      "phase2_opportunity": false,
+      "authorized": true,
+      "block_reason": null,
+      "locators": [
+        {
+          "strategy": "aria",
+          "value": "link:Active",
+          "role": "link",
+          "name": "Active",
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "href",
+          "value": "#/active",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "css",
+          "value": "section > div > footer > ul > li:nth-of-type(2) > a",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        }
+      ],
+      "attempts": 0,
+      "executed": false,
+      "last_outcome": null,
+      "last_duration_ms": 0.0
+    },
+    {
+      "control_id": "ctl_c1684646e09d",
+      "canonical_key": "/#/completed|footer|click|link|completed",
+      "label": "Completed",
+      "role": "link",
+      "tag": "a",
+      "action_type": "click",
+      "region": "footer",
+      "form_id": null,
+      "container_signature": null,
+      "repeat_group_key": "ul.filters>li",
+      "repeat_index": 2,
+      "input_type": null,
+      "required": false,
+      "constraints": {},
+      "href": "https://demo.playwright.dev/todomvc/#/completed",
+      "mutation_risk": "read_only",
+      "obstructed_by_modal": false,
+      "readiness_status": "actionable",
+      "overlay_kind": null,
+      "interception_detail": null,
+      "phase2_opportunity": false,
+      "authorized": true,
+      "block_reason": null,
+      "locators": [
+        {
+          "strategy": "aria",
+          "value": "link:Completed",
+          "role": "link",
+          "name": "Completed",
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "href",
+          "value": "#/completed",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "css",
+          "value": "section > div > footer > ul > li:nth-of-type(3) > a",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        }
+      ],
+      "attempts": 0,
+      "executed": false,
+      "last_outcome": null,
+      "last_duration_ms": 0.0
+    },
+    {
+      "control_id": "ctl_f4122f801bd1",
+      "canonical_key": "/#/completed|footer|click|link|remo h. jansen",
+      "label": "Remo H. Jansen",
+      "role": "link",
+      "tag": "a",
+      "action_type": "click",
+      "region": "footer",
+      "form_id": null,
+      "container_signature": null,
+      "repeat_group_key": null,
+      "repeat_index": 0,
+      "input_type": null,
+      "required": false,
+      "constraints": {},
+      "href": "http://github.com/remojansen/",
+      "mutation_risk": "read_only",
+      "obstructed_by_modal": false,
+      "readiness_status": "blocked_policy",
+      "overlay_kind": null,
+      "interception_detail": null,
+      "phase2_opportunity": false,
+      "authorized": false,
+      "block_reason": "external_origin",
+      "locators": [
+        {
+          "strategy": "aria",
+          "value": "link:Remo H. Jansen",
+          "role": "link",
+          "name": "Remo H. Jansen",
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "href",
+          "value": "http://github.com/remojansen/",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "css",
+          "value": "html > body > footer > p:nth-of-type(2) > a",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        }
+      ],
+      "attempts": 0,
+      "executed": false,
+      "last_outcome": null,
+      "last_duration_ms": 0.0
+    },
+    {
+      "control_id": "ctl_7fbabc3bb198",
+      "canonical_key": "/#/completed|footer|click|link|todomvc",
+      "label": "TodoMVC",
+      "role": "link",
+      "tag": "a",
+      "action_type": "click",
+      "region": "footer",
+      "form_id": null,
+      "container_signature": null,
+      "repeat_group_key": null,
+      "repeat_index": 0,
+      "input_type": null,
+      "required": false,
+      "constraints": {},
+      "href": "http://todomvc.com",
+      "mutation_risk": "read_only",
+      "obstructed_by_modal": false,
+      "readiness_status": "blocked_policy",
+      "overlay_kind": null,
+      "interception_detail": null,
+      "phase2_opportunity": false,
+      "authorized": false,
+      "block_reason": "external_origin",
+      "locators": [
+        {
+          "strategy": "aria",
+          "value": "link:TodoMVC",
+          "role": "link",
+          "name": "TodoMVC",
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "href",
+          "value": "http://todomvc.com",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        },
+        {
+          "strategy": "css",
+          "value": "html > body > footer > p:nth-of-type(3) > a",
+          "role": null,
+          "name": null,
+          "frame_url": null,
+          "in_shadow_dom": false
+        }
+      ],
+      "attempts": 0,
+      "executed": false,
+      "last_outcome": null,
+      "last_duration_ms": 0.0
+    }
+  ],
+  "forms": [],
+  "transitions": [
+    {
+      "transition_id": "trn_5c955d346861",
+      "from_substate_id": "sub_ead25d3c34a5",
+      "to_substate_id": "sub_ead25d3c34a5",
+      "control_id": "ctl_81a55761cc70",
+      "control_label": "What needs to be done?",
+      "action_type": "fill",
+      "input_payload": {},
+      "api_exchanges": [],
+      "dialogs_observed": [],
+      "console_errors": [],
+      "dom_alerts_after": [],
+      "outcome": "same_state_effect",
+      "failure_reason": null,
+      "is_mutating": false,
+      "workflow_step": false,
+      "duration_ms": 344.84
+    },
+    {
+      "transition_id": "trn_40d00c0358e0",
+      "from_substate_id": "sub_118a43b87178",
+      "to_substate_id": "sub_adc9c5831409",
+      "control_id": "ctl_cb79e3e2ff8d",
+      "control_label": "Completed",
+      "action_type": "click",
+      "input_payload": {},
+      "api_exchanges": [],
+      "dialogs_observed": [],
+      "console_errors": [],
+      "dom_alerts_after": [],
+      "outcome": "template_changed",
+      "failure_reason": null,
+      "is_mutating": false,
+      "workflow_step": false,
+      "duration_ms": 379.65
+    },
+    {
+      "transition_id": "trn_4a9b7661888b",
+      "from_substate_id": "sub_adc9c5831409",
+      "to_substate_id": "sub_adc9c5831409",
+      "control_id": "ctl_d012b56317da",
+      "control_label": "What needs to be done?",
+      "action_type": "fill",
+      "input_payload": {},
+      "api_exchanges": [],
+      "dialogs_observed": [],
+      "console_errors": [],
+      "dom_alerts_after": [],
+      "outcome": "same_state_effect",
+      "failure_reason": null,
+      "is_mutating": false,
+      "workflow_step": false,
+      "duration_ms": 311.75
+    },
+    {
+      "transition_id": "trn_1674de810080",
+      "from_substate_id": "sub_adc9c5831409",
+      "to_substate_id": "sub_ead25d3c34a5",
+      "control_id": "ctl_462dd4aa2d61",
+      "control_label": "All",
+      "action_type": "click",
+      "input_payload": {},
+      "api_exchanges": [],
+      "dialogs_observed": [],
+      "console_errors": [],
+      "dom_alerts_after": [],
+      "outcome": "template_changed",
+      "failure_reason": null,
+      "is_mutating": false,
+      "workflow_step": false,
+      "duration_ms": 353.74
+    }
+  ],
+  "api_endpoints": [],
+  "entities": [],
+  "entity_relationships": [],
+  "business_rules": [],
+  "functionalities": [
+    {
+      "functionality_id": "fn_fa2ffc5a3576",
+      "name": "manage_todo_list",
+      "category": "interactive",
+      "description": "Interactive functionality on /#/ (1 substate(s), 1 main control(s), 0 API(s)).",
+      "route_patterns": [
+        "/#/"
+      ],
+      "substate_ids": [
+        "sub_ead25d3c34a5"
+      ],
+      "control_ids": [
+        "ctl_6afb734daa4a"
+      ],
+      "operations": [
+        "click"
+      ],
+      "preconditions": [],
+      "observable_outcomes": [
+        "same_state_effect"
+      ],
+      "api_endpoints": [],
+      "entity_names": [],
+      "evidence_refs": [
+        "tpl_9f9bb7b4c22c",
+        "trn_5c955d346861"
+      ],
+      "status": "demonstrated",
+      "knowledge_status": "observed",
+      "confidence": 0.9
+    },
+    {
+      "functionality_id": "fn_7c570bd8cd29",
+      "name": "filter_active_todos",
+      "category": "interactive",
+      "description": "Interactive functionality on /#/active (1 substate(s), 1 main control(s), 0 API(s)).",
+      "route_patterns": [
+        "/#/active"
+      ],
+      "substate_ids": [
+        "sub_118a43b87178"
+      ],
+      "control_ids": [
+        "ctl_e108654b4e71"
+      ],
+      "operations": [
+        "click"
+      ],
+      "preconditions": [],
+      "observable_outcomes": [
+        "template_changed"
+      ],
+      "api_endpoints": [],
+      "entity_names": [],
+      "evidence_refs": [
+        "tpl_8a169afabe53",
+        "trn_40d00c0358e0"
+      ],
+      "status": "demonstrated",
+      "knowledge_status": "observed",
+      "confidence": 0.9
+    },
+    {
+      "functionality_id": "fn_28a77abbb2b1",
+      "name": "filter_completed_todos",
+      "category": "interactive",
+      "description": "Interactive functionality on /#/completed (1 substate(s), 1 main control(s), 0 API(s)).",
+      "route_patterns": [
+        "/#/completed"
+      ],
+      "substate_ids": [
+        "sub_adc9c5831409"
+      ],
+      "control_ids": [
+        "ctl_50429559c375"
+      ],
+      "operations": [
+        "click"
+      ],
+      "preconditions": [],
+      "observable_outcomes": [
+        "same_state_effect",
+        "template_changed"
+      ],
+      "api_endpoints": [],
+      "entity_names": [],
+      "evidence_refs": [
+        "tpl_345248db51fb",
+        "trn_4a9b7661888b",
+        "trn_1674de810080"
+      ],
+      "status": "demonstrated",
+      "knowledge_status": "observed",
+      "confidence": 0.9
+    }
+  ],
+  "workflows": [
+    {
+      "workflow_id": "wf_8b413650f2a8",
+      "name": "add_new_todo",
+      "goal": "Interactive Flow on /#/",
+      "description": "1-step workflow across /#/",
+      "status": "completed",
+      "preconditions": [],
+      "completion_condition": "Reached /#/ (same_state_effect)",
+      "entities_involved": [],
+      "step_transition_ids": [
+        "trn_5c955d346861"
+      ],
+      "step_summaries": [
+        "fill 'What needs to be done?'"
+      ],
+      "route_sequence": [
+        "/#/"
+      ],
+      "apis_invoked": [],
+      "evidence_refs": [
+        "trn_5c955d346861"
+      ],
+      "contains_mutation": false,
+      "completed": true
+    },
+    {
+      "workflow_id": "wf_5250963aba4b",
+      "name": "switch_filters_and_add_todo",
+      "goal": "Navigation Flow: /#/active -> /#/",
+      "description": "3-step workflow across /#/active, /#/completed, /#/",
+      "status": "completed",
+      "preconditions": [],
+      "completion_condition": "Reached /#/ (template_changed)",
+      "entities_involved": [],
+      "step_transition_ids": [
+        "trn_40d00c0358e0",
+        "trn_4a9b7661888b",
+        "trn_1674de810080"
+      ],
+      "step_summaries": [
+        "click 'Completed'",
+        "fill 'What needs to be done?'",
+        "click 'All'"
+      ],
+      "route_sequence": [
+        "/#/active",
+        "/#/completed",
+        "/#/"
+      ],
+      "apis_invoked": [],
+      "evidence_refs": [
+        "trn_40d00c0358e0",
+        "trn_4a9b7661888b",
+        "trn_1674de810080"
+      ],
+      "contains_mutation": false,
+      "completed": true
+    }
+  ],
+  "risk_indicators": [],
+  "non_functional_observations": [
+    {
+      "obs_id": "nfr_d05265b5bac5",
+      "category": "performance",
+      "metric_name": "mean_interaction_latency_ms",
+      "value": "347.5ms (max 379.6ms)",
+      "route_pattern": "*",
+      "detail": "Measured across 4 recorded transitions",
+      "evidence_refs": []
+    },
+    {
+      "obs_id": "nfr_42e3b5bbb236",
+      "category": "reliability",
+      "metric_name": "action_execution_success_rate",
+      "value": "100.0% (4/4)",
+      "route_pattern": "*",
+      "detail": "Proportion of attempted browser interactions that completed without timeout or error",
+      "evidence_refs": []
+    },
+    {
+      "obs_id": "nfr_8930bad723d6",
+      "category": "accessibility",
+      "metric_name": "generic_or_missing_label_controls",
+      "value": "0/18 (0.0%)",
+      "route_pattern": "*",
+      "detail": "Controls falling back to generic role name due to missing aria-label/label/text",
+      "evidence_refs": []
+    }
+  ],
+  "coverage_boundaries": [
+    {
+      "boundary_id": "bnd_69b2364df9a0",
+      "kind": "external_link",
+      "route_pattern": "/#/",
+      "detail": "Blocked external link: https://todomvc.com/"
+    },
+    {
+      "boundary_id": "bnd_17dfef5f90cd",
+      "kind": "external_link",
+      "route_pattern": "/#/",
+      "detail": "Blocked external link: http://github.com/remojansen/"
+    },
+    {
+      "boundary_id": "bnd_8a3cadc1244b",
+      "kind": "external_link",
+      "route_pattern": "/#/",
+      "detail": "Blocked external link: http://todomvc.com"
+    },
+    {
+      "boundary_id": "bnd_f2e9e04a6135",
+      "kind": "external_link",
+      "route_pattern": "/#/active",
+      "detail": "Blocked external link: https://todomvc.com/"
+    },
+    {
+      "boundary_id": "bnd_1c67ef5184de",
+      "kind": "external_link",
+      "route_pattern": "/#/active",
+      "detail": "Blocked external link: http://github.com/remojansen/"
+    },
+    {
+      "boundary_id": "bnd_7ae6f07436fd",
+      "kind": "external_link",
+      "route_pattern": "/#/active",
+      "detail": "Blocked external link: http://todomvc.com"
+    },
+    {
+      "boundary_id": "bnd_2e35061a9457",
+      "kind": "external_link",
+      "route_pattern": "/#/completed",
+      "detail": "Blocked external link: https://todomvc.com/"
+    },
+    {
+      "boundary_id": "bnd_6cf6f0e9adf6",
+      "kind": "external_link",
+      "route_pattern": "/#/completed",
+      "detail": "Blocked external link: http://github.com/remojansen/"
+    },
+    {
+      "boundary_id": "bnd_186ba7134c99",
+      "kind": "external_link",
+      "route_pattern": "/#/completed",
+      "detail": "Blocked external link: http://todomvc.com"
+    }
+  ],
+  "unvisited_routes": [],
+  "coverage": {
+    "routes_discovered": 3,
+    "routes_visited": 3,
+    "route_coverage": 1.0,
+    "templates_discovered": 3,
+    "substates_discovered": 3,
+    "controls_discovered_total": 18,
+    "state_actions_authorized": 9,
+    "state_actions_executed": 4,
+    "state_action_coverage": 0.4444,
+    "unique_controls_authorized": 9,
+    "unique_controls_executed": 4,
+    "unique_control_coverage": 0.4444,
+    "forms_discovered": 0,
+    "forms_completed": 0,
+    "api_endpoints_discovered": 0,
+    "actions_attempted": 4,
+    "actions_succeeded": 4,
+    "actions_failed": 0,
+    "actions_blocked": 0,
+    "workflows_completed": 2,
+    "workflows_partial": 0,
+    "workflows_blocked": 0
+  },
+  "timing": {
+    "perception_seconds": 0.074,
+    "navigation_seconds": 1.947,
+    "interaction_seconds": 1.39,
+    "restoration_seconds": 0.0,
+    "llm_seconds": 15.757,
+    "synthesis_seconds": 15.764,
+    "total_seconds": 20.01
+  },
+  "knowledge_audit_16": [
+    {
+      "category_number": 1,
+      "category_name": "Application Type",
+      "status": "observed",
+      "item_count": 1,
+      "evidence_grounded_count": 1,
+      "notes": "spa_hash (todomvc_todo_app)"
+    },
+    {
+      "category_number": 2,
+      "category_name": "Pages, Routes and Views",
+      "status": "observed",
+      "item_count": 3,
+      "evidence_grounded_count": 3,
+      "notes": "3/3 routes visited"
+    },
+    {
+      "category_number": 3,
+      "category_name": "UI Elements and Components",
+      "status": "observed",
+      "item_count": 18,
+      "evidence_grounded_count": 18,
+      "notes": "0 form container(s)"
+    },
+    {
+      "category_number": 4,
+      "category_name": "Available Interactions",
+      "status": "observed",
+      "item_count": 9,
+      "evidence_grounded_count": 4,
+      "notes": "Authorized vs executed interactions"
+    },
+    {
+      "category_number": 5,
+      "category_name": "Functionalities",
+      "status": "observed",
+      "item_count": 3,
+      "evidence_grounded_count": 3,
+      "notes": "3 demonstrated"
+    },
+    {
+      "category_number": 6,
+      "category_name": "Application States",
+      "status": "observed",
+      "item_count": 3,
+      "evidence_grounded_count": 3,
+      "notes": "Two-tier template + behavioral substates"
+    },
+    {
+      "category_number": 7,
+      "category_name": "State Transitions",
+      "status": "observed",
+      "item_count": 4,
+      "evidence_grounded_count": 4,
+      "notes": "Causal transitions with outcomes"
+    },
+    {
+      "category_number": 8,
+      "category_name": "Data Entities",
+      "status": "unknown",
+      "item_count": 0,
+      "evidence_grounded_count": 0,
+      "notes": "API + DOM cards + tables + forms"
+    },
+    {
+      "category_number": 9,
+      "category_name": "Relationships and Dependencies",
+      "status": "unknown",
+      "item_count": 0,
+      "evidence_grounded_count": 0,
+      "notes": "Foreign-key and workflow-grounded links"
+    },
+    {
+      "category_number": 10,
+      "category_name": "Workflows",
+      "status": "observed",
+      "item_count": 2,
+      "evidence_grounded_count": 2,
+      "notes": "2 completed"
+    },
+    {
+      "category_number": 11,
+      "category_name": "Preconditions",
+      "status": "unknown",
+      "item_count": 0,
+      "evidence_grounded_count": 0,
+      "notes": "Auth & overlay preconditions"
+    },
+    {
+      "category_number": 12,
+      "category_name": "Business Rules and Constraints",
+      "status": "unknown",
+      "item_count": 0,
+      "evidence_grounded_count": 0,
+      "notes": "Scope-aware HTML + observed validation rules"
+    },
+    {
+      "category_number": 13,
+      "category_name": "APIs and Network Interactions",
+      "status": "unknown",
+      "item_count": 0,
+      "evidence_grounded_count": 0,
+      "notes": "Non-infrastructure XHR/Fetch endpoints"
+    },
+    {
+      "category_number": 14,
+      "category_name": "Action Outcomes and Feedback",
+      "status": "observed",
+      "item_count": 4,
+      "evidence_grounded_count": 4,
+      "notes": "DOM alerts, dialogs, API status buckets"
+    },
+    {
+      "category_number": 15,
+      "category_name": "Risk Indicators",
+      "status": "unknown",
+      "item_count": 0,
+      "evidence_grounded_count": 0,
+      "notes": "Console errors, 4xx/5xx, guarded/intercepted controls"
+    },
+    {
+      "category_number": 16,
+      "category_name": "Non-functional Observations",
+      "status": "observed",
+      "item_count": 3,
+      "evidence_grounded_count": 3,
+      "notes": "Latency, reliability, accessibility, observability"
+    }
+  ],
+  "phase2_readiness": {
+    "ready_count": 3,
+    "partial_count": 0,
+    "limited_count": 0,
+    "blocked_count": 0,
+    "phase2_testing_opportunities": [],
+    "unexplored_explanations": [
+      "9 control(s) were skipped pre-action due to disabled/intercepted/obstructed/policy readiness."
+    ],
+    "functionality_assessments": [
+      {
+        "functionality_id": "fn_fa2ffc5a3576",
+        "functionality_name": "manage_todo_list",
+        "category": "interactive",
+        "overall_readiness": "ready",
+        "operations_status": "available",
+        "controls_status": "available",
+        "inputs_and_constraints_status": "missing",
+        "preconditions_status": "partial",
+        "entities_status": "missing",
+        "workflow_paths_status": "available",
+        "outcomes_status": "available",
+        "verification_evidence_status": "available",
+        "risk_indicators_status": "missing",
+        "limitations": [
+          "No backend JSON API observed (DOM-only verification available)",
+          "No explicit validation rules or HTML constraints observed"
+        ]
+      },
+      {
+        "functionality_id": "fn_7c570bd8cd29",
+        "functionality_name": "filter_active_todos",
+        "category": "interactive",
+        "overall_readiness": "ready",
+        "operations_status": "available",
+        "controls_status": "available",
+        "inputs_and_constraints_status": "missing",
+        "preconditions_status": "partial",
+        "entities_status": "missing",
+        "workflow_paths_status": "available",
+        "outcomes_status": "available",
+        "verification_evidence_status": "available",
+        "risk_indicators_status": "missing",
+        "limitations": [
+          "No backend JSON API observed (DOM-only verification available)",
+          "No explicit validation rules or HTML constraints observed"
+        ]
+      },
+      {
+        "functionality_id": "fn_28a77abbb2b1",
+        "functionality_name": "filter_completed_todos",
+        "category": "interactive",
+        "overall_readiness": "ready",
+        "operations_status": "available",
+        "controls_status": "available",
+        "inputs_and_constraints_status": "missing",
+        "preconditions_status": "partial",
+        "entities_status": "missing",
+        "workflow_paths_status": "available",
+        "outcomes_status": "available",
+        "verification_evidence_status": "available",
+        "risk_indicators_status": "missing",
+        "limitations": [
+          "No backend JSON API observed (DOM-only verification available)",
+          "No explicit validation rules or HTML constraints observed"
+        ]
+      }
+    ]
+  }
+}

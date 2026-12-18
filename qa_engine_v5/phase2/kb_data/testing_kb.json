@@ -1,0 +1,898 @@
+[
+  {
+    "entry_id": "tkb_bva_01",
+    "source": "testing_kb",
+    "source_reference": "ISTQB CTFL v4.0 §4.2.2 — Boundary Value Analysis (2-Value & 3-Value BVA)",
+    "source_url": "https://www.istqb.org/certifications/certified-tester-foundation-level",
+    "title": "Boundary Value Analysis (Min, Max, Off-by-One & Length Limits)",
+    "category": "boundary_value_analysis",
+    "testing_technique": "Boundary Value Analysis (3-Value BVA)",
+    "domain_tags": ["forms", "inputs", "ecommerce", "saas", "crud", "general"],
+    "principle_or_pattern": "In ISTQB CTFL v4.0, 3-value BVA probes each ordered partition boundary at (boundary-1, boundary, boundary+1) because off-by-one predicates (< vs <=) cluster tightly at minimum, maximum, zero, and minlength/maxlength edges.",
+    "applicable_surfaces": ["input", "textbox", "number", "quantity", "amount", "price", "minlength", "maxlength", "range", "date", "age", "limit"],
+    "test_strategy": "Extract HTML5 min/max/minlength/maxlength constraints and probe just below minimum, exact boundary, and above maximum while observing validation UI and HTTP response status.",
+    "expected_behavior": "In-range boundaries are accepted cleanly; out-of-range values trigger explicit validation feedback without HTTP 5xx errors or uncaught JS exceptions.",
+    "concrete_test_vectors": [
+      {"label": "Zero / Lower Numeric Edge", "value": "0"},
+      {"label": "Negative Below-Minimum", "value": "-1"},
+      {"label": "Single Character Min Edge", "value": "a"},
+      {"label": "Long String Boundary (260 chars)", "value": "BoundaryProbe_1234567890_LongInputCheck_0123456789"}
+    ],
+    "oracle_checks": [
+      "In-range boundary value is accepted without validation error",
+      "Out-of-range boundary triggers explicit client or HTTP 4xx validation message",
+      "Zero HTTP 5xx responses and zero uncaught pageerror exceptions"
+    ],
+    "anti_patterns_or_false_positives": "An HTTP 400/422 validation rejection on an out-of-range probe is expected defensive behavior, not a defect.",
+    "empirical_prevalence": "ISTQB CTFL v4.0 Chapter 4 primary black-box defect-detection technique for ordered input domains.",
+    "recommended_test_type": "boundary_input",
+    "recommended_input_profile": "boundary",
+    "severity_weight": 0.89
+  },
+  {
+    "entry_id": "tkb_ep_02",
+    "source": "testing_kb",
+    "source_reference": "ISTQB CTFL v4.0 §4.2.1 — Equivalence Partitioning (Each Choice Coverage)",
+    "source_url": "https://www.istqb.org/certifications/certified-tester-foundation-level",
+    "title": "Equivalence Partitioning (Valid vs Invalid Input Classes)",
+    "category": "equivalence_partitioning",
+    "testing_technique": "Equivalence Partitioning (Valid & Invalid Classes)",
+    "domain_tags": ["forms", "inputs", "validation", "general"],
+    "principle_or_pattern": "Divide every input domain into valid representative classes and distinct invalid classes (malformed email, alphabetic text in numeric field, invalid URL) to achieve Each Choice coverage efficiently under tight budgets.",
+    "applicable_surfaces": ["email", "phone", "tel", "url", "zip", "postal", "textbox", "input", "form", "contact", "feedback"],
+    "test_strategy": "Exercise one representative valid input and one representative invalid format per typed input field, checking that valid inputs succeed and invalid inputs fail gracefully.",
+    "expected_behavior": "Valid equivalence classes succeed cleanly; invalid equivalence classes display readable field-level errors without silent corruption or HTTP 500.",
+    "concrete_test_vectors": [
+      {"label": "Malformed Email", "value": "invalid-email@"},
+      {"label": "Alphabetic In Numeric Field", "value": "abcXYZ"},
+      {"label": "Valid Representative Text", "value": "QA Verified Entry"}
+    ],
+    "oracle_checks": [
+      "Malformed format triggers visible validation error or aria-invalid='true'",
+      "Valid representative value updates UI or submits with HTTP 2xx",
+      "Zero HTTP 5xx server failures or unhandled console errors"
+    ],
+    "anti_patterns_or_false_positives": "Native HTML5 constraint bubbles prevent form submission intentionally; verify validation message rather than marking non-navigation as failure.",
+    "empirical_prevalence": "ISTQB CTFL v4.0 core partition technique minimizing redundant inputs while maximizing fault coverage.",
+    "recommended_test_type": "form_validation",
+    "recommended_input_profile": "boundary",
+    "severity_weight": 0.84
+  },
+  {
+    "entry_id": "tkb_decision_table_03",
+    "source": "testing_kb",
+    "source_reference": "ISTQB CTFL v4.0 §4.2.3 — Decision Table Testing",
+    "source_url": "https://www.istqb.org/certifications/certified-tester-foundation-level",
+    "title": "Decision Table & Multi-Condition Form Logic",
+    "category": "decision_table",
+    "testing_technique": "Decision Table Testing",
+    "domain_tags": ["forms", "settings", "filters", "checkout", "saas"],
+    "principle_or_pattern": "When UI actions depend on combinations of checkboxes, toggles, radio options, and dropdowns (e.g., Terms checkbox + Shipping option + Coupon, or Auto-Wait target + condition toggles), minimized decision-table rules uncover hidden interaction defects.",
+    "applicable_surfaces": ["checkbox", "radio", "switch", "toggle", "select", "combobox", "options", "settings", "preferences", "autowait", "filter"],
+    "test_strategy": "Toggle dependent condition controls (enabled/disabled, checked/unchecked, selected option) and trigger the dependent action to verify combined business rules.",
+    "expected_behavior": "Each condition combination produces deterministic UI state and action enablement without stale flags or contradictory states.",
+    "concrete_test_vectors": [
+      {"label": "Required Checkbox Unchecked", "value": "unchecked"},
+      {"label": "Alternate Non-Default Option", "value": "non_default_option"}
+    ],
+    "oracle_checks": [
+      "Dependent controls enable/disable consistently with active toggle combinations",
+      "No contradictory DOM states or uncaught JS errors on rapid toggle changes"
+    ],
+    "anti_patterns_or_false_positives": "A disabled submit button while a required prerequisite checkbox is unchecked is expected decision-table behavior.",
+    "empirical_prevalence": "ISTQB CTFL v4.0 standard technique for multi-condition business rules and configurable UI workflows.",
+    "recommended_test_type": "functional_verification",
+    "recommended_input_profile": "normal",
+    "severity_weight": 0.79
+  },
+  {
+    "entry_id": "tkb_state_transition_04",
+    "source": "testing_kb",
+    "source_reference": "ISTQB CTFL v4.0 §4.2.4 — State Transition Testing (Valid & Invalid Transitions)",
+    "source_url": "https://www.istqb.org/certifications/certified-tester-foundation-level",
+    "title": "State Transition & Lifecycle Consistency Testing",
+    "category": "state_transition",
+    "testing_technique": "State Transition Testing",
+    "domain_tags": ["spa", "ecommerce", "crud", "workflows", "general"],
+    "principle_or_pattern": "Interactive components move across discrete lifecycle states (collapsed/expanded, Start/Stop, logged-out/logged-in, open/closed modal, hidden/visible). Verify both valid forward/reverse transitions and invalid transitions (e.g., clicking Stop before Start).",
+    "applicable_surfaces": ["toggle", "expand", "collapse", "start", "stop", "open", "close", "tab", "tabs", "accordion", "status", "progress", "state"],
+    "test_strategy": "Execute forward transition, assert observable DOM/ARIA state update, then execute reverse or invalid-state transition to confirm clean recovery.",
+    "expected_behavior": "State transitions update visible content and control attributes cleanly without orphaned overlays, frozen timers, or stuck UI states.",
+    "concrete_test_vectors": [
+      {"label": "Forward -> Reverse Transition", "value": "start_then_stop"},
+      {"label": "Invalid Out-of-Order Transition", "value": "stop_before_start"}
+    ],
+    "oracle_checks": [
+      "Forward transition produces observable DOM/ARIA/value change",
+      "Reverse transition cleanly halts or restores prior equivalent state",
+      "Zero uncaught exceptions on repeated or out-of-order transition clicks"
+    ],
+    "anti_patterns_or_false_positives": "Returning to an equivalent initial state after open->close is expected reversibility, not a failed transition.",
+    "empirical_prevalence": "ISTQB CTFL v4.0 core stateful testing technique for SPA widgets and lifecycle flows.",
+    "recommended_test_type": "functional_verification",
+    "recommended_input_profile": "none",
+    "severity_weight": 0.82
+  },
+  {
+    "entry_id": "tkb_use_case_wf_05",
+    "source": "testing_kb",
+    "source_reference": "ISTQB CTFL v4.0 — Scenario & End-to-End Business Workflow Testing",
+    "source_url": "https://www.istqb.org/certifications/certified-tester-foundation-level",
+    "title": "Multi-Step End-to-End Business Workflow Verification",
+    "category": "workflow",
+    "testing_technique": "End-to-End Scenario & Workflow Regression",
+    "domain_tags": ["ecommerce", "saas", "crud", "workflows", "general"],
+    "principle_or_pattern": "Multi-step user journeys spanning entry preconditions, data entry, and terminal confirmation must be verified end-to-end via durable semantic locators to detect cross-step state loss and broken handoffs.",
+    "applicable_surfaces": ["workflow", "business_workflow", "cart", "basket", "todo", "product", "checkout", "order", "booking", "project", "milestone"],
+    "test_strategy": "Replay ordered workflow steps from the entry route using durable locators, supply valid step inputs, and assert the terminal business outcome.",
+    "expected_behavior": "Every step executes cleanly via durable locators and reaches the expected terminal outcome without console or HTTP 5xx errors.",
+    "concrete_test_vectors": [],
+    "oracle_checks": [
+      "All ordered workflow steps resolve via durable role/label/testid locators",
+      "Terminal step produces observable completion evidence (confirmation, updated entity, or state transition)",
+      "Zero HTTP 5xx or uncaught console errors across the full chain"
+    ],
+    "anti_patterns_or_false_positives": "Navigation alone to a feature's starting page does not constitute workflow completion.",
+    "empirical_prevalence": "High-value integration layer catching state handoff defects invisible to single-control tests.",
+    "recommended_test_type": "workflow_regression",
+    "recommended_input_profile": "normal",
+    "severity_weight": 0.88
+  },
+  {
+    "entry_id": "tkb_negative_06",
+    "source": "testing_kb",
+    "source_reference": "ISTQB CTFL v4.0 §4.4.1 — Error Guessing & Negative Input Robustness",
+    "source_url": "https://www.istqb.org/certifications/certified-tester-foundation-level",
+    "title": "Negative Testing & Empty/Whitespace/Malformed Input Resilience",
+    "category": "negative_testing",
+    "testing_technique": "Boundary Value Analysis (Whitespace / Empty Input)",
+    "domain_tags": ["forms", "inputs", "crud", "search", "general"],
+    "principle_or_pattern": "Applications frequently omit .trim() or blank checks, allowing empty or whitespace-only submissions to create blank list items, overwrite button labels with invisible spaces, or crash downstream validators.",
+    "applicable_surfaces": ["textbox", "textarea", "input", "comment", "review", "feedback", "todo", "task", "note", "message", "chat", "clear", "textinput"],
+    "test_strategy": "Submit empty ('') and whitespace-only ('   ') payloads (or clear pre-populated inputs) and inspect whether blank corruption or runtime errors occur.",
+    "expected_behavior": "Blank or whitespace-only inputs are cleanly rejected or trimmed without creating empty records, blank labels, or uncaught exceptions.",
+    "concrete_test_vectors": [
+      {"label": "Whitespace-Only String", "value": "   "},
+      {"label": "Empty String", "value": ""},
+      {"label": "Leading/Trailing Whitespace", "value": "  QA Value  "}
+    ],
+    "oracle_checks": [
+      "Whitespace-only submission does not insert blank rows or blank out visible labels",
+      "Clear/reset leaves field value empty ('') without console errors"
+    ],
+    "anti_patterns_or_false_positives": "If a UI intentionally ignores blank submission without showing an error banner, confirm no corrupt state was created before flagging a defect.",
+    "empirical_prevalence": "Classic CWE-20 (Improper Input Validation) & BugsJS input-sanitization fault class.",
+    "recommended_test_type": "boundary_input",
+    "recommended_input_profile": "empty",
+    "severity_weight": 0.83
+  },
+  {
+    "entry_id": "tkb_auth_07",
+    "source": "testing_kb",
+    "source_reference": "OWASP WSTG v4.2 — WSTG-ATHN-01..04 (Authentication Testing)",
+    "source_url": "https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/04-Authentication_Testing/",
+    "title": "Authentication Flow & Invalid-Credential Handling",
+    "category": "authentication",
+    "testing_technique": "Invalid Credential / Negative Auth Testing",
+    "domain_tags": ["auth", "ecommerce", "saas", "security"],
+    "principle_or_pattern": "Authentication forms must reject invalid and blank credentials cleanly with clear user feedback, preserve password masking (type='password'), avoid account enumeration leaks, and never return HTTP 500 or uncaught JS exceptions.",
+    "applicable_surfaces": ["login", "signin", "sign_in", "log_in", "auth", "password", "email", "username", "sampleapp", "non_standard_auth_form"],
+    "test_strategy": "Submit controlled invalid credentials and empty credentials through the explicit login button while monitoring error banner visibility, HTTP status (expect 401/403 or inline rejection, never 500), and console stability.",
+    "expected_behavior": "Displays explicit invalid-credential feedback, keeps the user unauthenticated, and returns HTTP 401/403 (never 500) with zero console exceptions.",
+    "concrete_test_vectors": [
+      {"label": "Invalid Credentials", "value": "qa_invalid_user / WrongPass!999"},
+      {"label": "Empty Credentials", "value": "(empty username & password)"},
+      {"label": "Malformed Email Login", "value": "not-an-email"}
+    ],
+    "oracle_checks": [
+      "Explicit login failure message is rendered in DOM",
+      "Auth API returns HTTP 401/403/400 (never HTTP 500)",
+      "User remains in guest/unauthenticated context with zero console errors"
+    ],
+    "anti_patterns_or_false_positives": "HTTP 401 Unauthorized on invalid credentials is expected security behavior, NOT an API defect.",
+    "empirical_prevalence": "MITRE CWE-287 (Improper Authentication) ranked #14 in CWE Top 25 (2024); OWASP API2:2023.",
+    "recommended_test_type": "form_validation",
+    "recommended_input_profile": "boundary",
+    "severity_weight": 0.95
+  },
+  {
+    "entry_id": "tkb_reg_recovery_08",
+    "source": "testing_kb",
+    "source_reference": "OWASP WSTG v4.2 — WSTG-IDNT-02 & WSTG-ATHN-09 (Registration & Password Recovery)",
+    "source_url": "https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/04-Authentication_Testing/",
+    "title": "User Registration, Password Policy & Account Recovery Testing",
+    "category": "registration_recovery",
+    "testing_technique": "Registration Constraint & Mismatch Validation",
+    "domain_tags": ["auth", "ecommerce", "saas", "forms"],
+    "principle_or_pattern": "Registration and forgot-password forms enforce cross-field rules (password == confirm password, password strength, security question selection, valid email). Broken reactive validators often leave submit locked or trigger HTTP 500 on malformed payloads.",
+    "applicable_surfaces": ["register", "signup", "sign_up", "forgot", "password", "recovery", "reset", "security_question", "confirm_password", "customer"],
+    "test_strategy": "Populate registration/recovery fields with malformed email and mismatched confirm-password values, inspect inline validation hints and submit button state transitions.",
+    "expected_behavior": "Mismatched passwords and invalid emails surface clear inline validation messages without locking the form or returning HTTP 500.",
+    "concrete_test_vectors": [
+      {"label": "Malformed Registration Email", "value": "invalid-email@"},
+      {"label": "Password / Confirm Mismatch", "value": "StrongPass1! vs MismatchPass2!"},
+      {"label": "Weak Short Password", "value": "123"}
+    ],
+    "oracle_checks": [
+      "Inline validation identifies email format or password mismatch clearly",
+      "Form does not submit corrupt account or return HTTP 500",
+      "Fixing invalid fields cleanly re-enables submit control"
+    ],
+    "anti_patterns_or_false_positives": "Disabled Register button while password confirmation mismatches is expected client validation.",
+    "empirical_prevalence": "OWASP WSTG-IDNT-02 & CWE-521 (Weak Password Requirements) high-frequency onboarding failure surface.",
+    "recommended_test_type": "form_validation",
+    "recommended_input_profile": "boundary",
+    "severity_weight": 0.90
+  },
+  {
+    "entry_id": "tkb_authz_09",
+    "source": "testing_kb",
+    "source_reference": "OWASP WSTG v4.2 — WSTG-ATHZ-01..04 (Authorization Testing)",
+    "source_url": "https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/05-Authorization_Testing/",
+    "title": "Authorization, Access Control & Guest vs Authenticated Boundaries",
+    "category": "authorization",
+    "testing_technique": "Authorization Boundary & Role-Guard Verification",
+    "domain_tags": ["security", "auth", "ecommerce", "saas"],
+    "principle_or_pattern": "Protected routes, account settings, order histories, and administrative actions must enforce explicit server-side authorization checks rather than leaking private data or throwing HTTP 500 on null guest sessions.",
+    "applicable_surfaces": ["restricted_mutation_boundary", "account", "admin", "profile", "settings", "checkout", "payment", "delete", "wallet", "orders", "address"],
+    "test_strategy": "Verify safe read access to protected surfaces in guest context confirms clean login redirect or controlled HTTP 401/403 rather than data leakage or HTTP 500.",
+    "expected_behavior": "Unauthorized access returns clean login redirect or HTTP 401/403 with zero privileged data exposure or server crashes.",
+    "concrete_test_vectors": [
+      {"label": "Guest Direct Route Probe", "value": "Unauthenticated GET on protected route"}
+    ],
+    "oracle_checks": [
+      "Protected route redirects to login or returns HTTP 401/403",
+      "Zero HTTP 500 null-session exceptions or leaked account data"
+    ],
+    "anti_patterns_or_false_positives": "Safety-blocked destructive actions (Delete Account, Checkout Pay) are intentional explorer guardrails, not defects.",
+    "empirical_prevalence": "MITRE CWE-862 (Missing Authorization) ranked #9 in CWE Top 25 (2024); OWASP API5:2023.",
+    "recommended_test_type": "risk_driven",
+    "recommended_input_profile": "none",
+    "severity_weight": 0.92
+  },
+  {
+    "entry_id": "tkb_session_10",
+    "source": "testing_kb",
+    "source_reference": "OWASP WSTG v4.2 — WSTG-SESS-01..06 (Session Management Testing)",
+    "source_url": "https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/06-Session_Management_Testing/",
+    "title": "Session Stability, Logout Invalidation & Post-Auth Persistence",
+    "category": "session_management",
+    "testing_technique": "Session Lifecycle & Logout State Testing",
+    "domain_tags": ["auth", "saas", "ecommerce", "security"],
+    "principle_or_pattern": "Authenticated sessions must survive navigation across routes and page reloads without silent guest downgrade, while logout must cleanly invalidate client/server session state.",
+    "applicable_surfaces": ["session", "logout", "signout", "token", "cookie", "account", "authenticated", "profile"],
+    "test_strategy": "Verify authenticated indicators persist across route transitions and confirm logout cleanly reverts UI to guest state.",
+    "expected_behavior": "Authenticated context persists cleanly across routes; logout clears user session indicators without stale auth tokens.",
+    "concrete_test_vectors": [],
+    "oracle_checks": [
+      "User remains authenticated across internal route transitions and reload",
+      "Logout removes authenticated UI indicators and blocks subsequent protected calls"
+    ],
+    "anti_patterns_or_false_positives": "Collapsed mobile/sidenav logout controls do not indicate session loss if auth state remains intact.",
+    "empirical_prevalence": "OWASP WSTG-SESS critical reliability & security control across authenticated SPAs.",
+    "recommended_test_type": "functional_verification",
+    "recommended_input_profile": "none",
+    "severity_weight": 0.84
+  },
+  {
+    "entry_id": "tkb_crud_11",
+    "source": "testing_kb",
+    "source_reference": "ISTQB CTFL v4.0 / OWASP WSTG-BUSL-05 (CRUD & Business Logic Integrity)",
+    "source_url": "https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/10-Business_Logic_Testing/",
+    "title": "CRUD Lifecycle & Collection Synchronization Testing",
+    "category": "crud_testing",
+    "testing_technique": "CRUD State-Synchronization Verification",
+    "domain_tags": ["crud", "ecommerce", "saas", "todo", "general"],
+    "principle_or_pattern": "Create, Read, Update, and Delete flows (cart items, todos, reviews, records) must keep header badge counts, list totals, rendered items, and backend API persistence synchronized.",
+    "applicable_surfaces": ["add", "create", "edit", "update", "save", "remove", "delete", "basket", "cart", "todo", "item", "list", "record", "review"],
+    "test_strategy": "Perform a safe create/add or edit operation, verify rendered item text and collection count update immediately, and check API response status.",
+    "expected_behavior": "Collection UI and header counts reflect the update accurately with HTTP 2xx and consistent totals.",
+    "concrete_test_vectors": [
+      {"label": "Safe New Item Label", "value": "QA Sample Item 01"}
+    ],
+    "oracle_checks": [
+      "List count or cart badge increments/decrements consistently with action",
+      "Associated POST/PUT/DELETE API returns HTTP 2xx without 5xx failures"
+    ],
+    "anti_patterns_or_false_positives": "Read-only public views without mutation authorization should not attempt destructive deletes.",
+    "empirical_prevalence": "Primary functional defect class in e-commerce carts, SaaS workspaces, and task apps.",
+    "recommended_test_type": "functional_verification",
+    "recommended_input_profile": "normal",
+    "severity_weight": 0.86
+  },
+  {
+    "entry_id": "tkb_search_filter_12",
+    "source": "testing_kb",
+    "source_reference": "OWASP WSTG v4.2 — WSTG-INPV-05 (SQL/Query Input Validation Testing)",
+    "source_url": "https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/07-Input_Validation_Testing/",
+    "title": "Search, Filtering & Special-Character Query Resilience",
+    "category": "search_filter",
+    "testing_technique": "Special-Character / Injection Resilience Testing",
+    "domain_tags": ["ecommerce", "saas", "content", "security", "general"],
+    "principle_or_pattern": "Search and filter inputs directly interpolate user strings into SQL/NoSQL/ORM queries or regex matchers; single quotes, wildcards, and brackets frequently trigger HTTP 500 crashes or query syntax leaks.",
+    "applicable_surfaces": ["search", "filter", "query", "lookup", "find", "searchbox", "catalog", "products"],
+    "test_strategy": "Submit benign domain query, no-match query, and punctuation/wildcard probe (e.g., apple'\"%) while monitoring HTTP response status and rendered results.",
+    "expected_behavior": "Query is safely parameterized and renders matching results or a clean empty state with HTTP 200 and zero HTTP 500 or stack-trace leaks.",
+    "concrete_test_vectors": [
+      {"label": "SQL Quote & Wildcard Probe", "value": "apple'\"%"},
+      {"label": "Regex / Bracket Metachars", "value": "[test](*)\\"},
+      {"label": "Guaranteed No-Match Token", "value": "zzz_no_match_98765"}
+    ],
+    "oracle_checks": [
+      "Search API returns HTTP 200 (never HTTP 500 or SQL syntax error)",
+      "UI renders filtered matches or clean 'no results' message",
+      "Zero uncaught console errors or leaked stack traces"
+    ],
+    "anti_patterns_or_false_positives": "Zero matching products returned with HTTP 200 on a special-character query is safe expected behavior.",
+    "empirical_prevalence": "MITRE CWE-89 (SQL Injection) ranked #3 in CWE Top 25 (2024).",
+    "recommended_test_type": "boundary_input",
+    "recommended_input_profile": "special_chars",
+    "severity_weight": 0.92
+  },
+  {
+    "entry_id": "tkb_pagination_sort_13",
+    "source": "testing_kb",
+    "source_reference": "ISTQB BVA + W3C WAI-ARIA APG — Data Grid & Sortable Table Pattern",
+    "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/grid/",
+    "title": "Sorting, Pagination & Dynamic Data Table Integrity",
+    "category": "pagination_table",
+    "testing_technique": "Data Integrity & Dynamic Table Verification",
+    "domain_tags": ["ecommerce", "saas", "dashboard", "data"],
+    "principle_or_pattern": "Data tables, product grids, and paginators must preserve valid header-to-cell mapping when columns reorder dynamically, enforce first/last page bounds, and reset page index cleanly on page-size or filter changes.",
+    "applicable_surfaces": ["table", "grid", "dynamictable", "pagination", "next_page", "previous_page", "items_per_page", "sort", "order_by", "list"],
+    "test_strategy": "Verify column-header to row-cell consistency across reloads, advance next/previous pagination, and confirm page-size/sort changes update visible slices cleanly.",
+    "expected_behavior": "Header-to-cell values stay aligned across reloads, pagination bounds hold without empty out-of-range pages, and zero JS/API errors occur.",
+    "concrete_test_vectors": [
+      {"label": "Page Advance & Return", "value": "Next Page -> Previous Page"},
+      {"label": "Reload Consistency Check", "value": "Compare cell value by column header index"}
+    ],
+    "oracle_checks": [
+      "Header column indices match corresponding row cells across dynamic re-renders",
+      "Pagination never strands user on an empty page when records exist"
+    ],
+    "anti_patterns_or_false_positives": "Dynamic row/column reordering is valid if summary metrics and header-aligned cells remain consistent.",
+    "empirical_prevalence": "CWE-193 (Off-by-One Error) and WAI-ARIA grid misalignment are frequent SaaS/e-commerce UI regressions.",
+    "recommended_test_type": "functional_verification",
+    "recommended_input_profile": "none",
+    "severity_weight": 0.78
+  },
+  {
+    "entry_id": "tkb_form_binding_14",
+    "source": "testing_kb",
+    "source_reference": "WHATWG HTML §4.10.3 (Forms) + WCAG 2.1 SC 3.3.1 (Error Identification)",
+    "source_url": "https://html.spec.whatwg.org/multipage/forms.html",
+    "title": "Form Validation, Required Fields & Submit-Trigger Binding",
+    "category": "forms",
+    "testing_technique": "Form Constraint & Submit-Binding Verification",
+    "domain_tags": ["forms", "saas", "ecommerce", "general"],
+    "principle_or_pattern": "Reactive SPA inputs outside a semantic <form> or lacking a type='submit' button often drop Enter-key submission, fail to update bound state on fill, or stall silently without validation messages.",
+    "applicable_surfaces": ["form", "missing_submit_trigger", "reactive_unwrapped_inputs", "required", "submit", "textinput", "clearinput", "disabledinput", "contact", "feedback"],
+    "test_strategy": "Fill required fields in sequence, activate the explicit action button (or verify value retention if no submit trigger exists), and inspect DOM/validation/API changes.",
+    "expected_behavior": "Valid input updates bound UI or submits cleanly; missing/invalid required fields display explicit validation guidance without silent stall.",
+    "concrete_test_vectors": [
+      {"label": "Valid Controlled Input", "value": "QA Verified Input"},
+      {"label": "Blank Required Field", "value": ""}
+    ],
+    "oracle_checks": [
+      "Input DOM value updates and triggers framework change listeners",
+      "Explicit action button produces observable DOM, label, validation, or API response"
+    ],
+    "anti_patterns_or_false_positives": "Input-only screens with no submit button should be tested for focus and value retention rather than form submission.",
+    "empirical_prevalence": "Ocariza et al. (TSE 2016) identify broken DOM-form event binding as a leading client-side failure cause.",
+    "recommended_test_type": "form_validation",
+    "recommended_input_profile": "boundary",
+    "severity_weight": 0.86
+  },
+  {
+    "entry_id": "tkb_select_controls_15",
+    "source": "testing_kb",
+    "source_reference": "WHATWG HTML §4.10.7 (<select>) + W3C WAI-ARIA APG Combobox/Listbox Pattern",
+    "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+    "title": "Dropdowns, Multi-Selects, Checkboxes & Radio Controls",
+    "category": "selection_controls",
+    "testing_technique": "Equivalence Partitioning (Selection Widgets)",
+    "domain_tags": ["forms", "settings", "ecommerce", "general"],
+    "principle_or_pattern": "Native <select> and custom ARIA combobox/listbox widgets frequently break on Unicode non-breaking spaces (&nbsp;), asynchronously populated options, or missing change-event propagation.",
+    "applicable_surfaces": ["select", "combobox", "listbox", "dropdown", "option", "checkbox", "radio", "rating", "slider", "nbsp"],
+    "test_strategy": "Select a non-default option or toggle selection state and confirm the displayed selection and any dependent UI update cleanly.",
+    "expected_behavior": "Selected option persists visibly and fires dependent change handlers cleanly without errors.",
+    "concrete_test_vectors": [
+      {"label": "Non-Default Option Index", "value": "Second available option"}
+    ],
+    "oracle_checks": [
+      "Selected option text/value matches requested choice after selection",
+      "Dependent controls or summary labels reflect the selection change"
+    ],
+    "anti_patterns_or_false_positives": "Placeholder options (e.g., 'Select one...') are typically disabled or invalid choices by design.",
+    "empirical_prevalence": "High-frequency form widget failure across custom Material/Bootstrap/React select wrappers.",
+    "recommended_test_type": "functional_verification",
+    "recommended_input_profile": "normal",
+    "severity_weight": 0.77
+  },
+  {
+    "entry_id": "tkb_file_upload_16",
+    "source": "testing_kb",
+    "source_reference": "OWASP WSTG v4.2 — WSTG-BUSL-08 & WSTG-BUSL-09 (File Type & Malicious Upload)",
+    "source_url": "https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/10-Business_Logic_Testing/",
+    "title": "File Upload Surface, Constraint Feedback & Embedded Dropzones",
+    "category": "file_upload",
+    "testing_technique": "File Upload Boundary & Constraint Testing",
+    "domain_tags": ["saas", "forms", "media", "security"],
+    "principle_or_pattern": "Upload widgets and iframe drag-and-drop zones must enforce allowed MIME/extension and file-size boundaries, work reliably inside embedded frames, and never fail silently or accept executable file types.",
+    "applicable_surfaces": ["upload", "file", "dropzone", "drag", "attachment", "import", "avatar", "document"],
+    "test_strategy": "Locate the actual file input/dropzone (including inside same-origin iframes), test a small valid file and an unsupported extension, and verify explicit UI feedback.",
+    "expected_behavior": "Valid supported file displays attachment confirmation; unsupported extension/size is rejected with explicit feedback and zero JS/5xx errors.",
+    "concrete_test_vectors": [
+      {"label": "Valid Small Text File", "value": "sample.txt (<1KB)"},
+      {"label": "Disallowed Executable Extension", "value": "probe.exe"},
+      {"label": "Zero-Byte Boundary File", "value": "empty.txt (0 bytes)"}
+    ],
+    "oracle_checks": [
+      "Actual file input or iframe dropzone accepts supported file cleanly",
+      "Disallowed extension triggers explicit validation rejection",
+      "Zero HTTP 5xx responses or uncaught console errors"
+    ],
+    "anti_patterns_or_false_positives": "Never target unrelated navbar links on an upload page; always resolve the file input or dropzone surface.",
+    "empirical_prevalence": "MITRE CWE-434 (Unrestricted File Upload) ranked #10 in CWE Top 25 (2024).",
+    "recommended_test_type": "form_validation",
+    "recommended_input_profile": "none",
+    "severity_weight": 0.85
+  },
+  {
+    "entry_id": "tkb_api_contract_17",
+    "source": "testing_kb",
+    "source_reference": "OWASP API Security Top 10 (2023) + RFC 9110 HTTP Semantics",
+    "source_url": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/",
+    "title": "Observed API Endpoint Contract & Status Code Verification",
+    "category": "api_testing",
+    "testing_technique": "API Contract & Error-Status Verification",
+    "domain_tags": ["api", "spa", "ecommerce", "saas"],
+    "principle_or_pattern": "UI interactions backed by REST/GraphQL endpoints must yield consistent HTTP 2xx/3xx or structured 4xx responses—never unhandled HTTP 5xx crashes, malformed JSON, or UI-to-API state mismatches.",
+    "applicable_surfaces": ["api", "rest", "graphql", "xhr", "fetch", "ajax", "endpoint", "json", "api_error_signal"],
+    "test_strategy": "Trigger the UI control correlated with the API endpoint, verify HTTP status (<500), inspect response payload structure, and confirm UI renders returned state accurately.",
+    "expected_behavior": "API returns valid non-5xx status with structured payload and UI reflects the response cleanly.",
+    "concrete_test_vectors": [],
+    "oracle_checks": [
+      "Same-origin XHR/fetch status code < 500",
+      "JSON/GraphQL response contains no unhandled stack trace or raw SQL error",
+      "UI renders returned data or error state consistently"
+    ],
+    "anti_patterns_or_false_positives": "Expected 401/403/404/422 responses during negative boundary testing are valid API contract enforcement.",
+    "empirical_prevalence": "OWASP API8:2023 (Security Misconfiguration) & BugsJS server-side Express/API fault cluster.",
+    "recommended_test_type": "error_reproduction",
+    "recommended_input_profile": "normal",
+    "severity_weight": 0.91
+  },
+  {
+    "entry_id": "tkb_error_handling_18",
+    "source": "testing_kb",
+    "source_reference": "OWASP WSTG v4.2 — WSTG-ERRH-01 (Improper Error Handling) + ISTQB Defect-Based Testing",
+    "source_url": "https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/08-Error_Handling/",
+    "title": "Observed Error Propagation & Runtime Fault Reproduction",
+    "category": "error_handling",
+    "testing_technique": "Fault Reproduction & Error Telemetry Verification",
+    "domain_tags": ["reliability", "security", "general"],
+    "principle_or_pattern": "Any in-feature action correlated with same-origin HTTP 5xx failures or uncaught pageerror exceptions must be deterministically reproduced via its exact triggering control while excluding environmental origin-block noise.",
+    "applicable_surfaces": ["api_error_signal", "runtime_console_error", "http_5xx", "500", "console", "pageerror", "exception", "crash", "error"],
+    "test_strategy": "Replay the entry path and the specific in-feature trigger control while capturing same-origin network 5xx and console/pageerror telemetry.",
+    "expected_behavior": "Triggering the control completes cleanly without HTTP 5xx errors, uncaught JS exceptions, or leaked stack traces.",
+    "concrete_test_vectors": [],
+    "oracle_checks": [
+      "Deterministic reproduction or clearance of observed same-origin pageerror / HTTP 5xx",
+      "No raw stack trace or internal file path exposed in DOM or JSON"
+    ],
+    "anti_patterns_or_false_positives": "Exclude ERR_BLOCKED_BY_CLIENT and missing third-party CDN globals ($/jQuery/gtag) caused by the explorer's origin-isolation guard.",
+    "empirical_prevalence": "CWE-209 (Error Message Information Exposure) & CWE-755 (Improper Handling of Exceptional Conditions).",
+    "recommended_test_type": "error_reproduction",
+    "recommended_input_profile": "normal",
+    "severity_weight": 0.96
+  },
+  {
+    "entry_id": "tkb_async_timing_19",
+    "source": "testing_kb",
+    "source_reference": "Mutlu, Tasiran & Livshits (ESEC/FSE 2015) + Playwright Web-First Auto-Wait Patterns",
+    "source_url": "https://playwright.dev/docs/actionability",
+    "title": "Asynchronous Responses, Delayed Rendering & Loading Settlement",
+    "category": "async_timing",
+    "testing_technique": "Asynchronous & Delayed Response Verification",
+    "domain_tags": ["spa", "ajax", "performance", "general"],
+    "principle_or_pattern": "Controls triggering AJAX requests, delayed DOM elements, client-side timers, or asynchronous enablement (disabled->enabled) fail under timing races, leave stuck loading spinners, or overwrite newer state with stale responses.",
+    "applicable_surfaces": ["ajax", "delay", "loaddelay", "clientdelay", "async", "spinner", "loading", "progressbar", "disabledinput", "autowait", "animation"],
+    "test_strategy": "Activate the async trigger, apply bounded condition-based waiting (in-flight XHR / spinner dismissal / enabled attribute), and assert the delayed DOM payload renders cleanly.",
+    "expected_behavior": "Asynchronous operation resolves within bounded timeout, renders expected content or enabled control, and removes loading indicators cleanly.",
+    "concrete_test_vectors": [
+      {"label": "Condition-Based Bounded Wait", "value": "Wait for XHR completion & spinner disappearance"},
+      {"label": "Rapid Re-Trigger Race Check", "value": "Trigger action twice and verify latest state wins"}
+    ],
+    "oracle_checks": [
+      "Delayed DOM text or element appears within bounded timeout",
+      "Loading spinner disappears upon completion or failure",
+      "Zero uncaught async promise rejections or console errors"
+    ],
+    "anti_patterns_or_false_positives": "Distinguish benign transient loading flashes from harmful persistent state corruption (Mutlu et al. FSE 2015).",
+    "empirical_prevalence": "Mutlu et al. (ESEC/FSE 2015) & Ocariza et al. (TSE 2016) highlight async/event races as major web flakiness & state-corruption causes.",
+    "recommended_test_type": "functional_verification",
+    "recommended_input_profile": "none",
+    "severity_weight": 0.83
+  },
+  {
+    "entry_id": "tkb_modals_overlays_20",
+    "source": "testing_kb",
+    "source_reference": "W3C WAI-ARIA APG — Dialog (Modal) Pattern + WCAG 2.1 SC 2.1.2 (No Keyboard Trap)",
+    "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+    "title": "Modals, Overlays, Drawers & Clean Backdrop Dismissal",
+    "category": "modals_overlays",
+    "testing_technique": "Overlay Lifecycle & Backdrop Recovery Testing",
+    "domain_tags": ["ui", "spa", "ecommerce", "portfolio", "general"],
+    "principle_or_pattern": "Modals, cookie banners, detail lightboxes, and side drawers must open cleanly, trap focus only while open, dismiss via close button or Escape, and never leave invisible pointer-blocking backdrops behind.",
+    "applicable_surfaces": ["modal", "dialog", "overlay", "drawer", "sidenav", "banner", "cookie", "popup", "lightbox", "close", "dismiss"],
+    "test_strategy": "Open the overlay/modal, dismiss it via explicit close control or Escape key, and verify underlying page controls accept clicks without pointer interception.",
+    "expected_behavior": "Overlay opens and closes cleanly, restoring unobstructed hit-testing and focus to the parent page.",
+    "concrete_test_vectors": [
+      {"label": "Close Control Dismissal", "value": "Click Close/Dismiss button"},
+      {"label": "Keyboard Escape Dismissal", "value": "Press Escape key"}
+    ],
+    "oracle_checks": [
+      "Overlay DOM container/backdrop is hidden or removed after dismissal",
+      "Underlying page controls pass hit-test without pointer-event interception"
+    ],
+    "anti_patterns_or_false_positives": "Modal close buttons ('Close Dialog') are HTML overlay controls, NOT native browser alert/confirm/prompt dialogs.",
+    "empirical_prevalence": "WCAG 2.1 SC 2.1.2 & common SPA portal/backdrop leak defect class.",
+    "recommended_test_type": "functional_verification",
+    "recommended_input_profile": "none",
+    "severity_weight": 0.78
+  },
+  {
+    "entry_id": "tkb_native_dialogs_21",
+    "source": "testing_kb",
+    "source_reference": "WHATWG HTML Living Standard §8.8.1 — Simple Dialogs (alert, confirm, prompt)",
+    "source_url": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#simple-dialogs",
+    "title": "Native Browser Dialogs (Alert, Confirm, Prompt) Handling",
+    "category": "browser_dialogs",
+    "testing_technique": "Native Browser Dialog State-Transition Testing",
+    "domain_tags": ["ui", "forms", "general"],
+    "principle_or_pattern": "Triggers invoking window.alert(), window.confirm(), or window.prompt() block the JS event loop synchronously; verify both accept and cancel/dismiss branches as well as prompt text entry and follow-up UI feedback.",
+    "applicable_surfaces": ["alert", "alerts", "confirm", "prompt", "warning"],
+    "test_strategy": "Register Playwright dialog listeners, trigger alert/confirm/prompt buttons, exercise both cancel/dismiss and prompt-input branches, and verify dialog message text plus post-dialog responsiveness.",
+    "expected_behavior": "Native dialogs fire expected messages, honor cancel vs accept and prompt text cleanly, and restore full page interactivity.",
+    "concrete_test_vectors": [
+      {"label": "Confirm Cancel Branch", "value": "dialog.dismiss()"},
+      {"label": "Prompt Custom Value", "value": "qa_prompt_value"},
+      {"label": "Prompt Empty / Cancel", "value": "dialog.dismiss()"}
+    ],
+    "oracle_checks": [
+      "Playwright captures expected dialog.type ('alert' | 'confirm' | 'prompt') and non-empty message",
+      "Cancel vs accept branches produce distinct expected follow-up messages or state",
+      "Page remains interactive with zero frozen event loop or console errors"
+    ],
+    "anti_patterns_or_false_positives": "Applies strictly to native window.alert/confirm/prompt controls, not HTML modal dialogs.",
+    "empirical_prevalence": "WHATWG §8.8.1 synchronous prompt edge cases frequently break automated handlers and follow-up callbacks.",
+    "recommended_test_type": "functional_verification",
+    "recommended_input_profile": "none",
+    "severity_weight": 0.81
+  },
+  {
+    "entry_id": "tkb_navigation_22",
+    "source": "testing_kb",
+    "source_reference": "Graph-Based Web Navigation Coverage & RFC 9110 HTTP Status Semantics",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+    "title": "Navigation Graph Integrity, Deep-Linking & Dead-End Recovery",
+    "category": "navigation",
+    "testing_technique": "Navigation Graph & Deep-Link Integrity Testing",
+    "domain_tags": ["navigation", "spa", "mpa", "general"],
+    "principle_or_pattern": "Primary navigation links, SPA router links, breadcrumbs, and section anchors must resolve to valid distinct destinations without HTTP 404/500 responses, blank screens, or unrecoverable dead ends.",
+    "applicable_surfaces": ["navigation", "link", "menu", "tab", "routerlink", "navigation_dead_end", "link_bloat", "breadcrumb", "route"],
+    "test_strategy": "Follow unvisited internal routes or deep links, verify HTTP < 400 rendering with distinct headings/controls, and confirm return navigation works cleanly.",
+    "expected_behavior": "Destination route renders valid interactive content with HTTP 200 and clean return navigation.",
+    "concrete_test_vectors": [],
+    "oracle_checks": [
+      "HTTP status < 400 and non-empty meaningful heading/content rendered",
+      "Zero uncaught router or console errors on direct load or transition"
+    ],
+    "anti_patterns_or_false_positives": "Do not test persistent navbar links repeatedly on every sub-route once verified on the root screen.",
+    "empirical_prevalence": "Core SPA routing & broken-link regression surface.",
+    "recommended_test_type": "navigation_integrity",
+    "recommended_input_profile": "none",
+    "severity_weight": 0.68
+  },
+  {
+    "entry_id": "tkb_dynamic_dom_23",
+    "source": "testing_kb",
+    "source_reference": "WHATWG DOM §4.8 (Shadow Trees) + Playwright Semantic Locator Best Practices",
+    "source_url": "https://dom.spec.whatwg.org/#shadow-trees",
+    "title": "Dynamic DOM, Shadow DOM, Iframes & Obstructed Element Resilience",
+    "category": "dynamic_dom",
+    "testing_technique": "Dynamic DOM, Shadow Tree & Obstruction Resilience",
+    "domain_tags": ["spa", "web_components", "ui", "general"],
+    "principle_or_pattern": "Modern apps render dynamic UUID attributes, open Shadow DOM roots, nested iframes, scroll containers, and z-index overlays; test reachability and event behavior via semantic role/label locators rather than brittle IDs.",
+    "applicable_surfaces": ["dynamicid", "shadowdom", "shadow", "frame", "frames", "iframe", "hiddenlayers", "overlapped", "scrollbars", "visibility", "click", "classattr"],
+    "test_strategy": "Resolve target via durable semantic role/text locator (piercing Shadow DOM / same-origin frames), scroll into unobstructed viewport, and verify actual click/input effect.",
+    "expected_behavior": "Control resolves reliably across dynamic reloads, scrolls free of sticky obstruction, and executes cleanly without pointer interception.",
+    "concrete_test_vectors": [
+      {"label": "Reload Locator Stability", "value": "Re-resolve control by accessible role/name after page reload"}
+    ],
+    "oracle_checks": [
+      "Semantic locator resolves uniquely after DOM re-render / reload",
+      "Scroll-into-view clears overlapping containers so click/fill succeeds without interception"
+    ],
+    "anti_patterns_or_false_positives": "Intentionally hidden elements (display:none, visibility:hidden) should be verified for non-visibility rather than force-clicked.",
+    "empirical_prevalence": "Ocariza et al. (ESEM 2013 / IEEE TSE 2016): 65–68% of client-side JS bugs stem from DOM interaction faults.",
+    "recommended_test_type": "functional_verification",
+    "recommended_input_profile": "none",
+    "severity_weight": 0.80
+  },
+  {
+    "entry_id": "tkb_media_gallery_24",
+    "source": "testing_kb",
+    "source_reference": "W3C WAI-ARIA APG — Carousel & Disclosure Patterns",
+    "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/carousel/",
+    "title": "Media Galleries, Carousels, Showcases & Filterable Collections",
+    "category": "media_showcase",
+    "testing_technique": "Interactive Media & Collection Traversal Testing",
+    "domain_tags": ["portfolio", "ecommerce", "media", "content"],
+    "principle_or_pattern": "Image galleries, carousels, project/product showcases, and domain filter tabs must expand collections, step next/previous, open/close photo viewers cleanly, and load images without broken-image errors.",
+    "applicable_surfaces": ["gallery", "photo", "image", "carousel", "slider", "showcase", "project", "portfolio", "milestone", "art", "portrait", "skills"],
+    "test_strategy": "Exercise gallery expansion, next/previous carousel controls, category filter tabs, and lightbox open/close cycles while checking image load integrity.",
+    "expected_behavior": "Collections filter, expand, and cycle cleanly with intact media and zero JS or broken-image errors.",
+    "concrete_test_vectors": [],
+    "oracle_checks": [
+      "Next/Previous and category tab clicks visibly update active slide or filtered items",
+      "Lightbox viewer opens and closes cleanly leaving parent controls clickable"
+    ],
+    "anti_patterns_or_false_positives": "External portfolio links blocked by origin isolation belong in blocked_opportunities, not application risks.",
+    "empirical_prevalence": "Common interactive failure surface in content, portfolio, and e-commerce storefront UIs.",
+    "recommended_test_type": "functional_verification",
+    "recommended_input_profile": "none",
+    "severity_weight": 0.72
+  },
+  {
+    "entry_id": "tkb_i18n_25",
+    "source": "testing_kb",
+    "source_reference": "W3C Internationalization (i18n) Best Practices + Unicode U+00A0 Normalization",
+    "source_url": "https://www.w3.org/International/",
+    "title": "Internationalization (i18n), Locale Switching & Character Encoding",
+    "category": "i18n",
+    "testing_technique": "Localization & Unicode Character Resilience Testing",
+    "domain_tags": ["ecommerce", "saas", "content", "general"],
+    "principle_or_pattern": "Locale switchers and Unicode/non-breaking-space labels must translate cleanly without exposing raw i18n keys (e.g., 'NAV.LOGIN'), breaking layout overlap, or failing string matching on U+00A0 spaces.",
+    "applicable_surfaces": ["language", "locale", "i18n", "translate", "nbsp", "unicode", "currency"],
+    "test_strategy": "Exercise locale controls or Unicode/NBSP text controls and verify clean rendering, intact event bindings, and absence of missing translation tokens.",
+    "expected_behavior": "UI renders localized text and Unicode characters cleanly without missing keys, layout overflow, or broken clicks.",
+    "concrete_test_vectors": [
+      {"label": "Accented / Unicode Input", "value": "Café résumé — 日本語"}
+    ],
+    "oracle_checks": [
+      "No raw translation placeholder keys exposed in visible DOM",
+      "Controls containing non-breaking spaces or Unicode remain interactive"
+    ],
+    "anti_patterns_or_false_positives": "Avoid cycling through every locale on every page during exploration to prevent i18n state explosion.",
+    "empirical_prevalence": "Frequent layout-overflow and string-matching defect class in globalized SPAs.",
+    "recommended_test_type": "functional_verification",
+    "recommended_input_profile": "none",
+    "severity_weight": 0.70
+  },
+  {
+    "entry_id": "tkb_a11y_26",
+    "source": "testing_kb",
+    "source_reference": "W3C WCAG 2.2 Level AA — SC 4.1.2 (Name/Role/Value) & SC 4.1.3 (Status Messages)",
+    "source_url": "https://www.w3.org/TR/WCAG22/",
+    "title": "Accessibility, Skip Links, Focus Management & ARIA Semantics",
+    "category": "accessibility",
+    "testing_technique": "ARIA Semantics & Keyboard Accessibility Verification",
+    "domain_tags": ["a11y", "ui", "portfolio", "saas", "general"],
+    "principle_or_pattern": "Interactive applications must expose accurate accessible names, working skip-to-content links, synchronized aria-expanded/aria-selected attributes, and ARIA live status messages for dynamic updates.",
+    "applicable_surfaces": ["skip", "accessibility", "focus", "tab", "aria", "keyboard", "landmark", "region", "toast", "status"],
+    "test_strategy": "Activate controls via accessible role/name locators, inspect ARIA state transitions (aria-expanded/selected/invalid), and verify keyboard Tab/Enter reachability.",
+    "expected_behavior": "Accessible roles and ARIA states update coherently on interaction and controls remain reachable via keyboard focus.",
+    "concrete_test_vectors": [
+      {"label": "Keyboard Activation", "value": "Tab -> Enter / Space"}
+    ],
+    "oracle_checks": [
+      "Interactive elements expose non-empty accessible names and valid ARIA roles",
+      "Dynamic status/error updates surface visibly without stealing or trapping focus"
+    ],
+    "anti_patterns_or_false_positives": "Decorative icons with aria-hidden='true' inside labeled buttons are compliant by design.",
+    "empirical_prevalence": "W3C WCAG 2.2 AA baseline governing accessible web interactivity.",
+    "recommended_test_type": "functional_verification",
+    "recommended_input_profile": "none",
+    "severity_weight": 0.72
+  },
+  {
+    "entry_id": "tkb_coverage_gap_27",
+    "source": "testing_kb",
+    "source_reference": "Risk-Informed Model-Based Testing (MBT) Coverage Expansion",
+    "source_url": "https://www.istqb.org/certifications/certified-tester-foundation-level",
+    "title": "Incomplete Workflow Completion & Unexplored Capability Probing",
+    "category": "coverage_expansion",
+    "testing_technique": "Coverage-Gap Expansion",
+    "domain_tags": ["general", "workflows", "coverage"],
+    "principle_or_pattern": "Discovered capabilities still in observed or partially_explored status, unvisited internal routes, and workflows with missing_steps carry the highest epistemic uncertainty and maximize information gain per test.",
+    "applicable_surfaces": ["unexplored", "observed", "inferred", "partially_explored", "missing_steps", "incomplete", "gap"],
+    "test_strategy": "Target unvisited functional areas or missing terminal steps of incomplete workflows before repeating already replay-verified features.",
+    "expected_behavior": "Unverified capability transitions cleanly into demonstrated behavior or exposes a concrete runtime/functional fault.",
+    "concrete_test_vectors": [],
+    "oracle_checks": [
+      "Unvisited route or control produces distinct interactive state or behavioral evidence",
+      "Zero HTTP 4xx/5xx or uncaught JS errors on entry and execution"
+    ],
+    "anti_patterns_or_false_positives": "Do not treat unclicked persistent header links as high-value functional coverage gaps.",
+    "empirical_prevalence": "Core model-based autonomous testing principle balancing breadth and depth under finite budgets.",
+    "recommended_test_type": "functional_verification",
+    "recommended_input_profile": "normal",
+    "severity_weight": 0.84
+  },
+  {
+    "entry_id": "tkb_defect_cluster_28",
+    "source": "testing_kb",
+    "source_reference": "ISTQB CTFL v4.0 §1.3 — Testing Principle 4 (Defects Cluster Together)",
+    "source_url": "https://www.istqb.org/certifications/certified-tester-foundation-level",
+    "title": "Defect-Cluster Neighbor Probing & Targeted Regression",
+    "category": "defect_clustering",
+    "testing_technique": "Defect-Cluster Neighbor Probing",
+    "domain_tags": ["reliability", "regression", "general"],
+    "principle_or_pattern": "Empirical defect distributions follow Pareto clustering: a small subset of modules, forms, or APIs harbors the majority of faults. When testing history validates a defect on a route, sibling controls deserve elevated priority.",
+    "applicable_surfaces": ["regression", "defect", "sibling", "cluster", "validated_defect", "potential_defect", "risk_driven"],
+    "test_strategy": "Elevate untested sibling controls, adjacent parameters, and related workflows on routes where Phase 3 history recorded a validated or potential defect.",
+    "expected_behavior": "Sibling controls and neighboring flows execute cleanly without sharing the same defect root cause.",
+    "concrete_test_vectors": [],
+    "oracle_checks": [
+      "Sibling controls pass without reproducing the neighboring defect signature"
+    ],
+    "anti_patterns_or_false_positives": "Down-rank the exact already-passed (action, test_type) pair while boosting untested siblings on the same defect-prone feature.",
+    "empirical_prevalence": "ISTQB Principle 4 (Pareto defect clustering across software modules).",
+    "recommended_test_type": "risk_driven",
+    "recommended_input_profile": "boundary",
+    "severity_weight": 0.89
+  },
+  {
+    "entry_id": "tkb_xss_output_29",
+    "source": "testing_kb",
+    "source_reference": "OWASP WSTG v4.2 — WSTG-INPV-01 & WSTG-CLNT-01 (Reflected & DOM XSS) / CWE-79",
+    "source_url": "https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/07-Input_Validation_Testing/",
+    "title": "Output Encoding & Reflected/DOM XSS Resilience (Benign Canary Probe)",
+    "category": "output_encoding_xss",
+    "testing_technique": "Benign Markup / Output-Encoding Resilience Testing",
+    "domain_tags": ["security", "forms", "search", "inputs", "spa"],
+    "principle_or_pattern": "User-entered text reflected into search headings, comments, feedback lists, or dynamic labels must be HTML-escaped as literal text rather than parsed as executable HTML/DOM markup.",
+    "applicable_surfaces": ["search", "comment", "review", "feedback", "profile", "name", "textbox", "textarea", "textinput", "chat"],
+    "test_strategy": "Submit a safe, non-destructive HTML markup canary (e.g., <b>qa_canary</b> or qa_probe'\"<>) and verify it renders as escaped literal text rather than injected DOM elements or script execution.",
+    "expected_behavior": "Markup characters render safely as escaped literal text with zero injected DOM tags, zero unexpected dialogs, and zero console errors.",
+    "concrete_test_vectors": [
+      {"label": "Benign HTML Canary", "value": "qa_probe'\"<>"},
+      {"label": "Benign Tag Reflection Check", "value": "<b>qa_text</b>"}
+    ],
+    "oracle_checks": [
+      "Submitted angle brackets render as escaped text, never as active injected DOM nodes",
+      "Zero unexpected alert/script execution or HTTP 500 responses"
+    ],
+    "anti_patterns_or_false_positives": "Never send destructive XSS exploits; benign angle-bracket/tag canaries detect missing output encoding safely.",
+    "empirical_prevalence": "MITRE CWE-79 (Cross-Site Scripting) ranked #1 in MITRE CWE Top 25 (2024).",
+    "recommended_test_type": "boundary_input",
+    "recommended_input_profile": "special_chars",
+    "severity_weight": 0.94
+  },
+  {
+    "entry_id": "tkb_csrf_state_30",
+    "source": "testing_kb",
+    "source_reference": "OWASP WSTG v4.2 — WSTG-SESS-05 (Cross-Site Request Forgery) / CWE-352",
+    "source_url": "https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/06-Session_Management_Testing/",
+    "title": "State-Changing Form & Mutation Request Integrity (CSRF / Replay Guard)",
+    "category": "csrf_mutation_integrity",
+    "testing_technique": "Mutation Integrity & Double-Submit Guard Testing",
+    "domain_tags": ["security", "forms", "api", "ecommerce", "saas"],
+    "principle_or_pattern": "State-changing POST/PUT/DELETE forms and API actions should enforce anti-CSRF tokens / SameSite cookies and prevent duplicate mutations on rapid re-submission.",
+    "applicable_surfaces": ["post", "put", "patch", "delete", "submit", "save", "order", "feedback", "review", "profile", "settings", "password"],
+    "test_strategy": "Inspect state-changing form/API requests for clean HTTP 2xx handling, button in-flight disabling/debouncing, and absence of duplicate side effects.",
+    "expected_behavior": "State-changing submission executes once cleanly with proper HTTP status and zero HTTP 409/500 concurrency errors.",
+    "concrete_test_vectors": [],
+    "oracle_checks": [
+      "Mutation endpoint completes with HTTP 2xx and single deterministic side effect",
+      "No HTTP 500 or unhandled duplicate-key error on submit"
+    ],
+    "anti_patterns_or_false_positives": "Skip destructive mutations unless explicitly authorized in ExplorationConfig.",
+    "empirical_prevalence": "MITRE CWE-352 (CSRF) ranked #4 in MITRE CWE Top 25 (2024).",
+    "recommended_test_type": "risk_driven",
+    "recommended_input_profile": "normal",
+    "severity_weight": 0.87
+  },
+  {
+    "entry_id": "tkb_bola_api_31",
+    "source": "testing_kb",
+    "source_reference": "OWASP API Security Top 10 (2023) — API1:2023 (BOLA) & API5:2023 (BFLA)",
+    "source_url": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/",
+    "title": "API Object & Function Level Authorization (BOLA / BFLA Surface Checks)",
+    "category": "api_authorization",
+    "testing_technique": "API Access-Control & Invalid-ID Boundary Testing",
+    "domain_tags": ["api", "security", "saas", "ecommerce"],
+    "principle_or_pattern": "REST/GraphQL endpoints containing resource IDs (/api/users/:id, /api/orders/:id, /api/baskets/:id) must enforce object ownership and gracefully reject invalid or unauthorized IDs with HTTP 401/403/404 rather than leaking data or crashing with 500.",
+    "applicable_surfaces": ["api", "basket", "order", "user", "account", "profile", "item", "product", "detail", "id", "admin"],
+    "test_strategy": "Verify observed resource-scoped API interactions return clean 2xx for authorized objects and never return HTTP 500 or leak foreign object properties.",
+    "expected_behavior": "Resource endpoints enforce object/function authorization cleanly with 401/403/404 on invalid/unauthorized access and zero HTTP 500.",
+    "concrete_test_vectors": [],
+    "oracle_checks": [
+      "Authorized read returns HTTP 200 with expected schema",
+      "Unauthorized/invalid resource access never returns HTTP 500 or foreign user fields"
+    ],
+    "anti_patterns_or_false_positives": "Passive read-only observation only; never attempt unauthorized writes or destructive ID tampering.",
+    "empirical_prevalence": "OWASP API1:2023 (#1 API risk) & API5:2023; MITRE CWE-862 (#9 in 2024).",
+    "recommended_test_type": "risk_driven",
+    "recommended_input_profile": "none",
+    "severity_weight": 0.90
+  },
+  {
+    "entry_id": "tkb_wcag22_focus_target_32",
+    "source": "testing_kb",
+    "source_reference": "W3C WCAG 2.2 Recommendation — SC 2.4.11 (Focus Not Obscured), SC 2.5.8 (Target Size), SC 3.3.8 (Accessible Auth)",
+    "source_url": "https://www.w3.org/TR/WCAG22/",
+    "title": "WCAG 2.2 Focus Not Obscured, Pointer Target Size & Accessible Auth",
+    "category": "wcag22_usability",
+    "testing_technique": "Pointer-Obstruction & WCAG 2.2 Interactability Testing",
+    "domain_tags": ["a11y", "ui", "forms", "responsive", "auth"],
+    "principle_or_pattern": "WCAG 2.2 mandates that focused inputs/buttons are not hidden behind sticky headers/footers (SC 2.4.11), pointer targets meet >= 24x24 CSS px minimum (SC 2.5.8), and auth fields allow paste/password-managers (SC 3.3.8).",
+    "applicable_surfaces": ["overlapped", "sticky", "scrollbars", "hiddenlayers", "focus", "input", "button", "login", "password", "cookie", "banner"],
+    "test_strategy": "Scroll target controls into view, verify hit-testing is unobstructed by sticky headers/containers, verify password inputs accept paste/fill, and verify entered values persist.",
+    "expected_behavior": "Focused interactive elements remain visible and clickable without pointer interception, and auth fields accept programmatic/paste entry cleanly.",
+    "concrete_test_vectors": [
+      {"label": "Scroll & Fill Overlapped Field", "value": "QA_Unobstructed_Entry"}
+    ],
+    "oracle_checks": [
+      "Element scrolls into unobstructed viewport without pointer-event interception",
+      "Input retains entered value cleanly after focus and blur"
+    ],
+    "anti_patterns_or_false_positives": "Inline links within text paragraphs are exempt from WCAG 2.2 SC 2.5.8 24x24px sizing.",
+    "empirical_prevalence": "W3C WCAG 2.2 (2023–2024 W3C Recommendation) core interaction accessibility criteria.",
+    "recommended_test_type": "form_validation",
+    "recommended_input_profile": "normal",
+    "severity_weight": 0.81
+  },
+  {
+    "entry_id": "tkb_browser_history_33",
+    "source": "testing_kb",
+    "source_reference": "WHATWG HTML Living Standard §7.2 — Session History & SPA Client-Side Routing",
+    "source_url": "https://html.spec.whatwg.org/multipage/nav-history-apis.html",
+    "title": "Browser Back/Forward Navigation, Reload & Deep-Link State Consistency",
+    "category": "history_routing",
+    "testing_technique": "Session-History & Reload Resilience Testing",
+    "domain_tags": ["spa", "navigation", "ecommerce", "saas"],
+    "principle_or_pattern": "SPAs using History API or hash routing frequently break when users reload a deep route, click browser Back/Forward mid-workflow, or revisit a filtered URL—yielding 404s, blank views, or stale modal states.",
+    "applicable_surfaces": ["route", "history", "back", "reload", "deep_link", "search", "detail", "product", "wizard", "step"],
+    "test_strategy": "Navigate to a feature route, trigger reload or Back/Forward transition, and verify the page renders cleanly without 404, blank DOM, or uncaught router exceptions.",
+    "expected_behavior": "Deep route reload and Back/Forward transitions restore valid UI content with HTTP 200 and zero router errors.",
+    "concrete_test_vectors": [],
+    "oracle_checks": [
+      "Direct URL reload returns HTTP 200 and renders expected route heading/content",
+      "Browser Back returns cleanly to parent screen without console errors"
+    ],
+    "anti_patterns_or_false_positives": "Ephemeral in-memory modal state closing on full page reload is normal unless URL-encoded.",
+    "empirical_prevalence": "Major SPA deployment & client-router defect class across React/Angular/Vue applications.",
+    "recommended_test_type": "navigation_integrity",
+    "recommended_input_profile": "none",
+    "severity_weight": 0.76
+  },
+  {
+    "entry_id": "tkb_input_paste_debounce_34",
+    "source": "testing_kb",
+    "source_reference": "W3C UI Events + Modern SPA Controlled-Input & Debounce Testing",
+    "source_url": "https://www.w3.org/TR/uievents/",
+    "title": "Controlled Inputs, Clear/Reset, Debounced Search & Copy/Paste Events",
+    "category": "spa_input_events",
+    "testing_technique": "Controlled-Input Event & Clear/Reset Verification",
+    "domain_tags": ["spa", "forms", "inputs", "search", "general"],
+    "principle_or_pattern": "Framework-controlled inputs (React onChange, Angular ngModel, Vue v-model) and debounced search bars often fail when cleared, pasted, or filled rapidly without triggering keyup/input/blur events.",
+    "applicable_surfaces": ["clearinput", "textinput", "search", "autocomplete", "debounce", "clipboard", "copy", "paste", "textbox", "input"],
+    "test_strategy": "Fill controlled input, trigger clear/reset or blur, and verify DOM .value and bound UI state synchronize immediately without stale text reappearing.",
+    "expected_behavior": "Cleared or edited input updates both DOM value and bound application state cleanly with zero console errors.",
+    "concrete_test_vectors": [
+      {"label": "Fill Then Clear Sequence", "value": "Temporary Text -> Clear -> ''"}
+    ],
+    "oracle_checks": [
+      "After clearing, input value equals '' and stays empty after blur/re-render",
+      "Debounced filter/search settles cleanly to match final input value"
+    ],
+    "anti_patterns_or_false_positives": "Wait briefly for debounced handlers (300–500ms) before concluding an input had no effect.",
+    "empirical_prevalence": "Ocariza et al. (TSE 2016) DOM-to-JS state desynchronization failure class.",
+    "recommended_test_type": "functional_verification",
+    "recommended_input_profile": "normal",
+    "severity_weight": 0.79
+  }
+]

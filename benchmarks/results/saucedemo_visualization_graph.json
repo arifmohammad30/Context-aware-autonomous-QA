@@ -1,0 +1,642 @@
+{
+  "schema_version": "5.3.0",
+  "summary": {
+    "nodes": 41,
+    "edges": 75
+  },
+  "nodes": [
+    {
+      "id": "runv5_b5a385a1561f",
+      "label": "Run runv5_b5a385a1561f",
+      "kind": "ExplorationRunV5",
+      "url": "http://127.0.0.1:8103",
+      "mode": "hybrid"
+    },
+    {
+      "id": "tpl_55353c9b516b",
+      "label": "/",
+      "kind": "PageTemplateV5",
+      "heading": "Swag Labs"
+    },
+    {
+      "id": "tpl_3a74e40b9e45",
+      "label": "/inventory.html",
+      "kind": "PageTemplateV5",
+      "heading": "Products"
+    },
+    {
+      "id": "tpl_ccaaaf78583b",
+      "label": "/inventory.html",
+      "kind": "PageTemplateV5",
+      "heading": "Products"
+    },
+    {
+      "id": "tpl_46bdcd234e9c",
+      "label": "/cart.html",
+      "kind": "PageTemplateV5",
+      "heading": "Your Cart"
+    },
+    {
+      "id": "tpl_748d53b6c0dd",
+      "label": "/inventory-item.html?id=*",
+      "kind": "PageTemplateV5",
+      "heading": "Inventory Item"
+    },
+    {
+      "id": "tpl_5aa9d4f83d93",
+      "label": "/checkout-step-one.html",
+      "kind": "PageTemplateV5",
+      "heading": "Checkout: Your Information"
+    },
+    {
+      "id": "tpl_7eefd4748472",
+      "label": "/checkout-step-two.html",
+      "kind": "PageTemplateV5",
+      "heading": "Checkout: Overview"
+    },
+    {
+      "id": "tpl_f37a8a463430",
+      "label": "/inventory-item.html?id=*",
+      "kind": "PageTemplateV5",
+      "heading": "Inventory Item"
+    },
+    {
+      "id": "tpl_a37265eebf3e",
+      "label": "/cart.html",
+      "kind": "PageTemplateV5",
+      "heading": "Your Cart"
+    },
+    {
+      "id": "sub_b4823ba9b699",
+      "label": "/ (base)",
+      "kind": "BehavioralSubStateV5"
+    },
+    {
+      "id": "sub_fa47e061187f",
+      "label": "/inventory.html (base)",
+      "kind": "BehavioralSubStateV5"
+    },
+    {
+      "id": "sub_8b374e717fe5",
+      "label": "/inventory.html (base)",
+      "kind": "BehavioralSubStateV5"
+    },
+    {
+      "id": "sub_98088a5de0d0",
+      "label": "/cart.html (base)",
+      "kind": "BehavioralSubStateV5"
+    },
+    {
+      "id": "sub_dedecf9ca4df",
+      "label": "/inventory-item.html?id=* (base)",
+      "kind": "BehavioralSubStateV5"
+    },
+    {
+      "id": "sub_112ce7663fce",
+      "label": "/checkout-step-one.html (base)",
+      "kind": "BehavioralSubStateV5"
+    },
+    {
+      "id": "sub_24c312aacf02",
+      "label": "/checkout-step-two.html (base)",
+      "kind": "BehavioralSubStateV5"
+    },
+    {
+      "id": "sub_21d1e0047c8d",
+      "label": "/inventory-item.html?id=* (base)",
+      "kind": "BehavioralSubStateV5"
+    },
+    {
+      "id": "sub_a7d232dbb0da",
+      "label": "/cart.html (base)",
+      "kind": "BehavioralSubStateV5"
+    },
+    {
+      "id": "fn_0bf4e2702e39",
+      "label": "home_page",
+      "kind": "FunctionalityV5",
+      "category": "interactive"
+    },
+    {
+      "id": "fn_ef14f4367ea9",
+      "label": "product_catalog",
+      "kind": "FunctionalityV5",
+      "category": "catalog"
+    },
+    {
+      "id": "fn_235703a5534c",
+      "label": "inventory_product_cart_ops",
+      "kind": "FunctionalityV5",
+      "category": "cart_checkout"
+    },
+    {
+      "id": "fn_41154ac0d22d",
+      "label": "product_catalog_duplicate",
+      "kind": "FunctionalityV5",
+      "category": "catalog"
+    },
+    {
+      "id": "fn_0b2c533f3ad0",
+      "label": "inventory_product_cart_ops_duplicate",
+      "kind": "FunctionalityV5",
+      "category": "cart_checkout"
+    },
+    {
+      "id": "fn_6357dd1d8d7a",
+      "label": "shopping_cart",
+      "kind": "FunctionalityV5",
+      "category": "cart_checkout"
+    },
+    {
+      "id": "fn_60fd3d03a36c",
+      "label": "inventory_item_detail",
+      "kind": "FunctionalityV5",
+      "category": "catalog"
+    },
+    {
+      "id": "fn_5b94ea8841ad",
+      "label": "inventory_item_cart_ops",
+      "kind": "FunctionalityV5",
+      "category": "cart_checkout"
+    },
+    {
+      "id": "fn_ee100a0f1474",
+      "label": "checkout_information",
+      "kind": "FunctionalityV5",
+      "category": "cart_checkout"
+    },
+    {
+      "id": "fn_3b15efe4a1a0",
+      "label": "checkout_overview",
+      "kind": "FunctionalityV5",
+      "category": "cart_checkout"
+    },
+    {
+      "id": "fn_7538b6392483",
+      "label": "inventory_item_detail_duplicate",
+      "kind": "FunctionalityV5",
+      "category": "catalog"
+    },
+    {
+      "id": "fn_02459abe6426",
+      "label": "inventory_item_cart_ops_duplicate",
+      "kind": "FunctionalityV5",
+      "category": "cart_checkout"
+    },
+    {
+      "id": "fn_c1daad20ab1e",
+      "label": "shopping_cart_duplicate",
+      "kind": "FunctionalityV5",
+      "category": "cart_checkout"
+    },
+    {
+      "id": "ent_e02a186a1d96",
+      "label": "Product",
+      "kind": "DomainEntityV5"
+    },
+    {
+      "id": "ent_31d3ff0203ae",
+      "label": "UserCredentials",
+      "kind": "DomainEntityV5"
+    },
+    {
+      "id": "ent_16667da6c517",
+      "label": "CheckoutOrder",
+      "kind": "DomainEntityV5"
+    },
+    {
+      "id": "ent_2bcf8183ba9c",
+      "label": "Cart",
+      "kind": "DomainEntityV5"
+    },
+    {
+      "id": "exec5_955d47deb7c2",
+      "label": "[passed] Reject empty submission on home_page (Login)",
+      "kind": "ExecutionRecordV5",
+      "verdict": "passed"
+    },
+    {
+      "id": "exec5_291fe44d3786",
+      "label": "[passed] Verify item identity & price consistency from",
+      "kind": "ExecutionRecordV5",
+      "verdict": "passed"
+    },
+    {
+      "id": "exec5_1889cc809181",
+      "label": "[passed] [Dual-RAG Fused] Accessibility, Skip Links, F",
+      "kind": "ExecutionRecordV5",
+      "verdict": "passed"
+    },
+    {
+      "id": "exec5_fe0b2ae54ad2",
+      "label": "[inconclusive] Verify item identity & price consistency from",
+      "kind": "ExecutionRecordV5",
+      "verdict": "inconclusive"
+    },
+    {
+      "id": "exec5_fc4799d54b23",
+      "label": "[inconclusive] Verify item identity & price consistency from",
+      "kind": "ExecutionRecordV5",
+      "verdict": "inconclusive"
+    }
+  ],
+  "edges": [
+    {
+      "source": "runv5_b5a385a1561f",
+      "target": "tpl_55353c9b516b",
+      "type": "HAS_TEMPLATE"
+    },
+    {
+      "source": "runv5_b5a385a1561f",
+      "target": "tpl_3a74e40b9e45",
+      "type": "HAS_TEMPLATE"
+    },
+    {
+      "source": "runv5_b5a385a1561f",
+      "target": "tpl_ccaaaf78583b",
+      "type": "HAS_TEMPLATE"
+    },
+    {
+      "source": "runv5_b5a385a1561f",
+      "target": "tpl_46bdcd234e9c",
+      "type": "HAS_TEMPLATE"
+    },
+    {
+      "source": "runv5_b5a385a1561f",
+      "target": "tpl_748d53b6c0dd",
+      "type": "HAS_TEMPLATE"
+    },
+    {
+      "source": "runv5_b5a385a1561f",
+      "target": "tpl_5aa9d4f83d93",
+      "type": "HAS_TEMPLATE"
+    },
+    {
+      "source": "runv5_b5a385a1561f",
+      "target": "tpl_7eefd4748472",
+      "type": "HAS_TEMPLATE"
+    },
+    {
+      "source": "runv5_b5a385a1561f",
+      "target": "tpl_f37a8a463430",
+      "type": "HAS_TEMPLATE"
+    },
+    {
+      "source": "runv5_b5a385a1561f",
+      "target": "tpl_a37265eebf3e",
+      "type": "HAS_TEMPLATE"
+    },
+    {
+      "source": "tpl_55353c9b516b",
+      "target": "sub_b4823ba9b699",
+      "type": "HAS_SUBSTATE"
+    },
+    {
+      "source": "tpl_3a74e40b9e45",
+      "target": "sub_fa47e061187f",
+      "type": "HAS_SUBSTATE"
+    },
+    {
+      "source": "tpl_ccaaaf78583b",
+      "target": "sub_8b374e717fe5",
+      "type": "HAS_SUBSTATE"
+    },
+    {
+      "source": "tpl_46bdcd234e9c",
+      "target": "sub_98088a5de0d0",
+      "type": "HAS_SUBSTATE"
+    },
+    {
+      "source": "tpl_748d53b6c0dd",
+      "target": "sub_dedecf9ca4df",
+      "type": "HAS_SUBSTATE"
+    },
+    {
+      "source": "tpl_5aa9d4f83d93",
+      "target": "sub_112ce7663fce",
+      "type": "HAS_SUBSTATE"
+    },
+    {
+      "source": "tpl_7eefd4748472",
+      "target": "sub_24c312aacf02",
+      "type": "HAS_SUBSTATE"
+    },
+    {
+      "source": "tpl_f37a8a463430",
+      "target": "sub_21d1e0047c8d",
+      "type": "HAS_SUBSTATE"
+    },
+    {
+      "source": "tpl_a37265eebf3e",
+      "target": "sub_a7d232dbb0da",
+      "type": "HAS_SUBSTATE"
+    },
+    {
+      "source": "sub_b4823ba9b699",
+      "target": "sub_fa47e061187f",
+      "type": "CAUSAL_TRANSITION",
+      "label": "Login"
+    },
+    {
+      "source": "sub_fa47e061187f",
+      "target": "sub_8b374e717fe5",
+      "type": "CAUSAL_TRANSITION",
+      "label": "Add to cart"
+    },
+    {
+      "source": "sub_8b374e717fe5",
+      "target": "sub_98088a5de0d0",
+      "type": "CAUSAL_TRANSITION",
+      "label": "Cart, 1 items"
+    },
+    {
+      "source": "sub_98088a5de0d0",
+      "target": "sub_8b374e717fe5",
+      "type": "CAUSAL_TRANSITION",
+      "label": "Continue Shopping"
+    },
+    {
+      "source": "sub_8b374e717fe5",
+      "target": "sub_dedecf9ca4df",
+      "type": "CAUSAL_TRANSITION",
+      "label": "View details for Sauce Labs Backpack"
+    },
+    {
+      "source": "sub_dedecf9ca4df",
+      "target": "sub_98088a5de0d0",
+      "type": "CAUSAL_TRANSITION",
+      "label": "Cart, 1 items"
+    },
+    {
+      "source": "sub_98088a5de0d0",
+      "target": "sub_112ce7663fce",
+      "type": "CAUSAL_TRANSITION",
+      "label": "Checkout"
+    },
+    {
+      "source": "sub_112ce7663fce",
+      "target": "sub_24c312aacf02",
+      "type": "CAUSAL_TRANSITION",
+      "label": "Continue"
+    },
+    {
+      "source": "sub_24c312aacf02",
+      "target": "sub_98088a5de0d0",
+      "type": "CAUSAL_TRANSITION",
+      "label": "Cart, 1 items"
+    },
+    {
+      "source": "sub_98088a5de0d0",
+      "target": "sub_98088a5de0d0",
+      "type": "CAUSAL_TRANSITION",
+      "label": "Cart, 1 items"
+    },
+    {
+      "source": "sub_98088a5de0d0",
+      "target": "sub_dedecf9ca4df",
+      "type": "CAUSAL_TRANSITION",
+      "label": "View details for Sauce Labs Backpack"
+    },
+    {
+      "source": "sub_dedecf9ca4df",
+      "target": "sub_dedecf9ca4df",
+      "type": "CAUSAL_TRANSITION",
+      "label": "Remove"
+    },
+    {
+      "source": "sub_dedecf9ca4df",
+      "target": "sub_dedecf9ca4df",
+      "type": "CAUSAL_TRANSITION",
+      "label": "Add to cart"
+    },
+    {
+      "source": "sub_dedecf9ca4df",
+      "target": "sub_21d1e0047c8d",
+      "type": "CAUSAL_TRANSITION",
+      "label": "Open Menu"
+    },
+    {
+      "source": "sub_21d1e0047c8d",
+      "target": "sub_8b374e717fe5",
+      "type": "CAUSAL_TRANSITION",
+      "label": "All Items"
+    },
+    {
+      "source": "sub_8b374e717fe5",
+      "target": "sub_8b374e717fe5",
+      "type": "CAUSAL_TRANSITION",
+      "label": "Remove"
+    },
+    {
+      "source": "sub_8b374e717fe5",
+      "target": "sub_98088a5de0d0",
+      "type": "CAUSAL_TRANSITION",
+      "label": "Cart, empty"
+    },
+    {
+      "source": "sub_98088a5de0d0",
+      "target": "sub_98088a5de0d0",
+      "type": "CAUSAL_TRANSITION",
+      "label": "Cart, empty"
+    },
+    {
+      "source": "sub_98088a5de0d0",
+      "target": "sub_a7d232dbb0da",
+      "type": "CAUSAL_TRANSITION",
+      "label": "Open Menu"
+    },
+    {
+      "source": "sub_a7d232dbb0da",
+      "target": "sub_8b374e717fe5",
+      "type": "CAUSAL_TRANSITION",
+      "label": "All Items"
+    },
+    {
+      "source": "sub_8b374e717fe5",
+      "target": "sub_dedecf9ca4df",
+      "type": "CAUSAL_TRANSITION",
+      "label": "View details for Sauce Labs Bike Light"
+    },
+    {
+      "source": "sub_dedecf9ca4df",
+      "target": "sub_98088a5de0d0",
+      "type": "CAUSAL_TRANSITION",
+      "label": "Cart, empty"
+    },
+    {
+      "source": "runv5_b5a385a1561f",
+      "target": "fn_0bf4e2702e39",
+      "type": "HAS_FUNCTIONALITY"
+    },
+    {
+      "source": "fn_0bf4e2702e39",
+      "target": "sub_b4823ba9b699",
+      "type": "ON_SUBSTATE"
+    },
+    {
+      "source": "runv5_b5a385a1561f",
+      "target": "fn_ef14f4367ea9",
+      "type": "HAS_FUNCTIONALITY"
+    },
+    {
+      "source": "fn_ef14f4367ea9",
+      "target": "sub_fa47e061187f",
+      "type": "ON_SUBSTATE"
+    },
+    {
+      "source": "runv5_b5a385a1561f",
+      "target": "fn_235703a5534c",
+      "type": "HAS_FUNCTIONALITY"
+    },
+    {
+      "source": "fn_235703a5534c",
+      "target": "sub_fa47e061187f",
+      "type": "ON_SUBSTATE"
+    },
+    {
+      "source": "runv5_b5a385a1561f",
+      "target": "fn_41154ac0d22d",
+      "type": "HAS_FUNCTIONALITY"
+    },
+    {
+      "source": "fn_41154ac0d22d",
+      "target": "sub_8b374e717fe5",
+      "type": "ON_SUBSTATE"
+    },
+    {
+      "source": "runv5_b5a385a1561f",
+      "target": "fn_0b2c533f3ad0",
+      "type": "HAS_FUNCTIONALITY"
+    },
+    {
+      "source": "fn_0b2c533f3ad0",
+      "target": "sub_8b374e717fe5",
+      "type": "ON_SUBSTATE"
+    },
+    {
+      "source": "runv5_b5a385a1561f",
+      "target": "fn_6357dd1d8d7a",
+      "type": "HAS_FUNCTIONALITY"
+    },
+    {
+      "source": "fn_6357dd1d8d7a",
+      "target": "sub_98088a5de0d0",
+      "type": "ON_SUBSTATE"
+    },
+    {
+      "source": "runv5_b5a385a1561f",
+      "target": "fn_60fd3d03a36c",
+      "type": "HAS_FUNCTIONALITY"
+    },
+    {
+      "source": "fn_60fd3d03a36c",
+      "target": "sub_dedecf9ca4df",
+      "type": "ON_SUBSTATE"
+    },
+    {
+      "source": "runv5_b5a385a1561f",
+      "target": "fn_5b94ea8841ad",
+      "type": "HAS_FUNCTIONALITY"
+    },
+    {
+      "source": "fn_5b94ea8841ad",
+      "target": "sub_dedecf9ca4df",
+      "type": "ON_SUBSTATE"
+    },
+    {
+      "source": "runv5_b5a385a1561f",
+      "target": "fn_ee100a0f1474",
+      "type": "HAS_FUNCTIONALITY"
+    },
+    {
+      "source": "fn_ee100a0f1474",
+      "target": "sub_112ce7663fce",
+      "type": "ON_SUBSTATE"
+    },
+    {
+      "source": "runv5_b5a385a1561f",
+      "target": "fn_3b15efe4a1a0",
+      "type": "HAS_FUNCTIONALITY"
+    },
+    {
+      "source": "fn_3b15efe4a1a0",
+      "target": "sub_24c312aacf02",
+      "type": "ON_SUBSTATE"
+    },
+    {
+      "source": "runv5_b5a385a1561f",
+      "target": "fn_7538b6392483",
+      "type": "HAS_FUNCTIONALITY"
+    },
+    {
+      "source": "fn_7538b6392483",
+      "target": "sub_21d1e0047c8d",
+      "type": "ON_SUBSTATE"
+    },
+    {
+      "source": "runv5_b5a385a1561f",
+      "target": "fn_02459abe6426",
+      "type": "HAS_FUNCTIONALITY"
+    },
+    {
+      "source": "fn_02459abe6426",
+      "target": "sub_21d1e0047c8d",
+      "type": "ON_SUBSTATE"
+    },
+    {
+      "source": "runv5_b5a385a1561f",
+      "target": "fn_c1daad20ab1e",
+      "type": "HAS_FUNCTIONALITY"
+    },
+    {
+      "source": "fn_c1daad20ab1e",
+      "target": "sub_a7d232dbb0da",
+      "type": "ON_SUBSTATE"
+    },
+    {
+      "source": "runv5_b5a385a1561f",
+      "target": "ent_e02a186a1d96",
+      "type": "HAS_ENTITY"
+    },
+    {
+      "source": "runv5_b5a385a1561f",
+      "target": "ent_31d3ff0203ae",
+      "type": "HAS_ENTITY"
+    },
+    {
+      "source": "runv5_b5a385a1561f",
+      "target": "ent_16667da6c517",
+      "type": "HAS_ENTITY"
+    },
+    {
+      "source": "runv5_b5a385a1561f",
+      "target": "ent_2bcf8183ba9c",
+      "type": "HAS_ENTITY"
+    },
+    {
+      "source": "ti5_e5ec51d3a700",
+      "target": "exec5_955d47deb7c2",
+      "type": "EXECUTED_AS"
+    },
+    {
+      "source": "ti5_3b45c837735e",
+      "target": "exec5_291fe44d3786",
+      "type": "EXECUTED_AS"
+    },
+    {
+      "source": "ti5_1602c8cff07c",
+      "target": "exec5_1889cc809181",
+      "type": "EXECUTED_AS"
+    },
+    {
+      "source": "ti5_a6e916fbb2be",
+      "target": "exec5_fe0b2ae54ad2",
+      "type": "EXECUTED_AS"
+    },
+    {
+      "source": "ti5_f1409de47e53",
+      "target": "exec5_fc4799d54b23",
+      "type": "EXECUTED_AS"
+    }
+  ]
+}

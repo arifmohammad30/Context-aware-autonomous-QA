@@ -1,0 +1,1304 @@
+{
+  "verdict_counts": {
+    "passed": 17,
+    "inconclusive": 2
+  },
+  "apps": [
+    {
+      "slug": "01_saucedemo",
+      "target_url": "http://127.0.0.1:8103",
+      "records": [
+        {
+          "intent_id": "ti5_7eea357df1e8",
+          "title": "Reject empty submission on home_page (Login)",
+          "category": "authentication",
+          "verification_mode": "assertive",
+          "runner_status": "completed",
+          "verdict": "passed",
+          "failure_class": "none",
+          "oracle_reason": "Behavioral oracle verified (validation_or_auth_rejection): HTTP 4xx rejection (401/403); new validation UI: 'Epic sadface: Username is required'",
+          "oracle_results": [
+            {
+              "oracle_level": "explicit_requirement",
+              "check_kind": "validation_or_auth_rejection",
+              "description": "Form submission with empty required fields must be rejected via validation message, disabled submit, or HTTP 4xx.",
+              "status": "passed",
+              "detail": "HTTP 4xx rejection (401/403); new validation UI: 'Epic sadface: Username is required'",
+              "evidence_channels_used": [
+                "network",
+                "dom"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_new_console_errors",
+              "description": "No uncaught console or page runtime errors occur during execution.",
+              "status": "passed",
+              "detail": "0 new application console/page errors observed",
+              "evidence_channels_used": [
+                "console"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_5xx_network_errors",
+              "description": "No HTTP 5xx server errors occur on application endpoints.",
+              "status": "passed",
+              "detail": "0 HTTP 5xx errors across 0 API exchange(s)",
+              "evidence_channels_used": [
+                "network"
+              ],
+              "llm_assisted": false
+            }
+          ],
+          "filtered_environmental_errors": [],
+          "confirmation": {
+            "attempted": false,
+            "reproduced": null,
+            "fault_signature": "",
+            "confirmation_source": "none",
+            "server_state_caveat": "",
+            "attribution_summary": "",
+            "replay_timing_ms": 0.0
+          },
+          "budget": {
+            "browser_actions_executed": 3,
+            "navigations_executed": 1,
+            "execution_attempts": 1,
+            "confirmation_replays": 0,
+            "llm_calls": 0,
+            "setup_ms": 99.96,
+            "steps_ms": 3996.11,
+            "observation_ms": 40.58,
+            "total_ms": 4136.89
+          }
+        },
+        {
+          "intent_id": "ti5_234c8a61e230",
+          "title": "Verify item identity & price consistency from add_inventory_item_to_cart to view_cart",
+          "category": "data_integrity",
+          "verification_mode": "assertive",
+          "runner_status": "completed",
+          "verdict": "passed",
+          "failure_class": "none",
+          "oracle_reason": "Behavioral oracle verified (cross_route_item_price_consistency): Cross-route consistency confirmed (matching titles=2, prices=0)",
+          "oracle_results": [
+            {
+              "oracle_level": "cross_component_consistency",
+              "check_kind": "cross_route_item_price_consistency",
+              "description": "Item name and unit price on /inventory-item.html?id=* must match the entry rendered on dedicated cart view /cart.html.",
+              "status": "passed",
+              "detail": "Cross-route consistency confirmed (matching titles=2, prices=0)",
+              "evidence_channels_used": [
+                "dom",
+                "route"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_new_console_errors",
+              "description": "No uncaught console or page runtime errors occur during execution.",
+              "status": "passed",
+              "detail": "0 new application console/page errors observed",
+              "evidence_channels_used": [
+                "console"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_5xx_network_errors",
+              "description": "No HTTP 5xx server errors occur on application endpoints.",
+              "status": "passed",
+              "detail": "0 HTTP 5xx errors across 0 API exchange(s)",
+              "evidence_channels_used": [
+                "network"
+              ],
+              "llm_assisted": false
+            }
+          ],
+          "filtered_environmental_errors": [
+            "CSR recovery probe: Failed to load resource: the server responded with a status of 404 (File not found)"
+          ],
+          "confirmation": {
+            "attempted": false,
+            "reproduced": null,
+            "fault_signature": "",
+            "confirmation_source": "none",
+            "server_state_caveat": "",
+            "attribution_summary": "",
+            "replay_timing_ms": 0.0
+          },
+          "budget": {
+            "browser_actions_executed": 12,
+            "navigations_executed": 7,
+            "execution_attempts": 1,
+            "confirmation_replays": 0,
+            "llm_calls": 0,
+            "setup_ms": 2682.64,
+            "steps_ms": 11174.74,
+            "observation_ms": 58.87,
+            "total_ms": 13916.35
+          }
+        },
+        {
+          "intent_id": "ti5_b4b70ff986f9",
+          "title": "[Dual-RAG Fused] Authentication Flow & Invalid-Creden + Login or Password Reset Cras on home_page",
+          "category": "security",
+          "verification_mode": "assertive",
+          "runner_status": "completed",
+          "verdict": "passed",
+          "failure_class": "none",
+          "oracle_reason": "Behavioral oracle verified (no_xss_execution_escaped_output): 0 executable script/event-handler nodes injected and 0 unexpected alert dialogs fired",
+          "oracle_results": [
+            {
+              "oracle_level": "invariant",
+              "check_kind": "no_xss_execution_escaped_output",
+              "description": "Reflected/stored input renders as escaped text, never executing scripts or injecting active DOM nodes.",
+              "status": "passed",
+              "detail": "0 executable script/event-handler nodes injected and 0 unexpected alert dialogs fired",
+              "evidence_channels_used": [
+                "dom",
+                "dialogs"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_new_console_errors",
+              "description": "No uncaught console or page runtime errors occur during execution.",
+              "status": "passed",
+              "detail": "0 new application console/page errors observed",
+              "evidence_channels_used": [
+                "console"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_5xx_network_errors",
+              "description": "No HTTP 5xx server errors occur on application endpoints.",
+              "status": "passed",
+              "detail": "0 HTTP 5xx errors across 0 API exchange(s)",
+              "evidence_channels_used": [
+                "network"
+              ],
+              "llm_assisted": false
+            }
+          ],
+          "filtered_environmental_errors": [],
+          "confirmation": {
+            "attempted": false,
+            "reproduced": null,
+            "fault_signature": "",
+            "confirmation_source": "none",
+            "server_state_caveat": "",
+            "attribution_summary": "",
+            "replay_timing_ms": 0.0
+          },
+          "budget": {
+            "browser_actions_executed": 2,
+            "navigations_executed": 1,
+            "execution_attempts": 1,
+            "confirmation_replays": 0,
+            "llm_calls": 0,
+            "setup_ms": 108.76,
+            "steps_ms": 3623.98,
+            "observation_ms": 48.28,
+            "total_ms": 3781.09
+          }
+        },
+        {
+          "intent_id": "ti5_1e734bcc05fb",
+          "title": "Verify mobile viewport layout & no horizontal overflow on /",
+          "category": "responsive",
+          "verification_mode": "assertive",
+          "runner_status": "completed",
+          "verdict": "passed",
+          "failure_class": "none",
+          "oracle_reason": "Behavioral oracle verified (no_horizontal_overflow): No horizontal overflow at 375x812 (scrollWidth=375px)",
+          "oracle_results": [
+            {
+              "oracle_level": "invariant",
+              "check_kind": "no_horizontal_overflow",
+              "description": "Primary interactive controls remain visible without severe horizontal overflow (scrollWidth <= innerWidth + 12).",
+              "status": "passed",
+              "detail": "No horizontal overflow at 375x812 (scrollWidth=375px)",
+              "evidence_channels_used": [
+                "layout"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_new_console_errors",
+              "description": "No uncaught console or page runtime errors occur during execution.",
+              "status": "passed",
+              "detail": "0 new application console/page errors observed",
+              "evidence_channels_used": [
+                "console"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_5xx_network_errors",
+              "description": "No HTTP 5xx server errors occur on application endpoints.",
+              "status": "passed",
+              "detail": "0 HTTP 5xx errors across 0 API exchange(s)",
+              "evidence_channels_used": [
+                "network"
+              ],
+              "llm_assisted": false
+            }
+          ],
+          "filtered_environmental_errors": [],
+          "confirmation": {
+            "attempted": false,
+            "reproduced": null,
+            "fault_signature": "",
+            "confirmation_source": "none",
+            "server_state_caveat": "",
+            "attribution_summary": "",
+            "replay_timing_ms": 0.0
+          },
+          "budget": {
+            "browser_actions_executed": 1,
+            "navigations_executed": 2,
+            "execution_attempts": 1,
+            "confirmation_replays": 0,
+            "llm_calls": 0,
+            "setup_ms": 1760.04,
+            "steps_ms": 1698.92,
+            "observation_ms": 59.68,
+            "total_ms": 3518.77
+          }
+        }
+      ]
+    },
+    {
+      "slug": "02_juiceshop",
+      "target_url": "http://127.0.0.1:8102",
+      "records": [
+        {
+          "intent_id": "ti5_5584a22d550b",
+          "title": "Cross-functionality cart-price consistency after search-filter reset",
+          "category": "business_logic",
+          "verification_mode": "assertive",
+          "runner_status": "completed",
+          "verdict": "inconclusive",
+          "failure_class": "none",
+          "oracle_reason": "Execution completed cleanly, but behavioral oracle (llm_grounded_behavioral_oracle) was inconclusive: Prose LLM behavioral oracle requires Hybrid LLM judge; retained inconclusive in deterministic mode",
+          "oracle_results": [
+            {
+              "oracle_level": "cross_component_consistency",
+              "check_kind": "llm_grounded_behavioral_oracle",
+              "description": "Add an item to the cart from the welcome page. Activate the search filter. Reset the search filter. Verify that the item identity and unit price in the cart remain consistent with the original catalog",
+              "status": "inconclusive",
+              "detail": "Prose LLM behavioral oracle requires Hybrid LLM judge; retained inconclusive in deterministic mode",
+              "evidence_channels_used": [
+                "dom"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_new_console_errors",
+              "description": "No uncaught console or page runtime errors occur during execution.",
+              "status": "passed",
+              "detail": "0 new application console/page errors observed",
+              "evidence_channels_used": [
+                "console"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_5xx_network_errors",
+              "description": "No HTTP 5xx server errors occur on application endpoints.",
+              "status": "passed",
+              "detail": "0 HTTP 5xx errors across 17 API exchange(s)",
+              "evidence_channels_used": [
+                "network"
+              ],
+              "llm_assisted": false
+            }
+          ],
+          "filtered_environmental_errors": [],
+          "confirmation": {
+            "attempted": false,
+            "reproduced": null,
+            "fault_signature": "",
+            "confirmation_source": "none",
+            "server_state_caveat": "",
+            "attribution_summary": "",
+            "replay_timing_ms": 0.0
+          },
+          "budget": {
+            "browser_actions_executed": 2,
+            "navigations_executed": 1,
+            "execution_attempts": 1,
+            "confirmation_replays": 0,
+            "llm_calls": 0,
+            "setup_ms": 103.17,
+            "steps_ms": 3823.12,
+            "observation_ms": 84.5,
+            "total_ms": 4010.9
+          }
+        },
+        {
+          "intent_id": "ti5_fc1ed352ff45",
+          "title": "[Dual-RAG Fused] Output Encoding & Reflected/DOM XSS  + Unescaped User Input Rendere on cart_operations_welcome",
+          "category": "security",
+          "verification_mode": "assertive",
+          "runner_status": "completed",
+          "verdict": "passed",
+          "failure_class": "none",
+          "oracle_reason": "Behavioral oracle verified (no_xss_execution_escaped_output): 0 executable script/event-handler nodes injected and 0 unexpected alert dialogs fired",
+          "oracle_results": [
+            {
+              "oracle_level": "invariant",
+              "check_kind": "no_xss_execution_escaped_output",
+              "description": "Reflected/stored input renders as escaped text, never executing scripts or injecting active DOM nodes.",
+              "status": "passed",
+              "detail": "0 executable script/event-handler nodes injected and 0 unexpected alert dialogs fired",
+              "evidence_channels_used": [
+                "dom",
+                "dialogs"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_new_console_errors",
+              "description": "No uncaught console or page runtime errors occur during execution.",
+              "status": "passed",
+              "detail": "0 new application console/page errors observed",
+              "evidence_channels_used": [
+                "console"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_5xx_network_errors",
+              "description": "No HTTP 5xx server errors occur on application endpoints.",
+              "status": "passed",
+              "detail": "0 HTTP 5xx errors across 19 API exchange(s)",
+              "evidence_channels_used": [
+                "network"
+              ],
+              "llm_assisted": false
+            }
+          ],
+          "filtered_environmental_errors": [],
+          "confirmation": {
+            "attempted": false,
+            "reproduced": null,
+            "fault_signature": "",
+            "confirmation_source": "none",
+            "server_state_caveat": "",
+            "attribution_summary": "",
+            "replay_timing_ms": 0.0
+          },
+          "budget": {
+            "browser_actions_executed": 3,
+            "navigations_executed": 1,
+            "execution_attempts": 1,
+            "confirmation_replays": 0,
+            "llm_calls": 0,
+            "setup_ms": 115.26,
+            "steps_ms": 3906.14,
+            "observation_ms": 77.71,
+            "total_ms": 4099.18
+          }
+        },
+        {
+          "intent_id": "ti5_e1c19ac8e703",
+          "title": "Verify mobile viewport layout & no horizontal overflow on /#/",
+          "category": "responsive",
+          "verification_mode": "assertive",
+          "runner_status": "completed",
+          "verdict": "passed",
+          "failure_class": "none",
+          "oracle_reason": "Behavioral oracle verified (no_horizontal_overflow): No horizontal overflow at 375x812 (scrollWidth=375px)",
+          "oracle_results": [
+            {
+              "oracle_level": "invariant",
+              "check_kind": "no_horizontal_overflow",
+              "description": "Primary interactive controls remain visible without severe horizontal overflow (scrollWidth <= innerWidth + 12).",
+              "status": "passed",
+              "detail": "No horizontal overflow at 375x812 (scrollWidth=375px)",
+              "evidence_channels_used": [
+                "layout"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_new_console_errors",
+              "description": "No uncaught console or page runtime errors occur during execution.",
+              "status": "passed",
+              "detail": "0 new application console/page errors observed",
+              "evidence_channels_used": [
+                "console"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_5xx_network_errors",
+              "description": "No HTTP 5xx server errors occur on application endpoints.",
+              "status": "passed",
+              "detail": "0 HTTP 5xx errors across 0 API exchange(s)",
+              "evidence_channels_used": [
+                "network"
+              ],
+              "llm_assisted": false
+            }
+          ],
+          "filtered_environmental_errors": [],
+          "confirmation": {
+            "attempted": false,
+            "reproduced": null,
+            "fault_signature": "",
+            "confirmation_source": "none",
+            "server_state_caveat": "",
+            "attribution_summary": "",
+            "replay_timing_ms": 0.0
+          },
+          "budget": {
+            "browser_actions_executed": 2,
+            "navigations_executed": 2,
+            "execution_attempts": 1,
+            "confirmation_replays": 0,
+            "llm_calls": 0,
+            "setup_ms": 2268.05,
+            "steps_ms": 1401.63,
+            "observation_ms": 117.77,
+            "total_ms": 3787.53
+          }
+        },
+        {
+          "intent_id": "ti5_9b88ecf3d87a",
+          "title": "Verify state & session recovery after page reload on /#/ (welcome_page)",
+          "category": "recovery",
+          "verification_mode": "assertive",
+          "runner_status": "completed",
+          "verdict": "passed",
+          "failure_class": "none",
+          "oracle_reason": "Behavioral oracle verified (reload_state_invariant): Route /#/ recovered cleanly after reload with 45 interactive controls",
+          "oracle_results": [
+            {
+              "oracle_level": "metamorphic_relation",
+              "check_kind": "reload_state_invariant",
+              "description": "Reloading the route preserves auth/session state and renders the same structural view without errors.",
+              "status": "passed",
+              "detail": "Route /#/ recovered cleanly after reload with 45 interactive controls",
+              "evidence_channels_used": [
+                "dom",
+                "route"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_new_console_errors",
+              "description": "No uncaught console or page runtime errors occur during execution.",
+              "status": "passed",
+              "detail": "0 new application console/page errors observed",
+              "evidence_channels_used": [
+                "console"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_5xx_network_errors",
+              "description": "No HTTP 5xx server errors occur on application endpoints.",
+              "status": "passed",
+              "detail": "0 HTTP 5xx errors across 32 API exchange(s)",
+              "evidence_channels_used": [
+                "network"
+              ],
+              "llm_assisted": false
+            }
+          ],
+          "filtered_environmental_errors": [],
+          "confirmation": {
+            "attempted": false,
+            "reproduced": null,
+            "fault_signature": "",
+            "confirmation_source": "none",
+            "server_state_caveat": "",
+            "attribution_summary": "",
+            "replay_timing_ms": 0.0
+          },
+          "budget": {
+            "browser_actions_executed": 1,
+            "navigations_executed": 2,
+            "execution_attempts": 1,
+            "confirmation_replays": 0,
+            "llm_calls": 0,
+            "setup_ms": 126.84,
+            "steps_ms": 5307.44,
+            "observation_ms": 94.9,
+            "total_ms": 5529.26
+          }
+        }
+      ]
+    },
+    {
+      "slug": "03_playground",
+      "target_url": "http://127.0.0.1:8101",
+      "records": [
+        {
+          "intent_id": "ti5_16c87f1a3b13",
+          "title": "[Dual-RAG Fused] Asynchronous Responses, Delayed Rend + Uncaught Client TypeError Du on uitap_home",
+          "category": "asynchronous",
+          "verification_mode": "assertive",
+          "runner_status": "completed",
+          "verdict": "passed",
+          "failure_class": "none",
+          "oracle_reason": "Behavioral oracle verified (async_ui_settle): Async interaction settled with observable DOM/API update and 0 runtime errors",
+          "oracle_results": [
+            {
+              "oracle_level": "state_transition",
+              "check_kind": "async_ui_settle",
+              "description": "Delayed DOM text or element appears within bounded timeout",
+              "status": "passed",
+              "detail": "Async interaction settled with observable DOM/API update and 0 runtime errors",
+              "evidence_channels_used": [
+                "dom"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_new_console_errors",
+              "description": "No uncaught console or page runtime errors occur during execution.",
+              "status": "passed",
+              "detail": "0 new application console/page errors observed",
+              "evidence_channels_used": [
+                "console"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_5xx_network_errors",
+              "description": "No HTTP 5xx server errors occur on application endpoints.",
+              "status": "passed",
+              "detail": "0 HTTP 5xx errors across 0 API exchange(s)",
+              "evidence_channels_used": [
+                "network"
+              ],
+              "llm_assisted": false
+            }
+          ],
+          "filtered_environmental_errors": [],
+          "confirmation": {
+            "attempted": false,
+            "reproduced": null,
+            "fault_signature": "",
+            "confirmation_source": "none",
+            "server_state_caveat": "",
+            "attribution_summary": "",
+            "replay_timing_ms": 0.0
+          },
+          "budget": {
+            "browser_actions_executed": 1,
+            "navigations_executed": 1,
+            "execution_attempts": 1,
+            "confirmation_replays": 0,
+            "llm_calls": 0,
+            "setup_ms": 138.82,
+            "steps_ms": 2283.18,
+            "observation_ms": 53.01,
+            "total_ms": 2475.1
+          }
+        },
+        {
+          "intent_id": "ti5_11d3d6aa0c12",
+          "title": "[Dual-RAG Fused] Output Encoding & Reflected/DOM XSS  + Unescaped User Input Rendere on text_input",
+          "category": "security",
+          "verification_mode": "assertive",
+          "runner_status": "completed",
+          "verdict": "passed",
+          "failure_class": "none",
+          "oracle_reason": "Behavioral oracle verified (no_xss_execution_escaped_output): 0 executable script/event-handler nodes injected and 0 unexpected alert dialogs fired",
+          "oracle_results": [
+            {
+              "oracle_level": "invariant",
+              "check_kind": "no_xss_execution_escaped_output",
+              "description": "Reflected/stored input renders as escaped text, never executing scripts or injecting active DOM nodes.",
+              "status": "passed",
+              "detail": "0 executable script/event-handler nodes injected and 0 unexpected alert dialogs fired",
+              "evidence_channels_used": [
+                "dom",
+                "dialogs"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_new_console_errors",
+              "description": "No uncaught console or page runtime errors occur during execution.",
+              "status": "passed",
+              "detail": "0 new application console/page errors observed",
+              "evidence_channels_used": [
+                "console"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_5xx_network_errors",
+              "description": "No HTTP 5xx server errors occur on application endpoints.",
+              "status": "passed",
+              "detail": "0 HTTP 5xx errors across 0 API exchange(s)",
+              "evidence_channels_used": [
+                "network"
+              ],
+              "llm_assisted": false
+            }
+          ],
+          "filtered_environmental_errors": [],
+          "confirmation": {
+            "attempted": false,
+            "reproduced": null,
+            "fault_signature": "",
+            "confirmation_source": "none",
+            "server_state_caveat": "",
+            "attribution_summary": "",
+            "replay_timing_ms": 0.0
+          },
+          "budget": {
+            "browser_actions_executed": 2,
+            "navigations_executed": 1,
+            "execution_attempts": 1,
+            "confirmation_replays": 0,
+            "llm_calls": 0,
+            "setup_ms": 196.36,
+            "steps_ms": 2583.83,
+            "observation_ms": 57.24,
+            "total_ms": 2837.51
+          }
+        },
+        {
+          "intent_id": "ti5_ad55d62122c0",
+          "title": "Verify mobile viewport layout & no horizontal overflow on /",
+          "category": "responsive",
+          "verification_mode": "assertive",
+          "runner_status": "completed",
+          "verdict": "passed",
+          "failure_class": "none",
+          "oracle_reason": "Behavioral oracle verified (no_horizontal_overflow): No horizontal overflow at 375x812 (scrollWidth=375px)",
+          "oracle_results": [
+            {
+              "oracle_level": "invariant",
+              "check_kind": "no_horizontal_overflow",
+              "description": "Primary interactive controls remain visible without severe horizontal overflow (scrollWidth <= innerWidth + 12).",
+              "status": "passed",
+              "detail": "No horizontal overflow at 375x812 (scrollWidth=375px)",
+              "evidence_channels_used": [
+                "layout"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_new_console_errors",
+              "description": "No uncaught console or page runtime errors occur during execution.",
+              "status": "passed",
+              "detail": "0 new application console/page errors observed",
+              "evidence_channels_used": [
+                "console"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_5xx_network_errors",
+              "description": "No HTTP 5xx server errors occur on application endpoints.",
+              "status": "passed",
+              "detail": "0 HTTP 5xx errors across 0 API exchange(s)",
+              "evidence_channels_used": [
+                "network"
+              ],
+              "llm_assisted": false
+            }
+          ],
+          "filtered_environmental_errors": [],
+          "confirmation": {
+            "attempted": false,
+            "reproduced": null,
+            "fault_signature": "",
+            "confirmation_source": "none",
+            "server_state_caveat": "",
+            "attribution_summary": "",
+            "replay_timing_ms": 0.0
+          },
+          "budget": {
+            "browser_actions_executed": 1,
+            "navigations_executed": 2,
+            "execution_attempts": 1,
+            "confirmation_replays": 0,
+            "llm_calls": 0,
+            "setup_ms": 970.21,
+            "steps_ms": 1675.11,
+            "observation_ms": 133.41,
+            "total_ms": 2778.84
+          }
+        },
+        {
+          "intent_id": "ti5_7429fd3f0acf",
+          "title": "Verify state & session recovery after page reload on /textinput (text_input)",
+          "category": "recovery",
+          "verification_mode": "assertive",
+          "runner_status": "completed",
+          "verdict": "passed",
+          "failure_class": "none",
+          "oracle_reason": "Behavioral oracle verified (reload_state_invariant): Route /textinput recovered cleanly after reload with 9 interactive controls",
+          "oracle_results": [
+            {
+              "oracle_level": "metamorphic_relation",
+              "check_kind": "reload_state_invariant",
+              "description": "Reloading the route preserves auth/session state and renders the same structural view without errors.",
+              "status": "passed",
+              "detail": "Route /textinput recovered cleanly after reload with 9 interactive controls",
+              "evidence_channels_used": [
+                "dom",
+                "route"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_new_console_errors",
+              "description": "No uncaught console or page runtime errors occur during execution.",
+              "status": "passed",
+              "detail": "0 new application console/page errors observed",
+              "evidence_channels_used": [
+                "console"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_5xx_network_errors",
+              "description": "No HTTP 5xx server errors occur on application endpoints.",
+              "status": "passed",
+              "detail": "0 HTTP 5xx errors across 0 API exchange(s)",
+              "evidence_channels_used": [
+                "network"
+              ],
+              "llm_assisted": false
+            }
+          ],
+          "filtered_environmental_errors": [],
+          "confirmation": {
+            "attempted": false,
+            "reproduced": null,
+            "fault_signature": "",
+            "confirmation_source": "none",
+            "server_state_caveat": "",
+            "attribution_summary": "",
+            "replay_timing_ms": 0.0
+          },
+          "budget": {
+            "browser_actions_executed": 0,
+            "navigations_executed": 2,
+            "execution_attempts": 1,
+            "confirmation_replays": 0,
+            "llm_calls": 0,
+            "setup_ms": 102.55,
+            "steps_ms": 2242.15,
+            "observation_ms": 64.71,
+            "total_ms": 2409.47
+          }
+        }
+      ]
+    },
+    {
+      "slug": "04_todomvc",
+      "target_url": "https://demo.playwright.dev/todomvc/#/",
+      "records": [
+        {
+          "intent_id": "ti5_3334f81decc2",
+          "title": "Completed filter add invariant preventing duplicate completion",
+          "category": "input_validation",
+          "verification_mode": "assertive",
+          "runner_status": "completed",
+          "verdict": "inconclusive",
+          "failure_class": "none",
+          "oracle_reason": "Execution completed cleanly, but behavioral oracle (llm_grounded_behavioral_oracle) was inconclusive: Prose LLM behavioral oracle requires Hybrid LLM judge; retained inconclusive in deterministic mode",
+          "oracle_results": [
+            {
+              "oracle_level": "invariant",
+              "check_kind": "llm_grounded_behavioral_oracle",
+              "description": "When adding a new todo while on the completed_filter route, the new item must appear in the todos_list under the active state and must NOT automatically be marked as completed or moved to the complete",
+              "status": "inconclusive",
+              "detail": "Prose LLM behavioral oracle requires Hybrid LLM judge; retained inconclusive in deterministic mode",
+              "evidence_channels_used": [
+                "dom"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_new_console_errors",
+              "description": "No uncaught console or page runtime errors occur during execution.",
+              "status": "passed",
+              "detail": "0 new application console/page errors observed",
+              "evidence_channels_used": [
+                "console"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_5xx_network_errors",
+              "description": "No HTTP 5xx server errors occur on application endpoints.",
+              "status": "passed",
+              "detail": "0 HTTP 5xx errors across 0 API exchange(s)",
+              "evidence_channels_used": [
+                "network"
+              ],
+              "llm_assisted": false
+            }
+          ],
+          "filtered_environmental_errors": [],
+          "confirmation": {
+            "attempted": false,
+            "reproduced": null,
+            "fault_signature": "",
+            "confirmation_source": "none",
+            "server_state_caveat": "",
+            "attribution_summary": "",
+            "replay_timing_ms": 0.0
+          },
+          "budget": {
+            "browser_actions_executed": 1,
+            "navigations_executed": 1,
+            "execution_attempts": 1,
+            "confirmation_replays": 0,
+            "llm_calls": 0,
+            "setup_ms": 96.9,
+            "steps_ms": 1732.35,
+            "observation_ms": 55.26,
+            "total_ms": 1884.6
+          }
+        },
+        {
+          "intent_id": "ti5_d7594d8a4e00",
+          "title": "[Dual-RAG Fused] Output Encoding & Reflected/DOM XSS  + Unescaped User Input Rendere on todos_list",
+          "category": "security",
+          "verification_mode": "assertive",
+          "runner_status": "completed",
+          "verdict": "passed",
+          "failure_class": "none",
+          "oracle_reason": "Behavioral oracle verified (no_xss_execution_escaped_output): 0 executable script/event-handler nodes injected and 0 unexpected alert dialogs fired",
+          "oracle_results": [
+            {
+              "oracle_level": "invariant",
+              "check_kind": "no_xss_execution_escaped_output",
+              "description": "Reflected/stored input renders as escaped text, never executing scripts or injecting active DOM nodes.",
+              "status": "passed",
+              "detail": "0 executable script/event-handler nodes injected and 0 unexpected alert dialogs fired",
+              "evidence_channels_used": [
+                "dom",
+                "dialogs"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_new_console_errors",
+              "description": "No uncaught console or page runtime errors occur during execution.",
+              "status": "passed",
+              "detail": "0 new application console/page errors observed",
+              "evidence_channels_used": [
+                "console"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_5xx_network_errors",
+              "description": "No HTTP 5xx server errors occur on application endpoints.",
+              "status": "passed",
+              "detail": "0 HTTP 5xx errors across 0 API exchange(s)",
+              "evidence_channels_used": [
+                "network"
+              ],
+              "llm_assisted": false
+            }
+          ],
+          "filtered_environmental_errors": [],
+          "confirmation": {
+            "attempted": false,
+            "reproduced": null,
+            "fault_signature": "",
+            "confirmation_source": "none",
+            "server_state_caveat": "",
+            "attribution_summary": "",
+            "replay_timing_ms": 0.0
+          },
+          "budget": {
+            "browser_actions_executed": 2,
+            "navigations_executed": 1,
+            "execution_attempts": 1,
+            "confirmation_replays": 0,
+            "llm_calls": 0,
+            "setup_ms": 112.54,
+            "steps_ms": 2124.24,
+            "observation_ms": 43.05,
+            "total_ms": 2279.9
+          }
+        },
+        {
+          "intent_id": "ti5_a430d30d52ed",
+          "title": "Verify mobile viewport layout & no horizontal overflow on /#/",
+          "category": "responsive",
+          "verification_mode": "assertive",
+          "runner_status": "completed",
+          "verdict": "passed",
+          "failure_class": "none",
+          "oracle_reason": "Behavioral oracle verified (no_horizontal_overflow): No horizontal overflow at 375x812 (scrollWidth=375px)",
+          "oracle_results": [
+            {
+              "oracle_level": "invariant",
+              "check_kind": "no_horizontal_overflow",
+              "description": "Primary interactive controls remain visible without severe horizontal overflow (scrollWidth <= innerWidth + 12).",
+              "status": "passed",
+              "detail": "No horizontal overflow at 375x812 (scrollWidth=375px)",
+              "evidence_channels_used": [
+                "layout"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_new_console_errors",
+              "description": "No uncaught console or page runtime errors occur during execution.",
+              "status": "passed",
+              "detail": "0 new application console/page errors observed",
+              "evidence_channels_used": [
+                "console"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_5xx_network_errors",
+              "description": "No HTTP 5xx server errors occur on application endpoints.",
+              "status": "passed",
+              "detail": "0 HTTP 5xx errors across 0 API exchange(s)",
+              "evidence_channels_used": [
+                "network"
+              ],
+              "llm_assisted": false
+            }
+          ],
+          "filtered_environmental_errors": [],
+          "confirmation": {
+            "attempted": false,
+            "reproduced": null,
+            "fault_signature": "",
+            "confirmation_source": "none",
+            "server_state_caveat": "",
+            "attribution_summary": "",
+            "replay_timing_ms": 0.0
+          },
+          "budget": {
+            "browser_actions_executed": 1,
+            "navigations_executed": 2,
+            "execution_attempts": 1,
+            "confirmation_replays": 0,
+            "llm_calls": 0,
+            "setup_ms": 933.58,
+            "steps_ms": 948.18,
+            "observation_ms": 75.08,
+            "total_ms": 1956.93
+          }
+        },
+        {
+          "intent_id": "ti5_1b6f09ab48f2",
+          "title": "[Dual-RAG Fused] Accessibility, Skip Links, Focus Man + DOM Query Returns Null After on todos_list",
+          "category": "accessibility",
+          "verification_mode": "assertive",
+          "runner_status": "completed",
+          "verdict": "passed",
+          "failure_class": "none",
+          "oracle_reason": "Behavioral oracle verified (accessible_name_and_focus_invariant): Focused <input> has accessible name 'What needs to be done?' (focus_ring=True)",
+          "oracle_results": [
+            {
+              "oracle_level": "invariant",
+              "check_kind": "accessible_name_and_focus_invariant",
+              "description": "Interactive controls expose non-empty accessible names and keyboard focusability.",
+              "status": "passed",
+              "detail": "Focused <input> has accessible name 'What needs to be done?' (focus_ring=True)",
+              "evidence_channels_used": [
+                "a11y"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_new_console_errors",
+              "description": "No uncaught console or page runtime errors occur during execution.",
+              "status": "passed",
+              "detail": "0 new application console/page errors observed",
+              "evidence_channels_used": [
+                "console"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_5xx_network_errors",
+              "description": "No HTTP 5xx server errors occur on application endpoints.",
+              "status": "passed",
+              "detail": "0 HTTP 5xx errors across 0 API exchange(s)",
+              "evidence_channels_used": [
+                "network"
+              ],
+              "llm_assisted": false
+            }
+          ],
+          "filtered_environmental_errors": [],
+          "confirmation": {
+            "attempted": false,
+            "reproduced": null,
+            "fault_signature": "",
+            "confirmation_source": "none",
+            "server_state_caveat": "",
+            "attribution_summary": "",
+            "replay_timing_ms": 0.0
+          },
+          "budget": {
+            "browser_actions_executed": 1,
+            "navigations_executed": 1,
+            "execution_attempts": 1,
+            "confirmation_replays": 0,
+            "llm_calls": 0,
+            "setup_ms": 143.37,
+            "steps_ms": 1693.64,
+            "observation_ms": 42.33,
+            "total_ms": 1879.41
+          }
+        }
+      ]
+    },
+    {
+      "slug": "05_restful_booker",
+      "target_url": "https://automationintesting.online/",
+      "records": [
+        {
+          "intent_id": "ti5_d7d4bcf4e764",
+          "title": "Reject empty submission on admin_login (Form 1)",
+          "category": "authentication",
+          "verification_mode": "assertive",
+          "runner_status": "completed",
+          "verdict": "passed",
+          "failure_class": "none",
+          "oracle_reason": "Behavioral oracle verified (validation_or_auth_rejection): HTTP 4xx rejection (POST /ui-api/auth/login (401)); new validation UI: 'Invalid credentials'",
+          "oracle_results": [
+            {
+              "oracle_level": "explicit_requirement",
+              "check_kind": "validation_or_auth_rejection",
+              "description": "Form submission with empty required fields must be rejected via validation message, disabled submit, or HTTP 4xx.",
+              "status": "passed",
+              "detail": "HTTP 4xx rejection (POST /ui-api/auth/login (401)); new validation UI: 'Invalid credentials'",
+              "evidence_channels_used": [
+                "network",
+                "dom"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_new_console_errors",
+              "description": "No uncaught console or page runtime errors occur during execution.",
+              "status": "passed",
+              "detail": "0 new application console/page errors observed",
+              "evidence_channels_used": [
+                "console"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_5xx_network_errors",
+              "description": "No HTTP 5xx server errors occur on application endpoints.",
+              "status": "passed",
+              "detail": "0 HTTP 5xx errors across 4 API exchange(s)",
+              "evidence_channels_used": [
+                "network"
+              ],
+              "llm_assisted": false
+            }
+          ],
+          "filtered_environmental_errors": [],
+          "confirmation": {
+            "attempted": false,
+            "reproduced": null,
+            "fault_signature": "",
+            "confirmation_source": "none",
+            "server_state_caveat": "",
+            "attribution_summary": "",
+            "replay_timing_ms": 0.0
+          },
+          "budget": {
+            "browser_actions_executed": 3,
+            "navigations_executed": 1,
+            "execution_attempts": 1,
+            "confirmation_replays": 0,
+            "llm_calls": 0,
+            "setup_ms": 142.82,
+            "steps_ms": 5823.12,
+            "observation_ms": 58.55,
+            "total_ms": 6024.59
+          }
+        },
+        {
+          "intent_id": "ti5_4e6ba9f019c9",
+          "title": "[Dual-RAG Fused] Output Encoding & Reflected/DOM XSS  + Unescaped User Input Rendere on welcome_page",
+          "category": "security",
+          "verification_mode": "assertive",
+          "runner_status": "completed",
+          "verdict": "passed",
+          "failure_class": "none",
+          "oracle_reason": "Behavioral oracle verified (no_xss_execution_escaped_output): 0 executable script/event-handler nodes injected and 0 unexpected alert dialogs fired",
+          "oracle_results": [
+            {
+              "oracle_level": "invariant",
+              "check_kind": "no_xss_execution_escaped_output",
+              "description": "Reflected/stored input renders as escaped text, never executing scripts or injecting active DOM nodes.",
+              "status": "passed",
+              "detail": "0 executable script/event-handler nodes injected and 0 unexpected alert dialogs fired",
+              "evidence_channels_used": [
+                "dom",
+                "dialogs"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_new_console_errors",
+              "description": "No uncaught console or page runtime errors occur during execution.",
+              "status": "passed",
+              "detail": "0 new application console/page errors observed",
+              "evidence_channels_used": [
+                "console"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_5xx_network_errors",
+              "description": "No HTTP 5xx server errors occur on application endpoints.",
+              "status": "passed",
+              "detail": "0 HTTP 5xx errors across 3 API exchange(s)",
+              "evidence_channels_used": [
+                "network"
+              ],
+              "llm_assisted": false
+            }
+          ],
+          "filtered_environmental_errors": [],
+          "confirmation": {
+            "attempted": false,
+            "reproduced": null,
+            "fault_signature": "",
+            "confirmation_source": "none",
+            "server_state_caveat": "",
+            "attribution_summary": "",
+            "replay_timing_ms": 0.0
+          },
+          "budget": {
+            "browser_actions_executed": 1,
+            "navigations_executed": 1,
+            "execution_attempts": 1,
+            "confirmation_replays": 0,
+            "llm_calls": 0,
+            "setup_ms": 110.73,
+            "steps_ms": 4098.93,
+            "observation_ms": 89.68,
+            "total_ms": 4299.41
+          }
+        },
+        {
+          "intent_id": "ti5_dbacda3c9e16",
+          "title": "Verify mobile viewport layout & no horizontal overflow on /admin",
+          "category": "responsive",
+          "verification_mode": "assertive",
+          "runner_status": "completed",
+          "verdict": "passed",
+          "failure_class": "none",
+          "oracle_reason": "Behavioral oracle verified (no_horizontal_overflow): No horizontal overflow at 375x812 (scrollWidth=375px)",
+          "oracle_results": [
+            {
+              "oracle_level": "invariant",
+              "check_kind": "no_horizontal_overflow",
+              "description": "Primary interactive controls remain visible without severe horizontal overflow (scrollWidth <= innerWidth + 12).",
+              "status": "passed",
+              "detail": "No horizontal overflow at 375x812 (scrollWidth=375px)",
+              "evidence_channels_used": [
+                "layout"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_new_console_errors",
+              "description": "No uncaught console or page runtime errors occur during execution.",
+              "status": "passed",
+              "detail": "0 new application console/page errors observed",
+              "evidence_channels_used": [
+                "console"
+              ],
+              "llm_assisted": false
+            },
+            {
+              "oracle_level": "technical_health",
+              "check_kind": "no_5xx_network_errors",
+              "description": "No HTTP 5xx server errors occur on application endpoints.",
+              "status": "passed",
+              "detail": "0 HTTP 5xx errors across 3 API exchange(s)",
+              "evidence_channels_used": [
+                "network"
+              ],
+              "llm_assisted": false
+            }
+          ],
+          "filtered_environmental_errors": [],
+          "confirmation": {
+            "attempted": false,
+            "reproduced": null,
+            "fault_signature": "",
+            "confirmation_source": "none",
+            "server_state_caveat": "",
+            "attribution_summary": "",
+            "replay_timing_ms": 0.0
+          },
+          "budget": {
+            "browser_actions_executed": 1,
+            "navigations_executed": 2,
+            "execution_attempts": 1,
+            "confirmation_replays": 0,
+            "llm_calls": 0,
+            "setup_ms": 2242.48,
+            "steps_ms": 3025.24,
+            "observation_ms": 83.43,
+            "total_ms": 5351.32
+          }
+        }
+      ]
+    }
+  ]
+}

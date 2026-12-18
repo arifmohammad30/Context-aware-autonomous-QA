@@ -1,0 +1,3001 @@
+{
+  "runs": [
+    {
+      "slug": "01_saucedemo",
+      "name": "SauceDemo (Local)",
+      "architecture": "Authenticated React SPA",
+      "url": "http://127.0.0.1:8103",
+      "p1_exec": {
+        "returncode": 0,
+        "elapsed_seconds": 20.5,
+        "stderr": "",
+        "timed_out": false,
+        "stdout_tail": "Run ID: runv5_b836eca02669 | Mode: hybrid | Auth: authenticated_verified | Termination: exhausted_frontier (19.85s)\nSummary: Swag Labs is an e-commerce application with routes for inventory browsing, individual item details, cart management, and multi-step checkout flow.\nStructure -> Routes: 6/6 (100.0%) | Templates: 9 | SubStates: 9 | Functionalities: 13\nKnowledge -> Entities: 4 | Relationships: 2 | Rules: 0 | APIs: 0 | Workflows: 4 (completed=3, partial=1, blocked=0)\nActions -> Attempted: 27 | Succeeded: 27 | Failed: 0 | Blocked: 0\nCoverage -> Unique Controls: 56.2% (27/48) | State-Actions: 30.0% (27/90)\nLLM -> Requests: 1 | Invocations: 1 (accepted=1, errors=0) | LLM Time: 5.98s\nTiming -> perceive=0.5s nav=2.1s interact=10.3s restore=0.0s llm=6.0s synth=6.0s\nPhase 2 Readiness -> ready=10 partial=3 limited=0 blocked=0 | P2 opportunities=10\nSaved model: c:\\Users\\DELL\\Desktop\\Final-year project\\QA-Engine-V5\\outputs\\e2e_p1_p2_verify\\01_saucedemo_phase1.json\n"
+      },
+      "p2_exec": {
+        "returncode": 0,
+        "elapsed_seconds": 10.86,
+        "stderr": "",
+        "timed_out": false,
+        "stdout_tail": "ue, 'provider': 'openrouter', 'model': 'nvidia/nemotron-3.5-lightning:free', 'llm_status': 'succeeded', 'error_message': None, 'generated_raw': 4, 'passed_grounding': 4, 'rejected_at_grounding': 0, 'passed_final_validation': 4, 'rejected_at_validation': 0, 'accepted': 4, 'rejected': 0, 'rejected_details': []}\n\nTop 5 Ranked Test Intents:\n   1. [0.912] (deterministic/authentication/explicit_requirement) Reject empty submission on home_page (Login) -> /\n   2. [0.912] (deterministic/authentication/explicit_requirement) Reject invalid credentials on home_page -> /\n   3. [0.912] (knowledge_driven/authentication/explicit_requirement) [Dual-RAG Fused] Authentication Flow & Invalid-Creden + Login or Password Reset Cras on home_page -> /\n   4. [0.897] (llm_assisted/data_integrity/cross_component_consistency) Cart price consistency across duplicate cart state transitions -> /cart.html\n   5. [0.893] (deterministic/data_integrity/cross_component_consistency) Verify item identity & price consistency from add_inventory_item_to_cart to view_cart -> /inventory-item.html?id=*\n\nSaved Phase 2 Plan: c:\\Users\\DELL\\Desktop\\Final-year project\\QA-Engine-V5\\outputs\\e2e_p1_p2_verify\\01_saucedemo_phase2.json\n"
+      },
+      "total_e2e_seconds": 31.36,
+      "p1_file": "c:\\Users\\DELL\\Desktop\\Final-year project\\QA-Engine-V5\\outputs\\e2e_p1_p2_verify\\01_saucedemo_phase1.json",
+      "p2_file": "c:\\Users\\DELL\\Desktop\\Final-year project\\QA-Engine-V5\\outputs\\e2e_p1_p2_verify\\01_saucedemo_phase2.json",
+      "phase1": {
+        "run_id": "runv5_b836eca02669",
+        "mode": "hybrid",
+        "auth_scope": "authenticated_verified",
+        "termination_reason": "exhausted_frontier",
+        "duration_seconds": 19.85,
+        "summary": "Swag Labs is an e-commerce application with routes for inventory browsing, individual item details, cart management, and multi-step checkout flow.",
+        "routes_visited": 6,
+        "routes_discovered": 6,
+        "templates": 9,
+        "substates": 9,
+        "functionalities": 13,
+        "functionality_names": [
+          "home_page",
+          "products_catalog",
+          "cart_operations_from_inventory",
+          "products_catalog_duplicate",
+          "cart_operations_from_inventory_duplicate",
+          "view_cart",
+          "view_inventory_item",
+          "add_inventory_item_to_cart",
+          "checkout_information",
+          "checkout_overview",
+          "view_inventory_item_duplicate",
+          "add_inventory_item_to_cart_duplicate"
+        ],
+        "entities": 4,
+        "entity_names": [
+          "Product",
+          "UserCredentials",
+          "CheckoutOrder",
+          "Cart"
+        ],
+        "relationships": 2,
+        "business_rules": 0,
+        "apis": 0,
+        "workflows": 4,
+        "actions_attempted": 27,
+        "actions_succeeded": 27,
+        "actions_failed": 0,
+        "actions_blocked": 0,
+        "unique_control_coverage": 56.2,
+        "unique_controls_executed": 27,
+        "unique_controls_authorized": 48,
+        "llm_invocations": 1,
+        "llm_accepted": 1,
+        "llm_errors": 0
+      },
+      "phase2": {
+        "plan_id": "p2v5_ab0ba7408f3a",
+        "baseline_run_id": "runv5_b836eca02669",
+        "mode": "hybrid",
+        "strategy": "adaptive",
+        "functionalities": 13,
+        "applicable_cells": 222,
+        "feasible_intents": 50,
+        "rejected_intents": 0,
+        "assertive_intents": 36,
+        "exploratory_intents": 14,
+        "genuinely_fused_dual_rag": 9,
+        "hybrid_llm_surviving": 4,
+        "llm_refinement_summary": {
+          "invoked": true,
+          "provider": "openrouter",
+          "model": "nvidia/nemotron-3.5-lightning:free",
+          "llm_status": "succeeded",
+          "error_message": null,
+          "generated_raw": 4,
+          "passed_grounding": 4,
+          "rejected_at_grounding": 0,
+          "passed_final_validation": 4,
+          "rejected_at_validation": 0,
+          "accepted": 4,
+          "rejected": 0,
+          "rejected_details": []
+        },
+        "top5_intents": [
+          {
+            "rank": 1,
+            "intent_id": "ti5_7eea357df1e8",
+            "title": "Reject empty submission on home_page (Login)",
+            "category": "authentication",
+            "technique": "Boundary Value Analysis (Empty / Required Fields)",
+            "source": "deterministic",
+            "verification_mode": "assertive",
+            "pre_execution_readiness": "ready_for_execution",
+            "prerequisite_reachability": "satisfied",
+            "target_route": "/",
+            "functionality_name": "home_page",
+            "preconditions": [],
+            "total_score": 0.912,
+            "priority_components": {
+              "risk": 0.948,
+              "functional_importance": 0.8,
+              "kb_relevance": 0.911,
+              "historical_defect_relevance": 1.0,
+              "coverage_gap": 1.0,
+              "novelty": 1.0,
+              "oracle_confidence": 0.8,
+              "execution_cost_penalty": 0.32,
+              "state_proximity": 1.0,
+              "historical_feedback": 0.0,
+              "scenario_redundancy_penalty": 0.0
+            },
+            "ranking_rationale": "[adaptive] score=0.912 (risk=0.95, imp=0.80, kb=0.91, hist=1.00, gap=1.00, oracle=0.80, fb=+0.00, red=-0.00)",
+            "steps": [
+              {
+                "step_index": 1,
+                "action": "navigate",
+                "target_route": "/",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": "Open /"
+              },
+              {
+                "step_index": 2,
+                "action": "fill",
+                "target_route": "/",
+                "control_label": "Username",
+                "input_value": "",
+                "locators_count": 4,
+                "first_locator": {
+                  "strategy": "testid",
+                  "value": "username",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": "Leave 'Username' empty"
+              },
+              {
+                "step_index": 3,
+                "action": "fill",
+                "target_route": "/",
+                "control_label": "Password",
+                "input_value": "",
+                "locators_count": 4,
+                "first_locator": {
+                  "strategy": "testid",
+                  "value": "password",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": "Leave 'Password' empty"
+              },
+              {
+                "step_index": 4,
+                "action": "submit",
+                "target_route": "/",
+                "control_label": "Login",
+                "input_value": null,
+                "locators_count": 4,
+                "first_locator": {
+                  "strategy": "testid",
+                  "value": "login-button",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": "Submit 'Login' with empty fields"
+              }
+            ],
+            "oracles": [
+              {
+                "level": "explicit_requirement",
+                "check_kind": "validation_or_auth_rejection",
+                "description": "Form submission with empty required fields must be rejected via validation message, disabled submit, or HTTP 4xx.",
+                "expected_signal": "Inline validation message, HTML5 validity=false, disabled submit, or HTTP 400/401/422",
+                "confidence": 0.8
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_new_console_errors",
+                "description": "No uncaught console or page runtime errors occur during execution.",
+                "expected_signal": "0 new uncaught console/page errors",
+                "confidence": 0.95
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_5xx_network_errors",
+                "description": "No HTTP 5xx server errors occur on application endpoints.",
+                "expected_signal": "0 HTTP 5xx responses",
+                "confidence": 0.95
+              }
+            ],
+            "kb_references": [],
+            "dual_rag_fusion_detail": ""
+          },
+          {
+            "rank": 2,
+            "intent_id": "ti5_fb84b781b0b1",
+            "title": "Reject invalid credentials on home_page",
+            "category": "authentication",
+            "technique": "Negative Authentication Testing",
+            "source": "deterministic",
+            "verification_mode": "assertive",
+            "pre_execution_readiness": "ready_for_execution",
+            "prerequisite_reachability": "satisfied",
+            "target_route": "/",
+            "functionality_name": "home_page",
+            "preconditions": [],
+            "total_score": 0.912,
+            "priority_components": {
+              "risk": 0.948,
+              "functional_importance": 0.8,
+              "kb_relevance": 0.911,
+              "historical_defect_relevance": 1.0,
+              "coverage_gap": 1.0,
+              "novelty": 1.0,
+              "oracle_confidence": 0.8,
+              "execution_cost_penalty": 0.32,
+              "state_proximity": 1.0,
+              "historical_feedback": 0.0,
+              "scenario_redundancy_penalty": 0.0
+            },
+            "ranking_rationale": "[adaptive] score=0.912 (risk=0.95, imp=0.80, kb=0.91, hist=1.00, gap=1.00, oracle=0.80, fb=+0.00, red=-0.00)",
+            "steps": [
+              {
+                "step_index": 1,
+                "action": "navigate",
+                "target_route": "/",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": ""
+              },
+              {
+                "step_index": 2,
+                "action": "fill",
+                "target_route": "/",
+                "control_label": "Username",
+                "input_value": "invalid_qa_user@example.invalid",
+                "locators_count": 4,
+                "first_locator": {
+                  "strategy": "testid",
+                  "value": "username",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": ""
+              },
+              {
+                "step_index": 3,
+                "action": "fill",
+                "target_route": "/",
+                "control_label": "Password",
+                "input_value": "WrongPass!999",
+                "locators_count": 4,
+                "first_locator": {
+                  "strategy": "testid",
+                  "value": "password",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": ""
+              },
+              {
+                "step_index": 4,
+                "action": "submit",
+                "target_route": "/",
+                "control_label": "Login",
+                "input_value": null,
+                "locators_count": 4,
+                "first_locator": {
+                  "strategy": "testid",
+                  "value": "login-button",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": ""
+              }
+            ],
+            "oracles": [
+              {
+                "level": "explicit_requirement",
+                "check_kind": "auth_rejection",
+                "description": "Invalid credentials must be rejected (HTTP 401/403 or inline auth error) without granting authenticated session.",
+                "expected_signal": "HTTP 401/403 OR visible authentication error AND remains unauthenticated",
+                "confidence": 0.8
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_new_console_errors",
+                "description": "No uncaught console or page runtime errors occur during execution.",
+                "expected_signal": "0 new uncaught console/page errors",
+                "confidence": 0.95
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_5xx_network_errors",
+                "description": "No HTTP 5xx server errors occur on application endpoints.",
+                "expected_signal": "0 HTTP 5xx responses",
+                "confidence": 0.95
+              }
+            ],
+            "kb_references": [],
+            "dual_rag_fusion_detail": ""
+          },
+          {
+            "rank": 3,
+            "intent_id": "ti5_daef63e8c17d",
+            "title": "[Dual-RAG Fused] Authentication Flow & Invalid-Creden + Login or Password Reset Cras on home_page",
+            "category": "authentication",
+            "technique": "Invalid Credential / Negative Auth Testing + historical_auth",
+            "source": "knowledge_driven",
+            "verification_mode": "assertive",
+            "pre_execution_readiness": "ready_for_execution",
+            "prerequisite_reachability": "satisfied",
+            "target_route": "/",
+            "functionality_name": "home_page",
+            "preconditions": [],
+            "total_score": 0.912,
+            "priority_components": {
+              "risk": 0.948,
+              "functional_importance": 0.8,
+              "kb_relevance": 0.911,
+              "historical_defect_relevance": 1.0,
+              "coverage_gap": 1.0,
+              "novelty": 1.0,
+              "oracle_confidence": 0.8,
+              "execution_cost_penalty": 0.32,
+              "state_proximity": 1.0,
+              "historical_feedback": 0.0,
+              "scenario_redundancy_penalty": 0.0
+            },
+            "ranking_rationale": "[adaptive] score=0.912 (risk=0.95, imp=0.80, kb=0.91, hist=1.00, gap=1.00, oracle=0.80, fb=+0.00, red=-0.00)",
+            "steps": [
+              {
+                "step_index": 1,
+                "action": "navigate",
+                "target_route": "/",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": ""
+              },
+              {
+                "step_index": 2,
+                "action": "fill",
+                "target_route": "/",
+                "control_label": "Username",
+                "input_value": "qa_invalid_user / WrongPass!999",
+                "locators_count": 4,
+                "first_locator": {
+                  "strategy": "testid",
+                  "value": "username",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": ""
+              },
+              {
+                "step_index": 3,
+                "action": "fill",
+                "target_route": "/",
+                "control_label": "Password",
+                "input_value": "WrongPass!999",
+                "locators_count": 4,
+                "first_locator": {
+                  "strategy": "testid",
+                  "value": "password",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": ""
+              },
+              {
+                "step_index": 4,
+                "action": "submit",
+                "target_route": "/",
+                "control_label": "Login",
+                "input_value": null,
+                "locators_count": 4,
+                "first_locator": {
+                  "strategy": "testid",
+                  "value": "login-button",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": ""
+              }
+            ],
+            "oracles": [
+              {
+                "level": "explicit_requirement",
+                "check_kind": "auth_rejection",
+                "description": "Explicit login failure message is visibly rendered",
+                "expected_signal": "Displays explicit invalid-credential feedback, keeps the user unauthenticated, and returns HTTP 401/403 (never 500) with zero console exceptions.",
+                "confidence": 0.8
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_new_console_errors",
+                "description": "No uncaught console or page runtime errors occur during execution.",
+                "expected_signal": "0 new uncaught console/page errors",
+                "confidence": 0.95
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_5xx_network_errors",
+                "description": "No HTTP 5xx server errors occur on application endpoints.",
+                "expected_signal": "0 HTTP 5xx responses",
+                "confidence": 0.95
+              }
+            ],
+            "kb_references": [
+              "tkb_auth_07",
+              "hdkb_login_error_leak_07"
+            ],
+            "dual_rag_fusion_detail": "TKB(tkb_auth_07: Invalid Credential / Negative Auth Testing) + HKB(hdkb_login_error_leak_07: historical_auth_defect trigger/oracle)"
+          },
+          {
+            "rank": 4,
+            "intent_id": "ti5_e4f74be8b583",
+            "title": "Cart price consistency across duplicate cart state transitions",
+            "category": "data_integrity",
+            "technique": "state_comparison",
+            "source": "llm_assisted",
+            "verification_mode": "assertive",
+            "pre_execution_readiness": "ready_for_execution",
+            "prerequisite_reachability": "satisfied",
+            "target_route": "/cart.html",
+            "functionality_name": "view_cart",
+            "preconditions": [
+              "authenticated_session"
+            ],
+            "total_score": 0.8972,
+            "priority_components": {
+              "risk": 0.935,
+              "functional_importance": 1.0,
+              "kb_relevance": 0.898,
+              "historical_defect_relevance": 1.0,
+              "coverage_gap": 1.0,
+              "novelty": 1.0,
+              "oracle_confidence": 0.76,
+              "execution_cost_penalty": 0.28,
+              "state_proximity": 0.4,
+              "historical_feedback": 0.0,
+              "scenario_redundancy_penalty": 0.0
+            },
+            "ranking_rationale": "[adaptive] score=0.897 (risk=0.94, imp=1.00, kb=0.90, hist=1.00, gap=1.00, oracle=0.76, fb=+0.00, red=-0.00)",
+            "steps": [
+              {
+                "step_index": 1,
+                "action": "navigate",
+                "target_route": "/cart.html",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": ""
+              },
+              {
+                "step_index": 2,
+                "action": "click",
+                "target_route": "/cart.html",
+                "control_label": "Checkout",
+                "input_value": "",
+                "locators_count": 4,
+                "first_locator": {
+                  "strategy": "testid",
+                  "value": "checkout",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": "LLM-proposed contextual action"
+              }
+            ],
+            "oracles": [
+              {
+                "level": "cross_component_consistency",
+                "check_kind": "llm_grounded_behavioral_oracle",
+                "description": "Verify that item identity, unit price, and title displayed in the primary cart view (fn_8d057c10c348) exactly match those in the duplicate cart state (fn_90f58d2e034d) after parallel add-to-cart opera",
+                "expected_signal": "Price and title values are byte-identical across both cart states; no phantom items or missing line items.",
+                "confidence": 0.8
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_new_console_errors",
+                "description": "No uncaught console or page runtime errors occur during execution.",
+                "expected_signal": "0 new uncaught console/page errors",
+                "confidence": 0.95
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_5xx_network_errors",
+                "description": "No HTTP 5xx server errors occur on application endpoints.",
+                "expected_signal": "0 HTTP 5xx responses",
+                "confidence": 0.95
+              }
+            ],
+            "kb_references": [],
+            "dual_rag_fusion_detail": ""
+          },
+          {
+            "rank": 5,
+            "intent_id": "ti5_234c8a61e230",
+            "title": "Verify item identity & price consistency from add_inventory_item_to_cart to view_cart",
+            "category": "data_integrity",
+            "technique": "Cross-Component Data Consistency (Catalog -> Cart)",
+            "source": "deterministic",
+            "verification_mode": "assertive",
+            "pre_execution_readiness": "ready_for_execution",
+            "prerequisite_reachability": "satisfied",
+            "target_route": "/inventory-item.html?id=*",
+            "functionality_name": "add_inventory_item_to_cart",
+            "preconditions": [
+              "authenticated_session"
+            ],
+            "total_score": 0.8932,
+            "priority_components": {
+              "risk": 0.935,
+              "functional_importance": 1.0,
+              "kb_relevance": 0.898,
+              "historical_defect_relevance": 1.0,
+              "coverage_gap": 1.0,
+              "novelty": 1.0,
+              "oracle_confidence": 0.76,
+              "execution_cost_penalty": 0.36,
+              "state_proximity": 0.4,
+              "historical_feedback": 0.0,
+              "scenario_redundancy_penalty": 0.0
+            },
+            "ranking_rationale": "[adaptive] score=0.893 (risk=0.94, imp=1.00, kb=0.90, hist=1.00, gap=1.00, oracle=0.76, fb=+0.00, red=-0.00)",
+            "steps": [
+              {
+                "step_index": 1,
+                "action": "navigate",
+                "target_route": "/inventory-item.html?id=*",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": "Capture item title & price on source view"
+              },
+              {
+                "step_index": 2,
+                "action": "click",
+                "target_route": "/inventory-item.html?id=*",
+                "control_label": "Add to cart",
+                "input_value": null,
+                "locators_count": 4,
+                "first_locator": {
+                  "strategy": "testid",
+                  "value": "add-to-cart",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": "Add item to cart"
+              },
+              {
+                "step_index": 3,
+                "action": "navigate",
+                "target_route": "/cart.html",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": "Open dedicated cart/basket view"
+              }
+            ],
+            "oracles": [
+              {
+                "level": "cross_component_consistency",
+                "check_kind": "cross_route_item_price_consistency",
+                "description": "Item name and unit price on /inventory-item.html?id=* must match the entry rendered on dedicated cart view /cart.html.",
+                "expected_signal": "Cart view renders matching item title, quantity >= 1, and identical unit price",
+                "confidence": 0.8
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_new_console_errors",
+                "description": "No uncaught console or page runtime errors occur during execution.",
+                "expected_signal": "0 new uncaught console/page errors",
+                "confidence": 0.95
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_5xx_network_errors",
+                "description": "No HTTP 5xx server errors occur on application endpoints.",
+                "expected_signal": "0 HTTP 5xx responses",
+                "confidence": 0.95
+              }
+            ],
+            "kb_references": [],
+            "dual_rag_fusion_detail": ""
+          }
+        ]
+      }
+    },
+    {
+      "slug": "02_juiceshop",
+      "name": "OWASP Juice Shop (Local)",
+      "architecture": "Angular Hash SPA + REST APIs",
+      "url": "http://127.0.0.1:8102",
+      "p1_exec": {
+        "returncode": 0,
+        "elapsed_seconds": 81.14,
+        "stderr": "",
+        "timed_out": false,
+        "stdout_tail": "Run ID: runv5_6a22a5544827 | Mode: hybrid | Auth: anonymous | Termination: action_budget_reached (80.28s)\nSummary: OWASP Juice Shop is a modern web application with routes for authentication, search/filtering, cart/checkout, and static pages, supporting user interactions like login, product search, basket management, and contact forms.\nStructure -> Routes: 10/14 (71.4%) | Templates: 10 | SubStates: 23 | Functionalities: 27\nKnowledge -> Entities: 13 | Relationships: 1 | Rules: 8 | APIs: 10 | Workflows: 10 (completed=4, partial=6, blocked=0)\nActions -> Attempted: 55 | Succeeded: 44 | Failed: 11 | Blocked: 0\nCoverage -> Unique Controls: 29.5% (41/139) | State-Actions: 8.7% (41/471)\nLLM -> Requests: 2 | Invocations: 2 (accepted=2, errors=0) | LLM Time: 8.07s\nTiming -> perceive=3.1s nav=12.2s interact=54.7s restore=0.0s llm=8.1s synth=7.4s\nPhase 2 Readiness -> ready=21 partial=5 limited=1 blocked=0 | P2 opportunities=20\nSaved model: c:\\Users\\DELL\\Desktop\\Final-year project\\QA-Engine-V5\\outputs\\e2e_p1_p2_verify\\02_juiceshop_phase1.json\n"
+      },
+      "p2_exec": {
+        "returncode": 0,
+        "elapsed_seconds": 7.29,
+        "stderr": "",
+        "timed_out": false,
+        "stdout_tail": "er': 'openrouter', 'model': 'nvidia/nemotron-3.5-lightning:free', 'llm_status': 'succeeded', 'error_message': None, 'generated_raw': 4, 'passed_grounding': 4, 'rejected_at_grounding': 0, 'passed_final_validation': 4, 'rejected_at_validation': 0, 'accepted': 4, 'rejected': 0, 'rejected_details': []}\n\nTop 5 Ranked Test Intents:\n   1. [0.926] (llm_assisted/business_logic/cross_component_consistency) Cross-functionality cart-price consistency after search-filter reset -> /#/\n   2. [0.904] (deterministic/authentication/explicit_requirement) Reject empty submission on login_page (login-form) -> /#/login\n   3. [0.904] (deterministic/authentication/explicit_requirement) Reject invalid credentials on login_page -> /#/login\n   4. [0.904] (knowledge_driven/authentication/explicit_requirement) [Dual-RAG Fused] Authentication Flow & Invalid-Creden + Login or Password Reset Cras on login_page -> /#/login\n   5. [0.902] (knowledge_driven/security/invariant) [Dual-RAG Fused] Output Encoding & Reflected/DOM XSS  + Unescaped User Input Rendere on cart_operations_welcome -> /#/\n\nSaved Phase 2 Plan: c:\\Users\\DELL\\Desktop\\Final-year project\\QA-Engine-V5\\outputs\\e2e_p1_p2_verify\\02_juiceshop_phase2.json\n"
+      },
+      "total_e2e_seconds": 88.43,
+      "p1_file": "c:\\Users\\DELL\\Desktop\\Final-year project\\QA-Engine-V5\\outputs\\e2e_p1_p2_verify\\02_juiceshop_phase1.json",
+      "p2_file": "c:\\Users\\DELL\\Desktop\\Final-year project\\QA-Engine-V5\\outputs\\e2e_p1_p2_verify\\02_juiceshop_phase2.json",
+      "phase1": {
+        "run_id": "runv5_6a22a5544827",
+        "mode": "hybrid",
+        "auth_scope": "anonymous",
+        "termination_reason": "action_budget_reached",
+        "duration_seconds": 80.28,
+        "summary": "OWASP Juice Shop is a modern web application with routes for authentication, search/filtering, cart/checkout, and static pages, supporting user interactions like login, product search, basket management, and contact forms.",
+        "routes_visited": 10,
+        "routes_discovered": 14,
+        "templates": 10,
+        "substates": 23,
+        "functionalities": 27,
+        "functionality_names": [
+          "welcome_page",
+          "search_filter_welcome",
+          "cart_operations_welcome",
+          "pagination_welcome",
+          "basket_view_anonymous",
+          "search_filter_basket",
+          "contact_page",
+          "search_filter_contact",
+          "cart_operations_contact",
+          "search_page",
+          "cart_operations_search",
+          "pagination_search"
+        ],
+        "entities": 13,
+        "entity_names": [
+          "Language",
+          "Product",
+          "Challenge",
+          "Quantity",
+          "Whoami",
+          "Captcha",
+          "Login",
+          "Feedback",
+          "Memory",
+          "OwaspJuiceShop"
+        ],
+        "relationships": 1,
+        "business_rules": 8,
+        "apis": 10,
+        "workflows": 10,
+        "actions_attempted": 55,
+        "actions_succeeded": 44,
+        "actions_failed": 11,
+        "actions_blocked": 0,
+        "unique_control_coverage": 29.5,
+        "unique_controls_executed": 41,
+        "unique_controls_authorized": 139,
+        "llm_invocations": 2,
+        "llm_accepted": 2,
+        "llm_errors": 0
+      },
+      "phase2": {
+        "plan_id": "p2v5_18153a4fa614",
+        "baseline_run_id": "runv5_6a22a5544827",
+        "mode": "hybrid",
+        "strategy": "adaptive",
+        "functionalities": 27,
+        "applicable_cells": 517,
+        "feasible_intents": 149,
+        "rejected_intents": 0,
+        "assertive_intents": 97,
+        "exploratory_intents": 52,
+        "genuinely_fused_dual_rag": 38,
+        "hybrid_llm_surviving": 4,
+        "llm_refinement_summary": {
+          "invoked": true,
+          "provider": "openrouter",
+          "model": "nvidia/nemotron-3.5-lightning:free",
+          "llm_status": "succeeded",
+          "error_message": null,
+          "generated_raw": 4,
+          "passed_grounding": 4,
+          "rejected_at_grounding": 0,
+          "passed_final_validation": 4,
+          "rejected_at_validation": 0,
+          "accepted": 4,
+          "rejected": 0,
+          "rejected_details": []
+        },
+        "top5_intents": [
+          {
+            "rank": 1,
+            "intent_id": "ti5_5584a22d550b",
+            "title": "Cross-functionality cart-price consistency after search-filter reset",
+            "category": "business_logic",
+            "technique": "cross_component_consistency",
+            "source": "llm_assisted",
+            "verification_mode": "assertive",
+            "pre_execution_readiness": "ready_for_execution",
+            "prerequisite_reachability": "satisfied",
+            "target_route": "/#/",
+            "functionality_name": "cart_operations_welcome",
+            "preconditions": [
+              "dismiss_blocking_overlay",
+              "active_overlay:modal"
+            ],
+            "total_score": 0.9259,
+            "priority_components": {
+              "risk": 0.922,
+              "functional_importance": 1.0,
+              "kb_relevance": 0.906,
+              "historical_defect_relevance": 1.0,
+              "coverage_gap": 1.0,
+              "novelty": 1.0,
+              "oracle_confidence": 0.76,
+              "execution_cost_penalty": 0.4,
+              "state_proximity": 1.0,
+              "historical_feedback": 0.0,
+              "scenario_redundancy_penalty": 0.0
+            },
+            "ranking_rationale": "[adaptive] score=0.926 (risk=0.92, imp=1.00, kb=0.91, hist=1.00, gap=1.00, oracle=0.76, fb=+0.00, red=-0.00)",
+            "steps": [
+              {
+                "step_index": 1,
+                "action": "navigate",
+                "target_route": "/#/",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": ""
+              },
+              {
+                "step_index": 2,
+                "action": "click",
+                "target_route": "/#/",
+                "control_label": "Open search",
+                "input_value": "",
+                "locators_count": 2,
+                "first_locator": {
+                  "strategy": "aria",
+                  "value": "button:Open search",
+                  "role": "button",
+                  "name": "Open search",
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": "LLM-proposed contextual action"
+              }
+            ],
+            "oracles": [
+              {
+                "level": "cross_component_consistency",
+                "check_kind": "llm_grounded_behavioral_oracle",
+                "description": "Add an item to the cart from the welcome page. Activate the search filter. Reset the search filter. Verify that the item identity and unit price in the cart remain consistent with the original catalog",
+                "expected_signal": "price_identity_preserved",
+                "confidence": 0.8
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_new_console_errors",
+                "description": "No uncaught console or page runtime errors occur during execution.",
+                "expected_signal": "0 new uncaught console/page errors",
+                "confidence": 0.95
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_5xx_network_errors",
+                "description": "No HTTP 5xx server errors occur on application endpoints.",
+                "expected_signal": "0 HTTP 5xx responses",
+                "confidence": 0.95
+              }
+            ],
+            "kb_references": [],
+            "dual_rag_fusion_detail": ""
+          },
+          {
+            "rank": 2,
+            "intent_id": "ti5_761726d069aa",
+            "title": "Reject empty submission on login_page (login-form)",
+            "category": "authentication",
+            "technique": "Boundary Value Analysis (Empty / Required Fields)",
+            "source": "deterministic",
+            "verification_mode": "assertive",
+            "pre_execution_readiness": "ready_for_execution",
+            "prerequisite_reachability": "satisfied",
+            "target_route": "/#/login",
+            "functionality_name": "login_page",
+            "preconditions": [],
+            "total_score": 0.904,
+            "priority_components": {
+              "risk": 0.948,
+              "functional_importance": 1.0,
+              "kb_relevance": 0.911,
+              "historical_defect_relevance": 1.0,
+              "coverage_gap": 1.0,
+              "novelty": 1.0,
+              "oracle_confidence": 0.8,
+              "execution_cost_penalty": 0.32,
+              "state_proximity": 0.4,
+              "historical_feedback": 0.0,
+              "scenario_redundancy_penalty": 0.0
+            },
+            "ranking_rationale": "[adaptive] score=0.904 (risk=0.95, imp=1.00, kb=0.91, hist=1.00, gap=1.00, oracle=0.80, fb=+0.00, red=-0.00)",
+            "steps": [
+              {
+                "step_index": 1,
+                "action": "navigate",
+                "target_route": "/#/login",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": "Open /#/login"
+              },
+              {
+                "step_index": 2,
+                "action": "fill",
+                "target_route": "/#/login",
+                "control_label": "Text field for the login email",
+                "input_value": "",
+                "locators_count": 3,
+                "first_locator": {
+                  "strategy": "id",
+                  "value": "email",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": "Leave 'Text field for the login email' empty"
+              },
+              {
+                "step_index": 3,
+                "action": "fill",
+                "target_route": "/#/login",
+                "control_label": "Text field for the login password",
+                "input_value": "",
+                "locators_count": 3,
+                "first_locator": {
+                  "strategy": "id",
+                  "value": "password",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": "Leave 'Text field for the login password' empty"
+              },
+              {
+                "step_index": 4,
+                "action": "submit",
+                "target_route": "/#/login",
+                "control_label": "Login",
+                "input_value": null,
+                "locators_count": 3,
+                "first_locator": {
+                  "strategy": "id",
+                  "value": "loginButton",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": "Submit 'login-form' with empty fields"
+              }
+            ],
+            "oracles": [
+              {
+                "level": "explicit_requirement",
+                "check_kind": "validation_or_auth_rejection",
+                "description": "Form submission with empty required fields must be rejected via validation message, disabled submit, or HTTP 4xx.",
+                "expected_signal": "Inline validation message, HTML5 validity=false, disabled submit, or HTTP 400/401/422",
+                "confidence": 0.8
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_new_console_errors",
+                "description": "No uncaught console or page runtime errors occur during execution.",
+                "expected_signal": "0 new uncaught console/page errors",
+                "confidence": 0.95
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_5xx_network_errors",
+                "description": "No HTTP 5xx server errors occur on application endpoints.",
+                "expected_signal": "0 HTTP 5xx responses",
+                "confidence": 0.95
+              }
+            ],
+            "kb_references": [],
+            "dual_rag_fusion_detail": ""
+          },
+          {
+            "rank": 3,
+            "intent_id": "ti5_8083f1a8a699",
+            "title": "Reject invalid credentials on login_page",
+            "category": "authentication",
+            "technique": "Negative Authentication Testing",
+            "source": "deterministic",
+            "verification_mode": "assertive",
+            "pre_execution_readiness": "ready_for_execution",
+            "prerequisite_reachability": "satisfied",
+            "target_route": "/#/login",
+            "functionality_name": "login_page",
+            "preconditions": [],
+            "total_score": 0.904,
+            "priority_components": {
+              "risk": 0.948,
+              "functional_importance": 1.0,
+              "kb_relevance": 0.911,
+              "historical_defect_relevance": 1.0,
+              "coverage_gap": 1.0,
+              "novelty": 1.0,
+              "oracle_confidence": 0.8,
+              "execution_cost_penalty": 0.32,
+              "state_proximity": 0.4,
+              "historical_feedback": 0.0,
+              "scenario_redundancy_penalty": 0.0
+            },
+            "ranking_rationale": "[adaptive] score=0.904 (risk=0.95, imp=1.00, kb=0.91, hist=1.00, gap=1.00, oracle=0.80, fb=+0.00, red=-0.00)",
+            "steps": [
+              {
+                "step_index": 1,
+                "action": "navigate",
+                "target_route": "/#/login",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": ""
+              },
+              {
+                "step_index": 2,
+                "action": "fill",
+                "target_route": "/#/login",
+                "control_label": "Text field for the login email",
+                "input_value": "invalid_qa_user@example.invalid",
+                "locators_count": 3,
+                "first_locator": {
+                  "strategy": "id",
+                  "value": "email",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": ""
+              },
+              {
+                "step_index": 3,
+                "action": "fill",
+                "target_route": "/#/login",
+                "control_label": "Text field for the login password",
+                "input_value": "WrongPass!999",
+                "locators_count": 3,
+                "first_locator": {
+                  "strategy": "id",
+                  "value": "password",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": ""
+              },
+              {
+                "step_index": 4,
+                "action": "submit",
+                "target_route": "/#/login",
+                "control_label": "Login",
+                "input_value": null,
+                "locators_count": 3,
+                "first_locator": {
+                  "strategy": "id",
+                  "value": "loginButton",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": ""
+              }
+            ],
+            "oracles": [
+              {
+                "level": "explicit_requirement",
+                "check_kind": "auth_rejection",
+                "description": "Invalid credentials must be rejected (HTTP 401/403 or inline auth error) without granting authenticated session.",
+                "expected_signal": "HTTP 401/403 OR visible authentication error AND remains unauthenticated",
+                "confidence": 0.8
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_new_console_errors",
+                "description": "No uncaught console or page runtime errors occur during execution.",
+                "expected_signal": "0 new uncaught console/page errors",
+                "confidence": 0.95
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_5xx_network_errors",
+                "description": "No HTTP 5xx server errors occur on application endpoints.",
+                "expected_signal": "0 HTTP 5xx responses",
+                "confidence": 0.95
+              }
+            ],
+            "kb_references": [],
+            "dual_rag_fusion_detail": ""
+          },
+          {
+            "rank": 4,
+            "intent_id": "ti5_60cf6e2487ed",
+            "title": "[Dual-RAG Fused] Authentication Flow & Invalid-Creden + Login or Password Reset Cras on login_page",
+            "category": "authentication",
+            "technique": "Invalid Credential / Negative Auth Testing + historical_auth",
+            "source": "knowledge_driven",
+            "verification_mode": "assertive",
+            "pre_execution_readiness": "ready_for_execution",
+            "prerequisite_reachability": "satisfied",
+            "target_route": "/#/login",
+            "functionality_name": "login_page",
+            "preconditions": [],
+            "total_score": 0.904,
+            "priority_components": {
+              "risk": 0.948,
+              "functional_importance": 1.0,
+              "kb_relevance": 0.911,
+              "historical_defect_relevance": 1.0,
+              "coverage_gap": 1.0,
+              "novelty": 1.0,
+              "oracle_confidence": 0.8,
+              "execution_cost_penalty": 0.32,
+              "state_proximity": 0.4,
+              "historical_feedback": 0.0,
+              "scenario_redundancy_penalty": 0.0
+            },
+            "ranking_rationale": "[adaptive] score=0.904 (risk=0.95, imp=1.00, kb=0.91, hist=1.00, gap=1.00, oracle=0.80, fb=+0.00, red=-0.00)",
+            "steps": [
+              {
+                "step_index": 1,
+                "action": "navigate",
+                "target_route": "/#/login",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": ""
+              },
+              {
+                "step_index": 2,
+                "action": "fill",
+                "target_route": "/#/login",
+                "control_label": "Text field for the login email",
+                "input_value": "qa_invalid_user / WrongPass!999",
+                "locators_count": 3,
+                "first_locator": {
+                  "strategy": "id",
+                  "value": "email",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": ""
+              },
+              {
+                "step_index": 3,
+                "action": "fill",
+                "target_route": "/#/login",
+                "control_label": "Text field for the login password",
+                "input_value": "WrongPass!999",
+                "locators_count": 3,
+                "first_locator": {
+                  "strategy": "id",
+                  "value": "password",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": ""
+              },
+              {
+                "step_index": 4,
+                "action": "submit",
+                "target_route": "/#/login",
+                "control_label": "Login",
+                "input_value": null,
+                "locators_count": 3,
+                "first_locator": {
+                  "strategy": "id",
+                  "value": "loginButton",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": ""
+              }
+            ],
+            "oracles": [
+              {
+                "level": "explicit_requirement",
+                "check_kind": "auth_rejection",
+                "description": "Explicit login failure message is visibly rendered",
+                "expected_signal": "Displays explicit invalid-credential feedback, keeps the user unauthenticated, and returns HTTP 401/403 (never 500) with zero console exceptions.",
+                "confidence": 0.8
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_new_console_errors",
+                "description": "No uncaught console or page runtime errors occur during execution.",
+                "expected_signal": "0 new uncaught console/page errors",
+                "confidence": 0.95
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_5xx_network_errors",
+                "description": "No HTTP 5xx server errors occur on application endpoints.",
+                "expected_signal": "0 HTTP 5xx responses",
+                "confidence": 0.95
+              }
+            ],
+            "kb_references": [
+              "tkb_auth_07",
+              "hdkb_login_error_leak_07"
+            ],
+            "dual_rag_fusion_detail": "TKB(tkb_auth_07: Invalid Credential / Negative Auth Testing) + HKB(hdkb_login_error_leak_07: historical_auth_defect trigger/oracle)"
+          },
+          {
+            "rank": 5,
+            "intent_id": "ti5_fc1ed352ff45",
+            "title": "[Dual-RAG Fused] Output Encoding & Reflected/DOM XSS  + Unescaped User Input Rendere on cart_operations_welcome",
+            "category": "security",
+            "technique": "Benign Markup / Output-Encoding Resilience Testing + histori",
+            "source": "knowledge_driven",
+            "verification_mode": "assertive",
+            "pre_execution_readiness": "ready_for_execution",
+            "prerequisite_reachability": "satisfied",
+            "target_route": "/#/",
+            "functionality_name": "cart_operations_welcome",
+            "preconditions": [
+              "dismiss_blocking_overlay"
+            ],
+            "total_score": 0.9025,
+            "priority_components": {
+              "risk": 0.805,
+              "functional_importance": 1.0,
+              "kb_relevance": 0.91,
+              "historical_defect_relevance": 1.0,
+              "coverage_gap": 1.0,
+              "novelty": 1.0,
+              "oracle_confidence": 0.72,
+              "execution_cost_penalty": 0.36,
+              "state_proximity": 1.0,
+              "historical_feedback": 0.0,
+              "scenario_redundancy_penalty": 0.0
+            },
+            "ranking_rationale": "[adaptive] score=0.902 (risk=0.81, imp=1.00, kb=0.91, hist=1.00, gap=1.00, oracle=0.72, fb=+0.00, red=-0.00)",
+            "steps": [
+              {
+                "step_index": 1,
+                "action": "navigate",
+                "target_route": "/#/",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": ""
+              },
+              {
+                "step_index": 2,
+                "action": "fill",
+                "target_route": "/#/",
+                "control_label": "textbox",
+                "input_value": "qa_probe'\"<>",
+                "locators_count": 2,
+                "first_locator": {
+                  "strategy": "aria",
+                  "value": "textbox:textbox",
+                  "role": "textbox",
+                  "name": "textbox",
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": "Dual-RAG vector (tkb_xss_output_29+hdkb_dom_xss_sink_25): Benign Markup / Output-Encoding Resilience Te"
+              },
+              {
+                "step_index": 3,
+                "action": "press_enter",
+                "target_route": "/#/",
+                "control_label": "textbox",
+                "input_value": null,
+                "locators_count": 2,
+                "first_locator": {
+                  "strategy": "aria",
+                  "value": "textbox:textbox",
+                  "role": "textbox",
+                  "name": "textbox",
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": ""
+              }
+            ],
+            "oracles": [
+              {
+                "level": "invariant",
+                "check_kind": "no_xss_execution_escaped_output",
+                "description": "Reflected/stored input renders as escaped text, never executing scripts or injecting active DOM nodes.",
+                "expected_signal": "0 injected script/onerror nodes and 0 unexpected alert dialogs",
+                "confidence": 0.8
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_new_console_errors",
+                "description": "No uncaught console or page runtime errors occur during execution.",
+                "expected_signal": "0 new uncaught console/page errors",
+                "confidence": 0.95
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_5xx_network_errors",
+                "description": "No HTTP 5xx server errors occur on application endpoints.",
+                "expected_signal": "0 HTTP 5xx responses",
+                "confidence": 0.95
+              }
+            ],
+            "kb_references": [
+              "tkb_xss_output_29",
+              "hdkb_dom_xss_sink_25"
+            ],
+            "dual_rag_fusion_detail": "TKB(tkb_xss_output_29: Benign Markup / Output-Encoding Resilience Testing) + HKB(hdkb_dom_xss_sink_25: historical_xss_defect trigger/oracle)"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "03_playground",
+      "name": "UI Testing Playground (Local)",
+      "architecture": "SSR MPA (UI Edge-Case Traps)",
+      "url": "http://127.0.0.1:8101",
+      "p1_exec": {
+        "returncode": 0,
+        "elapsed_seconds": 42.53,
+        "stderr": "",
+        "timed_out": false,
+        "stdout_tail": "Run ID: runv5_ca1befed4559 | Mode: hybrid | Auth: anonymous | Termination: action_budget_reached (41.77s)\nSummary: A UI Test Automation Playground with interactive routes for dynamic IDs, AJAX, delays, text input, and form interactions, supporting navigation workflows and form-based entity interactions.\nStructure -> Routes: 20/32 (62.5%) | Templates: 20 | SubStates: 20 | Functionalities: 20\nKnowledge -> Entities: 2 | Relationships: 0 | Rules: 0 | APIs: 0 | Workflows: 17 (completed=14, partial=3, blocked=0)\nActions -> Attempted: 50 | Succeeded: 49 | Failed: 1 | Blocked: 0\nCoverage -> Unique Controls: 33.6% (49/146) | State-Actions: 33.1% (49/148)\nLLM -> Requests: 1 | Invocations: 1 (accepted=1, errors=0) | LLM Time: 9.49s\nTiming -> perceive=3.9s nav=1.6s interact=25.6s restore=0.0s llm=9.5s synth=9.5s\nPhase 2 Readiness -> ready=17 partial=3 limited=0 blocked=0 | P2 opportunities=1\nSaved model: c:\\Users\\DELL\\Desktop\\Final-year project\\QA-Engine-V5\\outputs\\e2e_p1_p2_verify\\03_playground_phase1.json\n"
+      },
+      "p2_exec": {
+        "returncode": 0,
+        "elapsed_seconds": 7.0,
+        "stderr": "",
+        "timed_out": false,
+        "stdout_tail": "ree', 'llm_status': 'succeeded', 'error_message': None, 'generated_raw': 4, 'passed_grounding': 4, 'rejected_at_grounding': 0, 'passed_final_validation': 4, 'rejected_at_validation': 0, 'accepted': 4, 'rejected': 0, 'rejected_details': []}\n\nTop 5 Ranked Test Intents:\n   1. [0.842] (knowledge_driven/asynchronous/state_transition) [Dual-RAG Fused] Asynchronous Responses, Delayed Rend + Uncaught Client TypeError Du on uitap_home -> /\n   2. [0.835] (knowledge_driven/accessibility/invariant) [Dual-RAG Fused] WCAG 2.2 Focus Not Obscured, Pointer + DOM Query Returns Null After on uitap_home -> /\n   3. [0.831] (deterministic/workflow/state_transition) Verify end-to-end workflow 'uitap_navigation_home_to_resources' (/ -> /dynamicid -> /home) -> /\n   4. [0.803] (deterministic/workflow/state_transition) Verify end-to-end workflow 'Navigation Flow: / -> /progressbar (4 steps)' (/ -> /progressbar) -> /\n   5. [0.795] (knowledge_driven/asynchronous/state_transition) [Dual-RAG Fused] Asynchronous Responses, Delayed Rend + Uncaught Client TypeError Du on uitap_home -> /home\n\nSaved Phase 2 Plan: c:\\Users\\DELL\\Desktop\\Final-year project\\QA-Engine-V5\\outputs\\e2e_p1_p2_verify\\03_playground_phase2.json\n"
+      },
+      "total_e2e_seconds": 49.53,
+      "p1_file": "c:\\Users\\DELL\\Desktop\\Final-year project\\QA-Engine-V5\\outputs\\e2e_p1_p2_verify\\03_playground_phase1.json",
+      "p2_file": "c:\\Users\\DELL\\Desktop\\Final-year project\\QA-Engine-V5\\outputs\\e2e_p1_p2_verify\\03_playground_phase2.json",
+      "phase1": {
+        "run_id": "runv5_ca1befed4559",
+        "mode": "hybrid",
+        "auth_scope": "anonymous",
+        "termination_reason": "action_budget_reached",
+        "duration_seconds": 41.77,
+        "summary": "A UI Test Automation Playground with interactive routes for dynamic IDs, AJAX, delays, text input, and form interactions, supporting navigation workflows and form-based entity interactions.",
+        "routes_visited": 20,
+        "routes_discovered": 32,
+        "templates": 20,
+        "substates": 20,
+        "functionalities": 20,
+        "functionality_names": [
+          "uitap_home",
+          "dynamic_id",
+          "uitap_home",
+          "class_attribute",
+          "resources",
+          "hidden_layers",
+          "load_delays",
+          "ajax_data",
+          "client_side_delay",
+          "click_interaction",
+          "text_input",
+          "scrollbars"
+        ],
+        "entities": 2,
+        "entity_names": [
+          "TextInput",
+          "Sampleapp"
+        ],
+        "relationships": 0,
+        "business_rules": 0,
+        "apis": 0,
+        "workflows": 17,
+        "actions_attempted": 50,
+        "actions_succeeded": 49,
+        "actions_failed": 1,
+        "actions_blocked": 0,
+        "unique_control_coverage": 33.6,
+        "unique_controls_executed": 49,
+        "unique_controls_authorized": 146,
+        "llm_invocations": 1,
+        "llm_accepted": 1,
+        "llm_errors": 0
+      },
+      "phase2": {
+        "plan_id": "p2v5_04a515343325",
+        "baseline_run_id": "runv5_ca1befed4559",
+        "mode": "hybrid",
+        "strategy": "adaptive",
+        "functionalities": 20,
+        "applicable_cells": 274,
+        "feasible_intents": 87,
+        "rejected_intents": 0,
+        "assertive_intents": 68,
+        "exploratory_intents": 19,
+        "genuinely_fused_dual_rag": 27,
+        "hybrid_llm_surviving": 4,
+        "llm_refinement_summary": {
+          "invoked": true,
+          "provider": "openrouter",
+          "model": "nvidia/nemotron-3.5-lightning:free",
+          "llm_status": "succeeded",
+          "error_message": null,
+          "generated_raw": 4,
+          "passed_grounding": 4,
+          "rejected_at_grounding": 0,
+          "passed_final_validation": 4,
+          "rejected_at_validation": 0,
+          "accepted": 4,
+          "rejected": 0,
+          "rejected_details": []
+        },
+        "top5_intents": [
+          {
+            "rank": 1,
+            "intent_id": "ti5_16c87f1a3b13",
+            "title": "[Dual-RAG Fused] Asynchronous Responses, Delayed Rend + Uncaught Client TypeError Du on uitap_home",
+            "category": "asynchronous",
+            "technique": "Asynchronous & Delayed Response Verification + historical_ru",
+            "source": "knowledge_driven",
+            "verification_mode": "assertive",
+            "pre_execution_readiness": "ready_for_execution",
+            "prerequisite_reachability": "satisfied",
+            "target_route": "/",
+            "functionality_name": "uitap_home",
+            "preconditions": [],
+            "total_score": 0.8417,
+            "priority_components": {
+              "risk": 0.66,
+              "functional_importance": 0.8,
+              "kb_relevance": 0.891,
+              "historical_defect_relevance": 1.0,
+              "coverage_gap": 1.0,
+              "novelty": 1.0,
+              "oracle_confidence": 0.6,
+              "execution_cost_penalty": 0.16,
+              "state_proximity": 1.0,
+              "historical_feedback": 0.0,
+              "scenario_redundancy_penalty": 0.0
+            },
+            "ranking_rationale": "[adaptive] score=0.842 (risk=0.66, imp=0.80, kb=0.89, hist=1.00, gap=1.00, oracle=0.60, fb=+0.00, red=-0.00)",
+            "steps": [
+              {
+                "step_index": 1,
+                "action": "navigate",
+                "target_route": "/",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": ""
+              },
+              {
+                "step_index": 2,
+                "action": "click",
+                "target_route": "/",
+                "control_label": "Dynamic ID",
+                "input_value": null,
+                "locators_count": 3,
+                "first_locator": {
+                  "strategy": "aria",
+                  "value": "link:Dynamic ID",
+                  "role": "link",
+                  "name": "Dynamic ID",
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": "Trigger async operation (tkb_async_timing_19+hdkb_async_hydration_typeerror_04)"
+              }
+            ],
+            "oracles": [
+              {
+                "level": "state_transition",
+                "check_kind": "async_ui_settle",
+                "description": "Delayed DOM text or element appears within bounded timeout",
+                "expected_signal": "Asynchronous operation resolves within bounded timeout, renders expected content or enabled control, and removes loading indicators cleanly.",
+                "confidence": 0.8
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_new_console_errors",
+                "description": "No uncaught console or page runtime errors occur during execution.",
+                "expected_signal": "0 new uncaught console/page errors",
+                "confidence": 0.95
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_5xx_network_errors",
+                "description": "No HTTP 5xx server errors occur on application endpoints.",
+                "expected_signal": "0 HTTP 5xx responses",
+                "confidence": 0.95
+              }
+            ],
+            "kb_references": [
+              "tkb_async_timing_19",
+              "hdkb_async_hydration_typeerror_04"
+            ],
+            "dual_rag_fusion_detail": "TKB(tkb_async_timing_19: Asynchronous & Delayed Response Verification) + HKB(hdkb_async_hydration_typeerror_04: historical_runtime_defect trigger/oracle)"
+          },
+          {
+            "rank": 2,
+            "intent_id": "ti5_811828686630",
+            "title": "[Dual-RAG Fused] WCAG 2.2 Focus Not Obscured, Pointer + DOM Query Returns Null After on uitap_home",
+            "category": "accessibility",
+            "technique": "Pointer-Obstruction & WCAG 2.2 Interactability Testing + his",
+            "source": "knowledge_driven",
+            "verification_mode": "assertive",
+            "pre_execution_readiness": "ready_for_execution",
+            "prerequisite_reachability": "satisfied",
+            "target_route": "/",
+            "functionality_name": "uitap_home",
+            "preconditions": [],
+            "total_score": 0.8347,
+            "priority_components": {
+              "risk": 0.543,
+              "functional_importance": 0.8,
+              "kb_relevance": 0.888,
+              "historical_defect_relevance": 1.0,
+              "coverage_gap": 1.0,
+              "novelty": 1.0,
+              "oracle_confidence": 0.72,
+              "execution_cost_penalty": 0.16,
+              "state_proximity": 1.0,
+              "historical_feedback": 0.0,
+              "scenario_redundancy_penalty": 0.0
+            },
+            "ranking_rationale": "[adaptive] score=0.835 (risk=0.54, imp=0.80, kb=0.89, hist=1.00, gap=1.00, oracle=0.72, fb=+0.00, red=-0.00)",
+            "steps": [
+              {
+                "step_index": 1,
+                "action": "navigate",
+                "target_route": "/",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": ""
+              },
+              {
+                "step_index": 2,
+                "action": "assert",
+                "target_route": "/",
+                "control_label": "Dynamic ID",
+                "input_value": null,
+                "locators_count": 3,
+                "first_locator": {
+                  "strategy": "aria",
+                  "value": "link:Dynamic ID",
+                  "role": "link",
+                  "name": "Dynamic ID",
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": "Inspect ARIA roles, labels, and keyboard focusability"
+              }
+            ],
+            "oracles": [
+              {
+                "level": "invariant",
+                "check_kind": "accessible_name_and_focus_invariant",
+                "description": "Interactive controls expose non-empty accessible names and keyboard focusability.",
+                "expected_signal": "Non-generic accessible name and valid focus ring",
+                "confidence": 0.8
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_new_console_errors",
+                "description": "No uncaught console or page runtime errors occur during execution.",
+                "expected_signal": "0 new uncaught console/page errors",
+                "confidence": 0.95
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_5xx_network_errors",
+                "description": "No HTTP 5xx server errors occur on application endpoints.",
+                "expected_signal": "0 HTTP 5xx responses",
+                "confidence": 0.95
+              }
+            ],
+            "kb_references": [
+              "tkb_wcag22_focus_target_32",
+              "hdkb_dom_selector_null_27"
+            ],
+            "dual_rag_fusion_detail": "TKB(tkb_wcag22_focus_target_32: Pointer-Obstruction & WCAG 2.2 Interactability Testing) + HKB(hdkb_dom_selector_null_27: historical_dom_defect trigger/oracle)"
+          },
+          {
+            "rank": 3,
+            "intent_id": "ti5_78a251a65074",
+            "title": "Verify end-to-end workflow 'uitap_navigation_home_to_resources' (/ -> /dynamicid -> /home)",
+            "category": "workflow",
+            "technique": "Multi-Step Workflow Regression",
+            "source": "deterministic",
+            "verification_mode": "assertive",
+            "pre_execution_readiness": "ready_for_execution",
+            "prerequisite_reachability": "satisfied",
+            "target_route": "/",
+            "functionality_name": "uitap_home",
+            "preconditions": [],
+            "total_score": 0.8307,
+            "priority_components": {
+              "risk": 0.699,
+              "functional_importance": 0.8,
+              "kb_relevance": 0.889,
+              "historical_defect_relevance": 0.929,
+              "coverage_gap": 1.0,
+              "novelty": 1.0,
+              "oracle_confidence": 0.6,
+              "execution_cost_penalty": 0.32,
+              "state_proximity": 1.0,
+              "historical_feedback": 0.0,
+              "scenario_redundancy_penalty": 0.0
+            },
+            "ranking_rationale": "[adaptive] score=0.831 (risk=0.70, imp=0.80, kb=0.89, hist=0.93, gap=1.00, oracle=0.60, fb=+0.00, red=-0.00)",
+            "steps": [
+              {
+                "step_index": 1,
+                "action": "navigate",
+                "target_route": "/",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": "Workflow route step 1"
+              },
+              {
+                "step_index": 2,
+                "action": "navigate",
+                "target_route": "/dynamicid",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": "Workflow route step 2"
+              },
+              {
+                "step_index": 3,
+                "action": "navigate",
+                "target_route": "/home",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": "Workflow route step 3"
+              },
+              {
+                "step_index": 4,
+                "action": "navigate",
+                "target_route": "/classattr",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": "Workflow route step 4"
+              }
+            ],
+            "oracles": [
+              {
+                "level": "state_transition",
+                "check_kind": "workflow_route_progression",
+                "description": "Workflow reaches expected target state '/resources' cleanly without runtime errors.",
+                "expected_signal": "Successful progression across / -> /dynamicid -> /home",
+                "confidence": 0.8
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_new_console_errors",
+                "description": "No uncaught console or page runtime errors occur during execution.",
+                "expected_signal": "0 new uncaught console/page errors",
+                "confidence": 0.95
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_5xx_network_errors",
+                "description": "No HTTP 5xx server errors occur on application endpoints.",
+                "expected_signal": "0 HTTP 5xx responses",
+                "confidence": 0.95
+              }
+            ],
+            "kb_references": [],
+            "dual_rag_fusion_detail": ""
+          },
+          {
+            "rank": 4,
+            "intent_id": "ti5_3a8b7cfa2e6c",
+            "title": "Verify end-to-end workflow 'Navigation Flow: / -> /progressbar (4 steps)' (/ -> /progressbar)",
+            "category": "workflow",
+            "technique": "Multi-Step Workflow Regression",
+            "source": "deterministic",
+            "verification_mode": "assertive",
+            "pre_execution_readiness": "ready_for_execution",
+            "prerequisite_reachability": "satisfied",
+            "target_route": "/",
+            "functionality_name": "progress_bar",
+            "preconditions": [],
+            "total_score": 0.8026,
+            "priority_components": {
+              "risk": 0.646,
+              "functional_importance": 0.61,
+              "kb_relevance": 0.889,
+              "historical_defect_relevance": 0.929,
+              "coverage_gap": 1.0,
+              "novelty": 1.0,
+              "oracle_confidence": 0.6,
+              "execution_cost_penalty": 0.16,
+              "state_proximity": 1.0,
+              "historical_feedback": 0.0,
+              "scenario_redundancy_penalty": 0.0
+            },
+            "ranking_rationale": "[adaptive] score=0.803 (risk=0.65, imp=0.61, kb=0.89, hist=0.93, gap=1.00, oracle=0.60, fb=+0.00, red=-0.00)",
+            "steps": [
+              {
+                "step_index": 1,
+                "action": "navigate",
+                "target_route": "/",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": "Workflow route step 1"
+              },
+              {
+                "step_index": 2,
+                "action": "navigate",
+                "target_route": "/progressbar",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": "Workflow route step 2"
+              }
+            ],
+            "oracles": [
+              {
+                "level": "state_transition",
+                "check_kind": "workflow_route_progression",
+                "description": "Workflow reaches expected target state '/progressbar' cleanly without runtime errors.",
+                "expected_signal": "Successful progression across / -> /progressbar",
+                "confidence": 0.8
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_new_console_errors",
+                "description": "No uncaught console or page runtime errors occur during execution.",
+                "expected_signal": "0 new uncaught console/page errors",
+                "confidence": 0.95
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_5xx_network_errors",
+                "description": "No HTTP 5xx server errors occur on application endpoints.",
+                "expected_signal": "0 HTTP 5xx responses",
+                "confidence": 0.95
+              }
+            ],
+            "kb_references": [],
+            "dual_rag_fusion_detail": ""
+          },
+          {
+            "rank": 5,
+            "intent_id": "ti5_b9948c83f104",
+            "title": "[Dual-RAG Fused] Asynchronous Responses, Delayed Rend + Uncaught Client TypeError Du on uitap_home",
+            "category": "asynchronous",
+            "technique": "Asynchronous & Delayed Response Verification + historical_ru",
+            "source": "knowledge_driven",
+            "verification_mode": "assertive",
+            "pre_execution_readiness": "ready_for_execution",
+            "prerequisite_reachability": "satisfied",
+            "target_route": "/home",
+            "functionality_name": "uitap_home",
+            "preconditions": [],
+            "total_score": 0.7949,
+            "priority_components": {
+              "risk": 0.608,
+              "functional_importance": 0.79,
+              "kb_relevance": 0.891,
+              "historical_defect_relevance": 1.0,
+              "coverage_gap": 1.0,
+              "novelty": 1.0,
+              "oracle_confidence": 0.6,
+              "execution_cost_penalty": 0.16,
+              "state_proximity": 0.4,
+              "historical_feedback": 0.0,
+              "scenario_redundancy_penalty": 0.0
+            },
+            "ranking_rationale": "[adaptive] score=0.795 (risk=0.61, imp=0.79, kb=0.89, hist=1.00, gap=1.00, oracle=0.60, fb=+0.00, red=-0.00)",
+            "steps": [
+              {
+                "step_index": 1,
+                "action": "navigate",
+                "target_route": "/home",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": ""
+              },
+              {
+                "step_index": 2,
+                "action": "click",
+                "target_route": "/home",
+                "control_label": "Dynamic ID",
+                "input_value": null,
+                "locators_count": 3,
+                "first_locator": {
+                  "strategy": "aria",
+                  "value": "link:Dynamic ID",
+                  "role": "link",
+                  "name": "Dynamic ID",
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": "Trigger async operation (tkb_async_timing_19+hdkb_async_hydration_typeerror_04)"
+              }
+            ],
+            "oracles": [
+              {
+                "level": "state_transition",
+                "check_kind": "async_ui_settle",
+                "description": "Delayed DOM text or element appears within bounded timeout",
+                "expected_signal": "Asynchronous operation resolves within bounded timeout, renders expected content or enabled control, and removes loading indicators cleanly.",
+                "confidence": 0.8
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_new_console_errors",
+                "description": "No uncaught console or page runtime errors occur during execution.",
+                "expected_signal": "0 new uncaught console/page errors",
+                "confidence": 0.95
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_5xx_network_errors",
+                "description": "No HTTP 5xx server errors occur on application endpoints.",
+                "expected_signal": "0 HTTP 5xx responses",
+                "confidence": 0.95
+              }
+            ],
+            "kb_references": [
+              "tkb_async_timing_19",
+              "hdkb_async_hydration_typeerror_04"
+            ],
+            "dual_rag_fusion_detail": "TKB(tkb_async_timing_19: Asynchronous & Delayed Response Verification) + HKB(hdkb_async_hydration_typeerror_04: historical_runtime_defect trigger/oracle)"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "04_todomvc",
+      "name": "Playwright TodoMVC (Public)",
+      "architecture": "Client-Side Stateful Hash SPA",
+      "url": "https://demo.playwright.dev/todomvc/#/",
+      "p1_exec": {
+        "returncode": 0,
+        "elapsed_seconds": 12.38,
+        "stderr": "",
+        "timed_out": false,
+        "stdout_tail": "Run ID: runv5_6af3beaa7834 | Mode: hybrid | Auth: anonymous | Termination: exhausted_frontier (11.44s)\nSummary: A React TodoMVC application with three primary routes (#/, #/active, #/completed) and interactive functionalities for managing todo items across active and completed states.\nStructure -> Routes: 3/3 (100.0%) | Templates: 3 | SubStates: 3 | Functionalities: 3\nKnowledge -> Entities: 0 | Relationships: 0 | Rules: 0 | APIs: 0 | Workflows: 2 (completed=2, partial=0, blocked=0)\nActions -> Attempted: 12 | Succeeded: 12 | Failed: 0 | Blocked: 0\nCoverage -> Unique Controls: 85.7% (12/14) | State-Actions: 66.7% (12/18)\nLLM -> Requests: 1 | Invocations: 1 (accepted=1, errors=0) | LLM Time: 4.48s\nTiming -> perceive=0.3s nav=1.2s interact=4.4s restore=0.0s llm=4.5s synth=4.5s\nPhase 2 Readiness -> ready=3 partial=0 limited=0 blocked=0 | P2 opportunities=0\nSaved model: c:\\Users\\DELL\\Desktop\\Final-year project\\QA-Engine-V5\\outputs\\e2e_p1_p2_verify\\04_todomvc_phase1.json\n"
+      },
+      "p2_exec": {
+        "returncode": 0,
+        "elapsed_seconds": 6.61,
+        "stderr": "",
+        "timed_out": false,
+        "stdout_tail": "LM Contextual Scenarios -> {'invoked': True, 'provider': 'openrouter', 'model': 'nvidia/nemotron-3.5-lightning:free', 'llm_status': 'succeeded', 'error_message': None, 'generated_raw': 4, 'passed_grounding': 4, 'rejected_at_grounding': 0, 'passed_final_validation': 4, 'rejected_at_validation': 0, 'accepted': 4, 'rejected': 0, 'rejected_details': []}\n\nTop 5 Ranked Test Intents:\n   1. [0.781] (llm_assisted/input_validation/invariant) Completed filter add invariant preventing duplicate completion -> /#/completed\n   2. [0.766] (knowledge_driven/input_validation/technical_health) [methodology] Output Encoding & Reflected/DOM XSS Resilience (Beni on todos_list -> /#/\n   3. [0.762] (knowledge_driven/security/invariant) [Dual-RAG Fused] Output Encoding & Reflected/DOM XSS  + Unescaped User Input Rendere on todos_list -> /#/\n   4. [0.753] (llm_assisted/workflow/cross_component_consistency) Cross-filter state consistency after bulk completion toggle -> /#/\n   5. [0.753] (llm_assisted/error_handling/invariant) Active filter delete invariant under empty state -> /#/active\n\nSaved Phase 2 Plan: c:\\Users\\DELL\\Desktop\\Final-year project\\QA-Engine-V5\\outputs\\e2e_p1_p2_verify\\04_todomvc_phase2.json\n"
+      },
+      "total_e2e_seconds": 18.99,
+      "p1_file": "c:\\Users\\DELL\\Desktop\\Final-year project\\QA-Engine-V5\\outputs\\e2e_p1_p2_verify\\04_todomvc_phase1.json",
+      "p2_file": "c:\\Users\\DELL\\Desktop\\Final-year project\\QA-Engine-V5\\outputs\\e2e_p1_p2_verify\\04_todomvc_phase2.json",
+      "phase1": {
+        "run_id": "runv5_6af3beaa7834",
+        "mode": "hybrid",
+        "auth_scope": "anonymous",
+        "termination_reason": "exhausted_frontier",
+        "duration_seconds": 11.44,
+        "summary": "A React TodoMVC application with three primary routes (#/, #/active, #/completed) and interactive functionalities for managing todo items across active and completed states.",
+        "routes_visited": 3,
+        "routes_discovered": 3,
+        "templates": 3,
+        "substates": 3,
+        "functionalities": 3,
+        "functionality_names": [
+          "todos_list",
+          "active_filter",
+          "completed_filter"
+        ],
+        "entities": 0,
+        "entity_names": [],
+        "relationships": 0,
+        "business_rules": 0,
+        "apis": 0,
+        "workflows": 2,
+        "actions_attempted": 12,
+        "actions_succeeded": 12,
+        "actions_failed": 0,
+        "actions_blocked": 0,
+        "unique_control_coverage": 85.7,
+        "unique_controls_executed": 12,
+        "unique_controls_authorized": 14,
+        "llm_invocations": 1,
+        "llm_accepted": 1,
+        "llm_errors": 0
+      },
+      "phase2": {
+        "plan_id": "p2v5_9f5197c25be5",
+        "baseline_run_id": "runv5_6af3beaa7834",
+        "mode": "hybrid",
+        "strategy": "adaptive",
+        "functionalities": 3,
+        "applicable_cells": 45,
+        "feasible_intents": 21,
+        "rejected_intents": 0,
+        "assertive_intents": 17,
+        "exploratory_intents": 4,
+        "genuinely_fused_dual_rag": 6,
+        "hybrid_llm_surviving": 4,
+        "llm_refinement_summary": {
+          "invoked": true,
+          "provider": "openrouter",
+          "model": "nvidia/nemotron-3.5-lightning:free",
+          "llm_status": "succeeded",
+          "error_message": null,
+          "generated_raw": 4,
+          "passed_grounding": 4,
+          "rejected_at_grounding": 0,
+          "passed_final_validation": 4,
+          "rejected_at_validation": 0,
+          "accepted": 4,
+          "rejected": 0,
+          "rejected_details": []
+        },
+        "top5_intents": [
+          {
+            "rank": 1,
+            "intent_id": "ti5_3334f81decc2",
+            "title": "Completed filter add invariant preventing duplicate completion",
+            "category": "input_validation",
+            "technique": "input_validation",
+            "source": "llm_assisted",
+            "verification_mode": "assertive",
+            "pre_execution_readiness": "ready_for_execution",
+            "prerequisite_reachability": "satisfied",
+            "target_route": "/#/completed",
+            "functionality_name": "completed_filter",
+            "preconditions": [],
+            "total_score": 0.7806,
+            "priority_components": {
+              "risk": 0.559,
+              "functional_importance": 0.67,
+              "kb_relevance": 0.91,
+              "historical_defect_relevance": 0.962,
+              "coverage_gap": 1.0,
+              "novelty": 1.0,
+              "oracle_confidence": 0.72,
+              "execution_cost_penalty": 0.16,
+              "state_proximity": 0.4,
+              "historical_feedback": 0.0,
+              "scenario_redundancy_penalty": 0.0
+            },
+            "ranking_rationale": "[adaptive] score=0.781 (risk=0.56, imp=0.67, kb=0.91, hist=0.96, gap=1.00, oracle=0.72, fb=+0.00, red=-0.00)",
+            "steps": [
+              {
+                "step_index": 1,
+                "action": "navigate",
+                "target_route": "/#/completed",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": ""
+              },
+              {
+                "step_index": 2,
+                "action": "fill",
+                "target_route": "/#/completed",
+                "control_label": "What needs to be done?",
+                "input_value": "fill",
+                "locators_count": 2,
+                "first_locator": {
+                  "strategy": "aria",
+                  "value": "textbox:What needs to be done?",
+                  "role": "textbox",
+                  "name": "What needs to be done?",
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": "LLM-proposed contextual action"
+              }
+            ],
+            "oracles": [
+              {
+                "level": "invariant",
+                "check_kind": "llm_grounded_behavioral_oracle",
+                "description": "When adding a new todo while on the completed_filter route, the new item must appear in the todos_list under the active state and must NOT automatically be marked as completed or moved to the complete",
+                "expected_signal": "New todo appears in todos_list with active status; completed_filter route item count remains unchanged; active_filter route unaffected",
+                "confidence": 0.8
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_new_console_errors",
+                "description": "No uncaught console or page runtime errors occur during execution.",
+                "expected_signal": "0 new uncaught console/page errors",
+                "confidence": 0.95
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_5xx_network_errors",
+                "description": "No HTTP 5xx server errors occur on application endpoints.",
+                "expected_signal": "0 HTTP 5xx responses",
+                "confidence": 0.95
+              }
+            ],
+            "kb_references": [],
+            "dual_rag_fusion_detail": ""
+          },
+          {
+            "rank": 2,
+            "intent_id": "ti5_c0e183bb1ceb",
+            "title": "[methodology] Output Encoding & Reflected/DOM XSS Resilience (Beni on todos_list",
+            "category": "input_validation",
+            "technique": "Benign Markup / Output-Encoding Resilience Testing",
+            "source": "knowledge_driven",
+            "verification_mode": "exploratory_only",
+            "pre_execution_readiness": "ready_for_execution",
+            "prerequisite_reachability": "satisfied",
+            "target_route": "/#/",
+            "functionality_name": "todos_list",
+            "preconditions": [],
+            "total_score": 0.7661,
+            "priority_components": {
+              "risk": 0.559,
+              "functional_importance": 0.67,
+              "kb_relevance": 0.91,
+              "historical_defect_relevance": 0.962,
+              "coverage_gap": 1.0,
+              "novelty": 1.0,
+              "oracle_confidence": 0.333,
+              "execution_cost_penalty": 0.24,
+              "state_proximity": 1.0,
+              "historical_feedback": 0.0,
+              "scenario_redundancy_penalty": 0.0
+            },
+            "ranking_rationale": "[adaptive] score=0.766 (risk=0.56, imp=0.67, kb=0.91, hist=0.96, gap=1.00, oracle=0.33, fb=+0.00, red=-0.00)",
+            "steps": [
+              {
+                "step_index": 1,
+                "action": "navigate",
+                "target_route": "/#/",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": ""
+              },
+              {
+                "step_index": 2,
+                "action": "fill",
+                "target_route": "/#/",
+                "control_label": "What needs to be done?",
+                "input_value": "qa_probe'\"<>",
+                "locators_count": 2,
+                "first_locator": {
+                  "strategy": "aria",
+                  "value": "textbox:What needs to be done?",
+                  "role": "textbox",
+                  "name": "What needs to be done?",
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": "Dual-RAG vector (tkb_xss_output_29+hdkb_dom_xss_sink_25): Benign Markup / Output-Encoding Resilience Te"
+              },
+              {
+                "step_index": 3,
+                "action": "press_enter",
+                "target_route": "/#/",
+                "control_label": "What needs to be done?",
+                "input_value": null,
+                "locators_count": 2,
+                "first_locator": {
+                  "strategy": "aria",
+                  "value": "textbox:What needs to be done?",
+                  "role": "textbox",
+                  "name": "What needs to be done?",
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": ""
+              }
+            ],
+            "oracles": [
+              {
+                "level": "technical_health",
+                "check_kind": "no_new_console_errors",
+                "description": "No uncaught console or page runtime errors occur during execution.",
+                "expected_signal": "0 new uncaught console/page errors",
+                "confidence": 0.95
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_5xx_network_errors",
+                "description": "No HTTP 5xx server errors occur on application endpoints.",
+                "expected_signal": "0 HTTP 5xx responses",
+                "confidence": 0.95
+              }
+            ],
+            "kb_references": [
+              "tkb_xss_output_29"
+            ],
+            "dual_rag_fusion_detail": ""
+          },
+          {
+            "rank": 3,
+            "intent_id": "ti5_d7594d8a4e00",
+            "title": "[Dual-RAG Fused] Output Encoding & Reflected/DOM XSS  + Unescaped User Input Rendere on todos_list",
+            "category": "security",
+            "technique": "Benign Markup / Output-Encoding Resilience Testing + histori",
+            "source": "knowledge_driven",
+            "verification_mode": "assertive",
+            "pre_execution_readiness": "ready_for_execution",
+            "prerequisite_reachability": "satisfied",
+            "target_route": "/#/",
+            "functionality_name": "todos_list",
+            "preconditions": [],
+            "total_score": 0.7625,
+            "priority_components": {
+              "risk": 0.455,
+              "functional_importance": 0.67,
+              "kb_relevance": 0.818,
+              "historical_defect_relevance": 0.816,
+              "coverage_gap": 1.0,
+              "novelty": 1.0,
+              "oracle_confidence": 0.72,
+              "execution_cost_penalty": 0.24,
+              "state_proximity": 1.0,
+              "historical_feedback": 0.0,
+              "scenario_redundancy_penalty": 0.0
+            },
+            "ranking_rationale": "[adaptive] score=0.762 (risk=0.46, imp=0.67, kb=0.82, hist=0.82, gap=1.00, oracle=0.72, fb=+0.00, red=-0.00)",
+            "steps": [
+              {
+                "step_index": 1,
+                "action": "navigate",
+                "target_route": "/#/",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": ""
+              },
+              {
+                "step_index": 2,
+                "action": "fill",
+                "target_route": "/#/",
+                "control_label": "What needs to be done?",
+                "input_value": "qa_probe'\"<>",
+                "locators_count": 2,
+                "first_locator": {
+                  "strategy": "aria",
+                  "value": "textbox:What needs to be done?",
+                  "role": "textbox",
+                  "name": "What needs to be done?",
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": "Dual-RAG vector (tkb_xss_output_29+hdkb_dom_xss_sink_25): Benign Markup / Output-Encoding Resilience Te"
+              },
+              {
+                "step_index": 3,
+                "action": "press_enter",
+                "target_route": "/#/",
+                "control_label": "What needs to be done?",
+                "input_value": null,
+                "locators_count": 2,
+                "first_locator": {
+                  "strategy": "aria",
+                  "value": "textbox:What needs to be done?",
+                  "role": "textbox",
+                  "name": "What needs to be done?",
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": ""
+              }
+            ],
+            "oracles": [
+              {
+                "level": "invariant",
+                "check_kind": "no_xss_execution_escaped_output",
+                "description": "Reflected/stored input renders as escaped text, never executing scripts or injecting active DOM nodes.",
+                "expected_signal": "0 injected script/onerror nodes and 0 unexpected alert dialogs",
+                "confidence": 0.8
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_new_console_errors",
+                "description": "No uncaught console or page runtime errors occur during execution.",
+                "expected_signal": "0 new uncaught console/page errors",
+                "confidence": 0.95
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_5xx_network_errors",
+                "description": "No HTTP 5xx server errors occur on application endpoints.",
+                "expected_signal": "0 HTTP 5xx responses",
+                "confidence": 0.95
+              }
+            ],
+            "kb_references": [
+              "tkb_xss_output_29",
+              "hdkb_dom_xss_sink_25"
+            ],
+            "dual_rag_fusion_detail": "TKB(tkb_xss_output_29: Benign Markup / Output-Encoding Resilience Testing) + HKB(hdkb_dom_xss_sink_25: historical_xss_defect trigger/oracle)"
+          },
+          {
+            "rank": 4,
+            "intent_id": "ti5_d830c65d7e0c",
+            "title": "Cross-filter state consistency after bulk completion toggle",
+            "category": "workflow",
+            "technique": "state_transition",
+            "source": "llm_assisted",
+            "verification_mode": "assertive",
+            "pre_execution_readiness": "ready_for_execution",
+            "prerequisite_reachability": "satisfied",
+            "target_route": "/#/",
+            "functionality_name": "todos_list",
+            "preconditions": [],
+            "total_score": 0.7533,
+            "priority_components": {
+              "risk": 0.559,
+              "functional_importance": 0.67,
+              "kb_relevance": 0.775,
+              "historical_defect_relevance": 0.591,
+              "coverage_gap": 1.0,
+              "novelty": 1.0,
+              "oracle_confidence": 0.76,
+              "execution_cost_penalty": 0.16,
+              "state_proximity": 1.0,
+              "historical_feedback": 0.0,
+              "scenario_redundancy_penalty": 0.0
+            },
+            "ranking_rationale": "[adaptive] score=0.753 (risk=0.56, imp=0.67, kb=0.77, hist=0.59, gap=1.00, oracle=0.76, fb=+0.00, red=-0.00)",
+            "steps": [
+              {
+                "step_index": 1,
+                "action": "navigate",
+                "target_route": "/#/",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": ""
+              },
+              {
+                "step_index": 2,
+                "action": "click",
+                "target_route": "/#/",
+                "control_label": "All",
+                "input_value": "click",
+                "locators_count": 3,
+                "first_locator": {
+                  "strategy": "aria",
+                  "value": "link:All",
+                  "role": "link",
+                  "name": "All",
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": "LLM-proposed contextual action"
+              }
+            ],
+            "oracles": [
+              {
+                "level": "cross_component_consistency",
+                "check_kind": "llm_grounded_behavioral_oracle",
+                "description": "When 'All' filter is clicked from the active state, the todos_list must transition to show zero active items and display all items under completed state. The active_filter and completed_filter views m",
+                "expected_signal": "todos_list route renders with 'Active' count=0 and 'Completed' count=total_items; active_filter route shows 0 items; completed_filter route shows all items",
+                "confidence": 0.8
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_new_console_errors",
+                "description": "No uncaught console or page runtime errors occur during execution.",
+                "expected_signal": "0 new uncaught console/page errors",
+                "confidence": 0.95
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_5xx_network_errors",
+                "description": "No HTTP 5xx server errors occur on application endpoints.",
+                "expected_signal": "0 HTTP 5xx responses",
+                "confidence": 0.95
+              }
+            ],
+            "kb_references": [],
+            "dual_rag_fusion_detail": ""
+          },
+          {
+            "rank": 5,
+            "intent_id": "ti5_d4a75e639744",
+            "title": "Active filter delete invariant under empty state",
+            "category": "error_handling",
+            "technique": "state_transition",
+            "source": "llm_assisted",
+            "verification_mode": "assertive",
+            "pre_execution_readiness": "ready_for_execution",
+            "prerequisite_reachability": "satisfied",
+            "target_route": "/#/active",
+            "functionality_name": "active_filter",
+            "preconditions": [],
+            "total_score": 0.7526,
+            "priority_components": {
+              "risk": 0.507,
+              "functional_importance": 0.67,
+              "kb_relevance": 0.913,
+              "historical_defect_relevance": 0.826,
+              "coverage_gap": 1.0,
+              "novelty": 1.0,
+              "oracle_confidence": 0.72,
+              "execution_cost_penalty": 0.16,
+              "state_proximity": 0.4,
+              "historical_feedback": 0.0,
+              "scenario_redundancy_penalty": 0.0
+            },
+            "ranking_rationale": "[adaptive] score=0.753 (risk=0.51, imp=0.67, kb=0.91, hist=0.83, gap=1.00, oracle=0.72, fb=+0.00, red=-0.00)",
+            "steps": [
+              {
+                "step_index": 1,
+                "action": "navigate",
+                "target_route": "/#/active",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": ""
+              },
+              {
+                "step_index": 2,
+                "action": "click",
+                "target_route": "/#/active",
+                "control_label": "Delete",
+                "input_value": "click",
+                "locators_count": 2,
+                "first_locator": {
+                  "strategy": "aria",
+                  "value": "button:Delete",
+                  "role": "button",
+                  "name": "Delete",
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": "LLM-proposed contextual action"
+              }
+            ],
+            "oracles": [
+              {
+                "level": "invariant",
+                "check_kind": "llm_grounded_behavioral_oracle",
+                "description": "Clicking delete on the active_filter when no active items exist must not throw an unhandled exception and must keep the route URL unchanged at /#/active.",
+                "expected_signal": "No JavaScript error thrown; URL remains /#/active; no items removed (as none were active)",
+                "confidence": 0.8
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_new_console_errors",
+                "description": "No uncaught console or page runtime errors occur during execution.",
+                "expected_signal": "0 new uncaught console/page errors",
+                "confidence": 0.95
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_5xx_network_errors",
+                "description": "No HTTP 5xx server errors occur on application endpoints.",
+                "expected_signal": "0 HTTP 5xx responses",
+                "confidence": 0.95
+              }
+            ],
+            "kb_references": [],
+            "dual_rag_fusion_detail": ""
+          }
+        ]
+      }
+    },
+    {
+      "slug": "05_restful_booker",
+      "name": "Restful Booker Platform (Public)",
+      "architecture": "React SPA + REST APIs",
+      "url": "https://automationintesting.online/",
+      "p1_exec": {
+        "returncode": 0,
+        "elapsed_seconds": 43.85,
+        "stderr": "",
+        "timed_out": false,
+        "stdout_tail": "Run ID: runv5_3922121b1a45 | Mode: hybrid | Auth: anonymous | Termination: action_budget_reached (43.14s)\nSummary: The Restful Booker platform demo presents a hospitality B&B booking system with core routes for welcome, cookie consent, admin login, privacy policy, and room reservations, alongside functionalities for form submission, authentication, and cart/checkout workflows.\nStructure -> Routes: 5/5 (100.0%) | Templates: 6 | SubStates: 10 | Functionalities: 6\nKnowledge -> Entities: 9 | Relationships: 0 | Rules: 0 | APIs: 11 | Workflows: 8 (completed=6, partial=2, blocked=0)\nActions -> Attempted: 40 | Succeeded: 40 | Failed: 0 | Blocked: 0\nCoverage -> Unique Controls: 49.4% (40/81) | State-Actions: 19.0% (40/211)\nLLM -> Requests: 1 | Invocations: 1 (accepted=1, errors=0) | LLM Time: 3.97s\nTiming -> perceive=1.5s nav=11.1s interact=15.4s restore=10.1s llm=4.0s synth=4.0s\nPhase 2 Readiness -> ready=4 partial=1 limited=1 blocked=0 | P2 opportunities=2\nSaved model: c:\\Users\\DELL\\Desktop\\Final-year project\\QA-Engine-V5\\outputs\\e2e_p1_p2_verify\\05_restful_booker_phase1.json\n"
+      },
+      "p2_exec": {
+        "returncode": 0,
+        "elapsed_seconds": 7.33,
+        "stderr": "",
+        "timed_out": false,
+        "stdout_tail": "succeeded', 'error_message': None, 'generated_raw': 4, 'passed_grounding': 4, 'rejected_at_grounding': 0, 'passed_final_validation': 3, 'rejected_at_validation': 1, 'accepted': 4, 'rejected': 0, 'rejected_details': [{'title': 'Room Reservation Date Selection Bounds Validation', 'reason': 'unsuitable_oracle:cross_component_oracle_requires_distinct_related_route'}]}\n\nTop 5 Ranked Test Intents:\n   1. [0.904] (deterministic/authentication/explicit_requirement) Reject empty submission on admin_login (Form 1) -> /admin\n   2. [0.904] (deterministic/authentication/explicit_requirement) Reject invalid credentials on admin_login -> /admin\n   3. [0.904] (knowledge_driven/authentication/explicit_requirement) [Dual-RAG Fused] Authentication Flow & Invalid-Creden + Login or Password Reset Cras on admin_login -> /admin\n   4. [0.899] (deterministic/input_validation/explicit_requirement) Reject malformed email format in 'Email' on welcome_page -> /\n   5. [0.894] (llm_assisted/error_handling/explicit_requirement) Admin Login Blocked When Welcome Page Form Incomplete -> /\n\nSaved Phase 2 Plan: c:\\Users\\DELL\\Desktop\\Final-year project\\QA-Engine-V5\\outputs\\e2e_p1_p2_verify\\05_restful_booker_phase2.json\n"
+      },
+      "total_e2e_seconds": 51.18,
+      "p1_file": "c:\\Users\\DELL\\Desktop\\Final-year project\\QA-Engine-V5\\outputs\\e2e_p1_p2_verify\\05_restful_booker_phase1.json",
+      "p2_file": "c:\\Users\\DELL\\Desktop\\Final-year project\\QA-Engine-V5\\outputs\\e2e_p1_p2_verify\\05_restful_booker_phase2.json",
+      "phase1": {
+        "run_id": "runv5_3922121b1a45",
+        "mode": "hybrid",
+        "auth_scope": "anonymous",
+        "termination_reason": "action_budget_reached",
+        "duration_seconds": 43.14,
+        "summary": "The Restful Booker platform demo presents a hospitality B&B booking system with core routes for welcome, cookie consent, admin login, privacy policy, and room reservations, alongside functionalities for form submission, authentication, and cart/checkout workflows.",
+        "routes_visited": 5,
+        "routes_discovered": 5,
+        "templates": 6,
+        "substates": 10,
+        "functionalities": 6,
+        "functionality_names": [
+          "welcome_page",
+          "cookie_consent",
+          "admin_login",
+          "platform_demo",
+          "privacy_policy",
+          "room_reservation"
+        ],
+        "entities": 9,
+        "entity_names": [
+          "Branding",
+          "Room",
+          "Privacy",
+          "Admin",
+          "Message",
+          "Cookie",
+          "Login",
+          "Formsubmission",
+          "UserCredentials"
+        ],
+        "relationships": 0,
+        "business_rules": 0,
+        "apis": 11,
+        "workflows": 8,
+        "actions_attempted": 40,
+        "actions_succeeded": 40,
+        "actions_failed": 0,
+        "actions_blocked": 0,
+        "unique_control_coverage": 49.4,
+        "unique_controls_executed": 40,
+        "unique_controls_authorized": 81,
+        "llm_invocations": 1,
+        "llm_accepted": 1,
+        "llm_errors": 0
+      },
+      "phase2": {
+        "plan_id": "p2v5_84bca92eb0b2",
+        "baseline_run_id": "runv5_3922121b1a45",
+        "mode": "hybrid",
+        "strategy": "adaptive",
+        "functionalities": 6,
+        "applicable_cells": 91,
+        "feasible_intents": 31,
+        "rejected_intents": 1,
+        "assertive_intents": 26,
+        "exploratory_intents": 5,
+        "genuinely_fused_dual_rag": 8,
+        "hybrid_llm_surviving": 3,
+        "llm_refinement_summary": {
+          "invoked": true,
+          "provider": "openrouter",
+          "model": "nvidia/nemotron-3.5-lightning:free",
+          "llm_status": "succeeded",
+          "error_message": null,
+          "generated_raw": 4,
+          "passed_grounding": 4,
+          "rejected_at_grounding": 0,
+          "passed_final_validation": 3,
+          "rejected_at_validation": 1,
+          "accepted": 4,
+          "rejected": 0,
+          "rejected_details": [
+            {
+              "title": "Room Reservation Date Selection Bounds Validation",
+              "reason": "unsuitable_oracle:cross_component_oracle_requires_distinct_related_route"
+            }
+          ]
+        },
+        "top5_intents": [
+          {
+            "rank": 1,
+            "intent_id": "ti5_d7d4bcf4e764",
+            "title": "Reject empty submission on admin_login (Form 1)",
+            "category": "authentication",
+            "technique": "Boundary Value Analysis (Empty / Required Fields)",
+            "source": "deterministic",
+            "verification_mode": "assertive",
+            "pre_execution_readiness": "ready_for_execution",
+            "prerequisite_reachability": "satisfied",
+            "target_route": "/admin",
+            "functionality_name": "admin_login",
+            "preconditions": [],
+            "total_score": 0.904,
+            "priority_components": {
+              "risk": 0.948,
+              "functional_importance": 1.0,
+              "kb_relevance": 0.911,
+              "historical_defect_relevance": 1.0,
+              "coverage_gap": 1.0,
+              "novelty": 1.0,
+              "oracle_confidence": 0.8,
+              "execution_cost_penalty": 0.32,
+              "state_proximity": 0.4,
+              "historical_feedback": 0.0,
+              "scenario_redundancy_penalty": 0.0
+            },
+            "ranking_rationale": "[adaptive] score=0.904 (risk=0.95, imp=1.00, kb=0.91, hist=1.00, gap=1.00, oracle=0.80, fb=+0.00, red=-0.00)",
+            "steps": [
+              {
+                "step_index": 1,
+                "action": "navigate",
+                "target_route": "/admin",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": "Open /admin"
+              },
+              {
+                "step_index": 2,
+                "action": "fill",
+                "target_route": "/admin",
+                "control_label": "Username",
+                "input_value": "",
+                "locators_count": 3,
+                "first_locator": {
+                  "strategy": "id",
+                  "value": "username",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": "Leave 'Username' empty"
+              },
+              {
+                "step_index": 3,
+                "action": "fill",
+                "target_route": "/admin",
+                "control_label": "Password",
+                "input_value": "",
+                "locators_count": 3,
+                "first_locator": {
+                  "strategy": "id",
+                  "value": "password",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": "Leave 'Password' empty"
+              },
+              {
+                "step_index": 4,
+                "action": "submit",
+                "target_route": "/admin",
+                "control_label": "Login",
+                "input_value": null,
+                "locators_count": 3,
+                "first_locator": {
+                  "strategy": "id",
+                  "value": "doLogin",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": "Submit 'Form 1' with empty fields"
+              }
+            ],
+            "oracles": [
+              {
+                "level": "explicit_requirement",
+                "check_kind": "validation_or_auth_rejection",
+                "description": "Form submission with empty required fields must be rejected via validation message, disabled submit, or HTTP 4xx.",
+                "expected_signal": "Inline validation message, HTML5 validity=false, disabled submit, or HTTP 400/401/422",
+                "confidence": 0.8
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_new_console_errors",
+                "description": "No uncaught console or page runtime errors occur during execution.",
+                "expected_signal": "0 new uncaught console/page errors",
+                "confidence": 0.95
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_5xx_network_errors",
+                "description": "No HTTP 5xx server errors occur on application endpoints.",
+                "expected_signal": "0 HTTP 5xx responses",
+                "confidence": 0.95
+              }
+            ],
+            "kb_references": [],
+            "dual_rag_fusion_detail": ""
+          },
+          {
+            "rank": 2,
+            "intent_id": "ti5_d7033b2eec86",
+            "title": "Reject invalid credentials on admin_login",
+            "category": "authentication",
+            "technique": "Negative Authentication Testing",
+            "source": "deterministic",
+            "verification_mode": "assertive",
+            "pre_execution_readiness": "ready_for_execution",
+            "prerequisite_reachability": "satisfied",
+            "target_route": "/admin",
+            "functionality_name": "admin_login",
+            "preconditions": [],
+            "total_score": 0.904,
+            "priority_components": {
+              "risk": 0.948,
+              "functional_importance": 1.0,
+              "kb_relevance": 0.911,
+              "historical_defect_relevance": 1.0,
+              "coverage_gap": 1.0,
+              "novelty": 1.0,
+              "oracle_confidence": 0.8,
+              "execution_cost_penalty": 0.32,
+              "state_proximity": 0.4,
+              "historical_feedback": 0.0,
+              "scenario_redundancy_penalty": 0.0
+            },
+            "ranking_rationale": "[adaptive] score=0.904 (risk=0.95, imp=1.00, kb=0.91, hist=1.00, gap=1.00, oracle=0.80, fb=+0.00, red=-0.00)",
+            "steps": [
+              {
+                "step_index": 1,
+                "action": "navigate",
+                "target_route": "/admin",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": ""
+              },
+              {
+                "step_index": 2,
+                "action": "fill",
+                "target_route": "/admin",
+                "control_label": "Username",
+                "input_value": "invalid_qa_user@example.invalid",
+                "locators_count": 3,
+                "first_locator": {
+                  "strategy": "id",
+                  "value": "username",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": ""
+              },
+              {
+                "step_index": 3,
+                "action": "fill",
+                "target_route": "/admin",
+                "control_label": "Password",
+                "input_value": "WrongPass!999",
+                "locators_count": 3,
+                "first_locator": {
+                  "strategy": "id",
+                  "value": "password",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": ""
+              },
+              {
+                "step_index": 4,
+                "action": "submit",
+                "target_route": "/admin",
+                "control_label": "Login",
+                "input_value": null,
+                "locators_count": 3,
+                "first_locator": {
+                  "strategy": "id",
+                  "value": "doLogin",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": ""
+              }
+            ],
+            "oracles": [
+              {
+                "level": "explicit_requirement",
+                "check_kind": "auth_rejection",
+                "description": "Invalid credentials must be rejected (HTTP 401/403 or inline auth error) without granting authenticated session.",
+                "expected_signal": "HTTP 401/403 OR visible authentication error AND remains unauthenticated",
+                "confidence": 0.8
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_new_console_errors",
+                "description": "No uncaught console or page runtime errors occur during execution.",
+                "expected_signal": "0 new uncaught console/page errors",
+                "confidence": 0.95
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_5xx_network_errors",
+                "description": "No HTTP 5xx server errors occur on application endpoints.",
+                "expected_signal": "0 HTTP 5xx responses",
+                "confidence": 0.95
+              }
+            ],
+            "kb_references": [],
+            "dual_rag_fusion_detail": ""
+          },
+          {
+            "rank": 3,
+            "intent_id": "ti5_2f9f710a3098",
+            "title": "[Dual-RAG Fused] Authentication Flow & Invalid-Creden + Login or Password Reset Cras on admin_login",
+            "category": "authentication",
+            "technique": "Invalid Credential / Negative Auth Testing + historical_auth",
+            "source": "knowledge_driven",
+            "verification_mode": "assertive",
+            "pre_execution_readiness": "ready_for_execution",
+            "prerequisite_reachability": "satisfied",
+            "target_route": "/admin",
+            "functionality_name": "admin_login",
+            "preconditions": [],
+            "total_score": 0.904,
+            "priority_components": {
+              "risk": 0.948,
+              "functional_importance": 1.0,
+              "kb_relevance": 0.911,
+              "historical_defect_relevance": 1.0,
+              "coverage_gap": 1.0,
+              "novelty": 1.0,
+              "oracle_confidence": 0.8,
+              "execution_cost_penalty": 0.32,
+              "state_proximity": 0.4,
+              "historical_feedback": 0.0,
+              "scenario_redundancy_penalty": 0.0
+            },
+            "ranking_rationale": "[adaptive] score=0.904 (risk=0.95, imp=1.00, kb=0.91, hist=1.00, gap=1.00, oracle=0.80, fb=+0.00, red=-0.00)",
+            "steps": [
+              {
+                "step_index": 1,
+                "action": "navigate",
+                "target_route": "/admin",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": ""
+              },
+              {
+                "step_index": 2,
+                "action": "fill",
+                "target_route": "/admin",
+                "control_label": "Username",
+                "input_value": "qa_invalid_user / WrongPass!999",
+                "locators_count": 3,
+                "first_locator": {
+                  "strategy": "id",
+                  "value": "username",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": ""
+              },
+              {
+                "step_index": 3,
+                "action": "fill",
+                "target_route": "/admin",
+                "control_label": "Password",
+                "input_value": "WrongPass!999",
+                "locators_count": 3,
+                "first_locator": {
+                  "strategy": "id",
+                  "value": "password",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": ""
+              },
+              {
+                "step_index": 4,
+                "action": "submit",
+                "target_route": "/admin",
+                "control_label": "Login",
+                "input_value": null,
+                "locators_count": 3,
+                "first_locator": {
+                  "strategy": "id",
+                  "value": "doLogin",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": ""
+              }
+            ],
+            "oracles": [
+              {
+                "level": "explicit_requirement",
+                "check_kind": "auth_rejection",
+                "description": "Explicit login failure message is visibly rendered",
+                "expected_signal": "Displays explicit invalid-credential feedback, keeps the user unauthenticated, and returns HTTP 401/403 (never 500) with zero console exceptions.",
+                "confidence": 0.8
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_new_console_errors",
+                "description": "No uncaught console or page runtime errors occur during execution.",
+                "expected_signal": "0 new uncaught console/page errors",
+                "confidence": 0.95
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_5xx_network_errors",
+                "description": "No HTTP 5xx server errors occur on application endpoints.",
+                "expected_signal": "0 HTTP 5xx responses",
+                "confidence": 0.95
+              }
+            ],
+            "kb_references": [
+              "tkb_auth_07",
+              "hdkb_login_error_leak_07"
+            ],
+            "dual_rag_fusion_detail": "TKB(tkb_auth_07: Invalid Credential / Negative Auth Testing) + HKB(hdkb_login_error_leak_07: historical_auth_defect trigger/oracle)"
+          },
+          {
+            "rank": 4,
+            "intent_id": "ti5_695b62ef00d9",
+            "title": "Reject malformed email format in 'Email' on welcome_page",
+            "category": "input_validation",
+            "technique": "Equivalence Partitioning (Malformed Email)",
+            "source": "deterministic",
+            "verification_mode": "assertive",
+            "pre_execution_readiness": "ready_for_execution",
+            "prerequisite_reachability": "satisfied",
+            "target_route": "/",
+            "functionality_name": "welcome_page",
+            "preconditions": [],
+            "total_score": 0.899,
+            "priority_components": {
+              "risk": 0.909,
+              "functional_importance": 0.73,
+              "kb_relevance": 0.91,
+              "historical_defect_relevance": 1.0,
+              "coverage_gap": 1.0,
+              "novelty": 1.0,
+              "oracle_confidence": 0.8,
+              "execution_cost_penalty": 0.24,
+              "state_proximity": 1.0,
+              "historical_feedback": 0.0,
+              "scenario_redundancy_penalty": 0.0
+            },
+            "ranking_rationale": "[adaptive] score=0.899 (risk=0.91, imp=0.73, kb=0.91, hist=1.00, gap=1.00, oracle=0.80, fb=+0.00, red=-0.00)",
+            "steps": [
+              {
+                "step_index": 1,
+                "action": "navigate",
+                "target_route": "/",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": ""
+              },
+              {
+                "step_index": 2,
+                "action": "fill",
+                "target_route": "/",
+                "control_label": "Email",
+                "input_value": "not-an-email@",
+                "locators_count": 4,
+                "first_locator": {
+                  "strategy": "testid",
+                  "value": "ContactEmail",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": ""
+              },
+              {
+                "step_index": 3,
+                "action": "submit",
+                "target_route": "/",
+                "control_label": "Submit",
+                "input_value": null,
+                "locators_count": 2,
+                "first_locator": {
+                  "strategy": "aria",
+                  "value": "button:Submit",
+                  "role": "button",
+                  "name": "Submit",
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": ""
+              }
+            ],
+            "oracles": [
+              {
+                "level": "explicit_requirement",
+                "check_kind": "email_format_rejection",
+                "description": "Email input 'Email' must reject malformed address 'not-an-email@'.",
+                "expected_signal": "HTML5 typeMismatch / validation message / HTTP 4xx",
+                "confidence": 0.8
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_new_console_errors",
+                "description": "No uncaught console or page runtime errors occur during execution.",
+                "expected_signal": "0 new uncaught console/page errors",
+                "confidence": 0.95
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_5xx_network_errors",
+                "description": "No HTTP 5xx server errors occur on application endpoints.",
+                "expected_signal": "0 HTTP 5xx responses",
+                "confidence": 0.95
+              }
+            ],
+            "kb_references": [],
+            "dual_rag_fusion_detail": ""
+          },
+          {
+            "rank": 5,
+            "intent_id": "ti5_ac6d59efe197",
+            "title": "Admin Login Blocked When Welcome Page Form Incomplete",
+            "category": "error_handling",
+            "technique": "explicit_requirement",
+            "source": "llm_assisted",
+            "verification_mode": "assertive",
+            "pre_execution_readiness": "ready_for_execution",
+            "prerequisite_reachability": "satisfied",
+            "target_route": "/",
+            "functionality_name": "welcome_page",
+            "preconditions": [],
+            "total_score": 0.894,
+            "priority_components": {
+              "risk": 0.857,
+              "functional_importance": 0.73,
+              "kb_relevance": 0.913,
+              "historical_defect_relevance": 1.0,
+              "coverage_gap": 1.0,
+              "novelty": 1.0,
+              "oracle_confidence": 0.8,
+              "execution_cost_penalty": 0.16,
+              "state_proximity": 1.0,
+              "historical_feedback": 0.0,
+              "scenario_redundancy_penalty": 0.0
+            },
+            "ranking_rationale": "[adaptive] score=0.894 (risk=0.86, imp=0.73, kb=0.91, hist=1.00, gap=1.00, oracle=0.80, fb=+0.00, red=-0.00)",
+            "steps": [
+              {
+                "step_index": 1,
+                "action": "navigate",
+                "target_route": "/",
+                "control_label": null,
+                "input_value": null,
+                "locators_count": 0,
+                "first_locator": null,
+                "note": ""
+              },
+              {
+                "step_index": 2,
+                "action": "click",
+                "target_route": "/",
+                "control_label": "Login",
+                "input_value": "invalid_credentials",
+                "locators_count": 3,
+                "first_locator": {
+                  "strategy": "id",
+                  "value": "doLogin",
+                  "role": null,
+                  "name": null,
+                  "frame_url": null,
+                  "in_shadow_dom": false
+                },
+                "note": "LLM-proposed contextual action"
+              }
+            ],
+            "oracles": [
+              {
+                "level": "explicit_requirement",
+                "check_kind": "llm_grounded_behavioral_oracle",
+                "description": "Attempting to access the admin login route while the welcome page contains an incomplete form submission state should not grant or transition to an authenticated session.",
+                "expected_signal": "Admin login control remains disabled or redirects to welcome page without session creation.",
+                "confidence": 0.8
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_new_console_errors",
+                "description": "No uncaught console or page runtime errors occur during execution.",
+                "expected_signal": "0 new uncaught console/page errors",
+                "confidence": 0.95
+              },
+              {
+                "level": "technical_health",
+                "check_kind": "no_5xx_network_errors",
+                "description": "No HTTP 5xx server errors occur on application endpoints.",
+                "expected_signal": "0 HTTP 5xx responses",
+                "confidence": 0.95
+              }
+            ],
+            "kb_references": [],
+            "dual_rag_fusion_detail": ""
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1340 @@
+{
+  "rows": [
+    {
+      "app_id": "01_playground",
+      "name": "UI Testing Playground",
+      "timings_ms": {
+        "context": 60.97,
+        "applicability": 14.71,
+        "full_plan": 532.51,
+        "feedback": 125.97,
+        "hybrid_ms": 0.0
+      },
+      "peak_mem_mb": 8.36,
+      "rev1": {
+        "feasible": 183,
+        "rejected": 8,
+        "assertive": 116,
+        "exploratory": 67,
+        "generic_4check": 158,
+        "behavioral_non_generic": 25,
+        "genuine_fused": 0,
+        "p3_executable_steps": 183,
+        "categories": {
+          "asynchronous": 12,
+          "security": 12,
+          "input_validation": 18,
+          "accessibility": 54,
+          "error_handling": 46,
+          "data_integrity": 2,
+          "state": 2,
+          "responsive": 32,
+          "recovery": 5
+        },
+        "top1": "[0.875] (asynchronous) [methodology] Asynchronous Responses, Delayed Rendering & "
+      },
+      "rev2": {
+        "feasible": 169,
+        "rejected": 0,
+        "assertive": 111,
+        "exploratory": 58,
+        "generic_4check": 124,
+        "behavioral_non_generic": 45,
+        "genuine_fused": 0,
+        "p3_executable_steps": 169,
+        "categories": {
+          "security": 9,
+          "accessibility": 31,
+          "asynchronous": 6,
+          "workflow": 47,
+          "error_handling": 23,
+          "input_validation": 9,
+          "data_integrity": 1,
+          "state": 1,
+          "responsive": 31,
+          "recovery": 4,
+          "functional": 7
+        },
+        "top1": "[0.882] (security) [Dual-RAG] Authentication Flow & Invalid-Creden + Login or"
+      },
+      "rev3": {
+        "feasible": 144,
+        "rejected": 0,
+        "assertive": 113,
+        "exploratory": 31,
+        "generic_4check": 97,
+        "behavioral_non_generic": 47,
+        "genuine_fused": 45,
+        "p3_executable_steps": 144,
+        "categories": {
+          "asynchronous": 6,
+          "accessibility": 31,
+          "workflow": 24,
+          "functional": 30,
+          "security": 8,
+          "input_validation": 8,
+          "responsive": 31,
+          "recovery": 4,
+          "form": 2
+        },
+        "top1": "[0.879] (asynchronous) [Dual-RAG Fused] Asynchronous Responses, Delayed Rend + Un"
+      },
+      "hybrid_llm_summary": null
+    },
+    {
+      "app_id": "02_juiceshop",
+      "name": "OWASP Juice Shop",
+      "timings_ms": {
+        "context": 50.4,
+        "applicability": 13.92,
+        "full_plan": 815.11,
+        "feedback": 67.66,
+        "hybrid_ms": 0.0
+      },
+      "peak_mem_mb": 8.21,
+      "rev1": {
+        "feasible": 261,
+        "rejected": 2,
+        "assertive": 115,
+        "exploratory": 146,
+        "generic_4check": 232,
+        "behavioral_non_generic": 29,
+        "genuine_fused": 0,
+        "p3_executable_steps": 261,
+        "categories": {
+          "security": 14,
+          "authentication": 4,
+          "accessibility": 38,
+          "input_validation": 29,
+          "data_integrity": 26,
+          "asynchronous": 6,
+          "error_handling": 48,
+          "state": 48,
+          "recovery": 24,
+          "responsive": 24
+        },
+        "top1": "[0.910] (security) [methodology] Output Encoding & Reflected/DOM XSS Resilien"
+      },
+      "rev2": {
+        "feasible": 215,
+        "rejected": 0,
+        "assertive": 85,
+        "exploratory": 130,
+        "generic_4check": 154,
+        "behavioral_non_generic": 61,
+        "genuine_fused": 0,
+        "p3_executable_steps": 215,
+        "categories": {
+          "security": 24,
+          "authentication": 3,
+          "input_validation": 27,
+          "state": 44,
+          "workflow": 24,
+          "asynchronous": 4,
+          "data_integrity": 13,
+          "business_logic": 24,
+          "accessibility": 8,
+          "error_handling": 24,
+          "recovery": 8,
+          "responsive": 8,
+          "functional": 4
+        },
+        "top1": "[0.928] (security) [Dual-RAG] Output Encoding & Reflected/DOM XSS  + Unescape"
+      },
+      "rev3": {
+        "feasible": 138,
+        "rejected": 0,
+        "assertive": 90,
+        "exploratory": 48,
+        "generic_4check": 72,
+        "behavioral_non_generic": 66,
+        "genuine_fused": 37,
+        "p3_executable_steps": 138,
+        "categories": {
+          "authentication": 3,
+          "security": 24,
+          "state": 20,
+          "input_validation": 27,
+          "workflow": 3,
+          "asynchronous": 8,
+          "accessibility": 8,
+          "functional": 28,
+          "recovery": 8,
+          "responsive": 8,
+          "form": 1
+        },
+        "top1": "[0.904] (authentication) Reject empty submission on User Login (login-form)"
+      },
+      "hybrid_llm_summary": null
+    },
+    {
+      "app_id": "03_saucedemo",
+      "name": "SauceDemo (Swag Labs)",
+      "timings_ms": {
+        "context": 18.39,
+        "applicability": 3.47,
+        "full_plan": 260.23,
+        "feedback": 26.49,
+        "hybrid_ms": 6073.9
+      },
+      "peak_mem_mb": 3.56,
+      "rev1": {
+        "feasible": 130,
+        "rejected": 0,
+        "assertive": 60,
+        "exploratory": 70,
+        "generic_4check": 120,
+        "behavioral_non_generic": 10,
+        "genuine_fused": 0,
+        "p3_executable_steps": 130,
+        "categories": {
+          "authentication": 4,
+          "data_integrity": 24,
+          "accessibility": 24,
+          "input_validation": 4,
+          "error_handling": 24,
+          "state": 24,
+          "recovery": 13,
+          "responsive": 13
+        },
+        "top1": "[0.915] (authentication) Reject empty submission on home_page (Login)"
+      },
+      "rev2": {
+        "feasible": 90,
+        "rejected": 0,
+        "assertive": 31,
+        "exploratory": 59,
+        "generic_4check": 77,
+        "behavioral_non_generic": 13,
+        "genuine_fused": 0,
+        "p3_executable_steps": 90,
+        "categories": {
+          "authentication": 3,
+          "security": 2,
+          "data_integrity": 15,
+          "accessibility": 6,
+          "workflow": 14,
+          "input_validation": 2,
+          "error_handling": 12,
+          "state": 12,
+          "business_logic": 12,
+          "recovery": 6,
+          "responsive": 6
+        },
+        "top1": "[0.915] (authentication) Reject empty submission on home_page (Login)"
+      },
+      "rev3": {
+        "feasible": 46,
+        "rejected": 0,
+        "assertive": 32,
+        "exploratory": 14,
+        "generic_4check": 32,
+        "behavioral_non_generic": 14,
+        "genuine_fused": 9,
+        "p3_executable_steps": 46,
+        "categories": {
+          "authentication": 3,
+          "data_integrity": 6,
+          "security": 2,
+          "accessibility": 6,
+          "workflow": 2,
+          "input_validation": 2,
+          "functional": 12,
+          "recovery": 6,
+          "responsive": 6,
+          "form": 1
+        },
+        "top1": "[0.912] (authentication) Reject empty submission on home_page (Login)"
+      },
+      "hybrid_llm_summary": {
+        "invoked": true,
+        "provider": "openrouter",
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "llm_status": "succeeded",
+        "error_message": null,
+        "generated_raw": 4,
+        "passed_grounding": 4,
+        "rejected_at_grounding": 0,
+        "passed_final_validation": 3,
+        "rejected_at_validation": 1,
+        "accepted": 4,
+        "rejected": 0,
+        "rejected_details": [
+          {
+            "title": "Price consistency across catalog, detail, cart, and duplicate catalog views",
+            "reason": "unsuitable_oracle:cross_component_oracle_requires_distinct_related_route"
+          }
+        ]
+      }
+    },
+    {
+      "app_id": "04_cypress_rwa",
+      "name": "Cypress Real World App",
+      "timings_ms": {
+        "context": 5.28,
+        "applicability": 1.82,
+        "full_plan": 53.53,
+        "feedback": 9.72,
+        "hybrid_ms": 0.0
+      },
+      "peak_mem_mb": 1.82,
+      "rev1": {
+        "feasible": 28,
+        "rejected": 0,
+        "assertive": 14,
+        "exploratory": 14,
+        "generic_4check": 18,
+        "behavioral_non_generic": 10,
+        "genuine_fused": 0,
+        "p3_executable_steps": 28,
+        "categories": {
+          "authentication": 8,
+          "input_validation": 4,
+          "data_integrity": 4,
+          "error_handling": 4,
+          "state": 4,
+          "recovery": 2,
+          "responsive": 2
+        },
+        "top1": "[0.896] (authentication) Reject empty submission on sign_in (Username)"
+      },
+      "rev2": {
+        "feasible": 24,
+        "rejected": 0,
+        "assertive": 15,
+        "exploratory": 9,
+        "generic_4check": 15,
+        "behavioral_non_generic": 9,
+        "genuine_fused": 0,
+        "p3_executable_steps": 24,
+        "categories": {
+          "authentication": 6,
+          "security": 2,
+          "input_validation": 2,
+          "accessibility": 2,
+          "data_integrity": 2,
+          "error_handling": 2,
+          "state": 2,
+          "business_logic": 1,
+          "workflow": 1,
+          "recovery": 2,
+          "responsive": 2
+        },
+        "top1": "[0.896] (authentication) Reject empty submission on sign_in (Username)"
+      },
+      "rev3": {
+        "feasible": 18,
+        "rejected": 0,
+        "assertive": 15,
+        "exploratory": 3,
+        "generic_4check": 9,
+        "behavioral_non_generic": 9,
+        "genuine_fused": 7,
+        "p3_executable_steps": 18,
+        "categories": {
+          "authentication": 6,
+          "input_validation": 2,
+          "security": 2,
+          "accessibility": 2,
+          "functional": 2,
+          "recovery": 2,
+          "responsive": 2
+        },
+        "top1": "[0.893] (authentication) Reject empty submission on sign_in (Username)"
+      },
+      "hybrid_llm_summary": null
+    },
+    {
+      "app_id": "05_autoexercise",
+      "name": "AutomationExercise",
+      "timings_ms": {
+        "context": 228.77,
+        "applicability": 21.85,
+        "full_plan": 1274.97,
+        "feedback": 173.13,
+        "hybrid_ms": 0.0
+      },
+      "peak_mem_mb": 12.83,
+      "rev1": {
+        "feasible": 428,
+        "rejected": 0,
+        "assertive": 220,
+        "exploratory": 208,
+        "generic_4check": 370,
+        "behavioral_non_generic": 58,
+        "genuine_fused": 0,
+        "p3_executable_steps": 428,
+        "categories": {
+          "authentication": 10,
+          "input_validation": 21,
+          "security": 10,
+          "data_integrity": 71,
+          "asynchronous": 4,
+          "accessibility": 78,
+          "error_handling": 78,
+          "state": 72,
+          "recovery": 42,
+          "responsive": 42
+        },
+        "top1": "[0.911] (authentication) Reject empty submission on login (Form 3)"
+      },
+      "rev2": {
+        "feasible": 332,
+        "rejected": 0,
+        "assertive": 134,
+        "exploratory": 198,
+        "generic_4check": 252,
+        "behavioral_non_generic": 80,
+        "genuine_fused": 0,
+        "p3_executable_steps": 332,
+        "categories": {
+          "authentication": 8,
+          "data_integrity": 57,
+          "workflow": 50,
+          "input_validation": 18,
+          "security": 13,
+          "asynchronous": 2,
+          "accessibility": 18,
+          "business_logic": 41,
+          "error_handling": 42,
+          "state": 39,
+          "recovery": 18,
+          "responsive": 18,
+          "functional": 8
+        },
+        "top1": "[0.911] (authentication) Reject empty submission on login (Form 3)"
+      },
+      "rev3": {
+        "feasible": 187,
+        "rejected": 0,
+        "assertive": 139,
+        "exploratory": 48,
+        "generic_4check": 102,
+        "behavioral_non_generic": 85,
+        "genuine_fused": 39,
+        "p3_executable_steps": 187,
+        "categories": {
+          "data_integrity": 32,
+          "authentication": 8,
+          "workflow": 8,
+          "input_validation": 17,
+          "asynchronous": 4,
+          "functional": 50,
+          "security": 11,
+          "accessibility": 18,
+          "recovery": 18,
+          "form": 3,
+          "responsive": 18
+        },
+        "top1": "[0.911] (data_integrity) Verify item title & price consistency from home_page to pr"
+      },
+      "hybrid_llm_summary": null
+    },
+    {
+      "app_id": "06_the_internet",
+      "name": "The Internet (Herokuapp)",
+      "timings_ms": {
+        "context": 19.34,
+        "applicability": 2.69,
+        "full_plan": 193.82,
+        "feedback": 18.53,
+        "hybrid_ms": 0.0
+      },
+      "peak_mem_mb": 1.77,
+      "rev1": {
+        "feasible": 45,
+        "rejected": 0,
+        "assertive": 25,
+        "exploratory": 20,
+        "generic_4check": 35,
+        "behavioral_non_generic": 10,
+        "genuine_fused": 0,
+        "p3_executable_steps": 45,
+        "categories": {
+          "security": 4,
+          "authentication": 4,
+          "accessibility": 8,
+          "state": 4,
+          "error_handling": 8,
+          "asynchronous": 2,
+          "input_validation": 6,
+          "data_integrity": 2,
+          "recovery": 2,
+          "responsive": 5
+        },
+        "top1": "[0.909] (security) [methodology] Output Encoding & Reflected/DOM XSS Resilien"
+      },
+      "rev2": {
+        "feasible": 41,
+        "rejected": 0,
+        "assertive": 21,
+        "exploratory": 20,
+        "generic_4check": 28,
+        "behavioral_non_generic": 13,
+        "genuine_fused": 0,
+        "p3_executable_steps": 41,
+        "categories": {
+          "security": 4,
+          "authentication": 3,
+          "asynchronous": 3,
+          "business_logic": 3,
+          "workflow": 5,
+          "input_validation": 4,
+          "error_handling": 5,
+          "state": 2,
+          "accessibility": 3,
+          "data_integrity": 1,
+          "recovery": 2,
+          "functional": 3,
+          "responsive": 3
+        },
+        "top1": "[0.934] (security) [Dual-RAG] Output Encoding & Reflected/DOM XSS  + Unescape"
+      },
+      "rev3": {
+        "feasible": 30,
+        "rejected": 0,
+        "assertive": 21,
+        "exploratory": 9,
+        "generic_4check": 17,
+        "behavioral_non_generic": 13,
+        "genuine_fused": 11,
+        "p3_executable_steps": 30,
+        "categories": {
+          "functional": 8,
+          "security": 4,
+          "asynchronous": 3,
+          "authentication": 3,
+          "input_validation": 4,
+          "accessibility": 3,
+          "recovery": 2,
+          "responsive": 3
+        },
+        "top1": "[0.914] (functional) Verify search/filter input 'Filter examples' updates visib"
+      },
+      "hybrid_llm_summary": null
+    },
+    {
+      "app_id": "07_todomvc",
+      "name": "Playwright TodoMVC",
+      "timings_ms": {
+        "context": 4.5,
+        "applicability": 1.45,
+        "full_plan": 42.94,
+        "feedback": 9.41,
+        "hybrid_ms": 7144.0
+      },
+      "peak_mem_mb": 1.0,
+      "rev1": {
+        "feasible": 3,
+        "rejected": 6,
+        "assertive": 3,
+        "exploratory": 0,
+        "generic_4check": 3,
+        "behavioral_non_generic": 0,
+        "genuine_fused": 0,
+        "p3_executable_steps": 3,
+        "categories": {
+          "responsive": 3
+        },
+        "top1": "[0.600] (responsive) Verify mobile viewport layout & no horizontal overflow on "
+      },
+      "rev2": {
+        "feasible": 16,
+        "rejected": 0,
+        "assertive": 13,
+        "exploratory": 3,
+        "generic_4check": 9,
+        "behavioral_non_generic": 7,
+        "genuine_fused": 0,
+        "p3_executable_steps": 16,
+        "categories": {
+          "security": 3,
+          "input_validation": 3,
+          "accessibility": 3,
+          "workflow": 1,
+          "responsive": 3,
+          "functional": 1,
+          "state": 2
+        },
+        "top1": "[0.788] (security) [Dual-RAG] Output Encoding & Reflected/DOM XSS  + Unescape"
+      },
+      "rev3": {
+        "feasible": 16,
+        "rejected": 0,
+        "assertive": 13,
+        "exploratory": 3,
+        "generic_4check": 9,
+        "behavioral_non_generic": 7,
+        "genuine_fused": 6,
+        "p3_executable_steps": 16,
+        "categories": {
+          "input_validation": 3,
+          "security": 3,
+          "accessibility": 3,
+          "functional": 1,
+          "workflow": 1,
+          "responsive": 3,
+          "state": 2
+        },
+        "top1": "[0.766] (input_validation) [methodology] Output Encoding & Reflected/DOM XSS Resilien"
+      },
+      "hybrid_llm_summary": {
+        "invoked": true,
+        "provider": "openrouter",
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "llm_status": "succeeded",
+        "error_message": null,
+        "generated_raw": 4,
+        "passed_grounding": 4,
+        "rejected_at_grounding": 0,
+        "passed_final_validation": 4,
+        "rejected_at_validation": 0,
+        "accepted": 4,
+        "rejected": 0,
+        "rejected_details": []
+      }
+    },
+    {
+      "app_id": "08_practice_login",
+      "name": "Practice Test Automation",
+      "timings_ms": {
+        "context": 19.26,
+        "applicability": 2.36,
+        "full_plan": 149.58,
+        "feedback": 24.28,
+        "hybrid_ms": 0.0
+      },
+      "peak_mem_mb": 2.76,
+      "rev1": {
+        "feasible": 63,
+        "rejected": 4,
+        "assertive": 35,
+        "exploratory": 28,
+        "generic_4check": 55,
+        "behavioral_non_generic": 8,
+        "genuine_fused": 0,
+        "p3_executable_steps": 63,
+        "categories": {
+          "input_validation": 8,
+          "data_integrity": 4,
+          "security": 2,
+          "accessibility": 14,
+          "state": 4,
+          "error_handling": 18,
+          "recovery": 3,
+          "responsive": 10
+        },
+        "top1": "[0.900] (input_validation) [methodology] Output Encoding & Reflected/DOM XSS Resilien"
+      },
+      "rev2": {
+        "feasible": 59,
+        "rejected": 0,
+        "assertive": 28,
+        "exploratory": 31,
+        "generic_4check": 48,
+        "behavioral_non_generic": 11,
+        "genuine_fused": 0,
+        "p3_executable_steps": 59,
+        "categories": {
+          "security": 3,
+          "input_validation": 6,
+          "data_integrity": 2,
+          "accessibility": 7,
+          "state": 2,
+          "error_handling": 10,
+          "business_logic": 7,
+          "workflow": 11,
+          "recovery": 3,
+          "responsive": 7,
+          "functional": 1
+        },
+        "top1": "[0.934] (security) [Dual-RAG] Authentication Flow & Invalid-Creden + Login or"
+      },
+      "rev3": {
+        "feasible": 41,
+        "rejected": 0,
+        "assertive": 30,
+        "exploratory": 11,
+        "generic_4check": 28,
+        "behavioral_non_generic": 13,
+        "genuine_fused": 12,
+        "p3_executable_steps": 41,
+        "categories": {
+          "security": 3,
+          "input_validation": 6,
+          "accessibility": 7,
+          "functional": 11,
+          "workflow": 2,
+          "recovery": 3,
+          "responsive": 7,
+          "form": 2
+        },
+        "top1": "[0.909] (security) [Dual-RAG Fused] Authentication Flow & Invalid-Creden + Lo"
+      },
+      "hybrid_llm_summary": null
+    },
+    {
+      "app_id": "09_books_to_scrape",
+      "name": "Books to Scrape",
+      "timings_ms": {
+        "context": 20.26,
+        "applicability": 3.7,
+        "full_plan": 219.8,
+        "feedback": 15.07,
+        "hybrid_ms": 0.0
+      },
+      "peak_mem_mb": 2.67,
+      "rev1": {
+        "feasible": 120,
+        "rejected": 0,
+        "assertive": 54,
+        "exploratory": 66,
+        "generic_4check": 110,
+        "behavioral_non_generic": 10,
+        "genuine_fused": 0,
+        "p3_executable_steps": 120,
+        "categories": {
+          "data_integrity": 32,
+          "accessibility": 22,
+          "error_handling": 22,
+          "state": 22,
+          "recovery": 11,
+          "responsive": 11
+        },
+        "top1": "[0.936] (data_integrity) Verify product identity & price consistency from Cart Oper"
+      },
+      "rev2": {
+        "feasible": 72,
+        "rejected": 0,
+        "assertive": 17,
+        "exploratory": 55,
+        "generic_4check": 70,
+        "behavioral_non_generic": 2,
+        "genuine_fused": 0,
+        "p3_executable_steps": 72,
+        "categories": {
+          "data_integrity": 11,
+          "workflow": 13,
+          "error_handling": 11,
+          "business_logic": 11,
+          "accessibility": 5,
+          "state": 11,
+          "recovery": 5,
+          "responsive": 5
+        },
+        "top1": "[0.888] (data_integrity) [Dual-RAG] CRUD Lifecycle & Collection Synchron + Paginati"
+      },
+      "rev3": {
+        "feasible": 28,
+        "rejected": 0,
+        "assertive": 17,
+        "exploratory": 11,
+        "generic_4check": 26,
+        "behavioral_non_generic": 2,
+        "genuine_fused": 5,
+        "p3_executable_steps": 28,
+        "categories": {
+          "functional": 11,
+          "workflow": 2,
+          "accessibility": 5,
+          "recovery": 5,
+          "responsive": 5
+        },
+        "top1": "[0.881] (functional) [methodology] Multi-Step End-to-End Business Workflow Veri"
+      },
+      "hybrid_llm_summary": null
+    },
+    {
+      "app_id": "10_parabank",
+      "name": "ParaBank",
+      "timings_ms": {
+        "context": 99.05,
+        "applicability": 13.07,
+        "full_plan": 537.03,
+        "feedback": 90.31,
+        "hybrid_ms": 0.0
+      },
+      "peak_mem_mb": 7.3,
+      "rev1": {
+        "feasible": 173,
+        "rejected": 0,
+        "assertive": 53,
+        "exploratory": 120,
+        "generic_4check": 162,
+        "behavioral_non_generic": 11,
+        "genuine_fused": 0,
+        "p3_executable_steps": 173,
+        "categories": {
+          "authentication": 7,
+          "data_integrity": 32,
+          "error_handling": 32,
+          "input_validation": 30,
+          "asynchronous": 4,
+          "state": 26,
+          "accessibility": 8,
+          "recovery": 17,
+          "responsive": 17
+        },
+        "top1": "[0.896] (authentication) Reject empty submission on customer_login (Form 1)"
+      },
+      "rev2": {
+        "feasible": 161,
+        "rejected": 0,
+        "assertive": 76,
+        "exploratory": 85,
+        "generic_4check": 127,
+        "behavioral_non_generic": 34,
+        "genuine_fused": 0,
+        "p3_executable_steps": 161,
+        "categories": {
+          "authentication": 4,
+          "security": 17,
+          "accessibility": 14,
+          "data_integrity": 17,
+          "workflow": 25,
+          "error_handling": 17,
+          "input_validation": 17,
+          "state": 16,
+          "asynchronous": 2,
+          "business_logic": 4,
+          "recovery": 14,
+          "responsive": 14
+        },
+        "top1": "[0.896] (authentication) Reject empty submission on customer_login (Form 1)"
+      },
+      "rev3": {
+        "feasible": 114,
+        "rejected": 0,
+        "assertive": 80,
+        "exploratory": 34,
+        "generic_4check": 76,
+        "behavioral_non_generic": 38,
+        "genuine_fused": 35,
+        "p3_executable_steps": 114,
+        "categories": {
+          "authentication": 5,
+          "security": 17,
+          "accessibility": 14,
+          "workflow": 11,
+          "input_validation": 17,
+          "asynchronous": 4,
+          "functional": 17,
+          "recovery": 14,
+          "responsive": 14,
+          "form": 1
+        },
+        "top1": "[0.893] (authentication) Reject empty submission on customer_login (Form 1)"
+      },
+      "hybrid_llm_summary": null
+    },
+    {
+      "app_id": "11_demoblaze",
+      "name": "DemoBlaze",
+      "timings_ms": {
+        "context": 8.61,
+        "applicability": 2.14,
+        "full_plan": 90.93,
+        "feedback": 14.77,
+        "hybrid_ms": 6489.3
+      },
+      "peak_mem_mb": 1.28,
+      "rev1": {
+        "feasible": 37,
+        "rejected": 0,
+        "assertive": 19,
+        "exploratory": 18,
+        "generic_4check": 34,
+        "behavioral_non_generic": 3,
+        "genuine_fused": 0,
+        "p3_executable_steps": 37,
+        "categories": {
+          "security": 2,
+          "accessibility": 8,
+          "state": 8,
+          "error_handling": 8,
+          "input_validation": 2,
+          "recovery": 4,
+          "responsive": 4,
+          "data_integrity": 1
+        },
+        "top1": "[0.849] (security) [methodology] API Object & Function Level Authorization (B"
+      },
+      "rev2": {
+        "feasible": 0,
+        "rejected": 32,
+        "assertive": 0,
+        "exploratory": 0,
+        "generic_4check": 0,
+        "behavioral_non_generic": 0,
+        "genuine_fused": 0,
+        "p3_executable_steps": 0,
+        "categories": {},
+        "top1": "none"
+      },
+      "rev3": {
+        "feasible": 21,
+        "rejected": 1,
+        "assertive": 14,
+        "exploratory": 7,
+        "generic_4check": 16,
+        "behavioral_non_generic": 5,
+        "genuine_fused": 6,
+        "p3_executable_steps": 21,
+        "categories": {
+          "security": 3,
+          "input_validation": 3,
+          "functional": 4,
+          "accessibility": 3,
+          "data_integrity": 2,
+          "recovery": 3,
+          "responsive": 3
+        },
+        "top1": "[0.865] (security) [Dual-RAG Fused] Output Encoding & Reflected/DOM XSS  + Un"
+      },
+      "hybrid_llm_summary": {
+        "invoked": true,
+        "provider": "openrouter",
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "llm_status": "succeeded",
+        "error_message": null,
+        "generated_raw": 4,
+        "passed_grounding": 4,
+        "rejected_at_grounding": 0,
+        "passed_final_validation": 4,
+        "rejected_at_validation": 0,
+        "accepted": 4,
+        "rejected": 0,
+        "rejected_details": []
+      }
+    },
+    {
+      "app_id": "12_orangehrm",
+      "name": "OrangeHRM Demo",
+      "timings_ms": {
+        "context": 2.53,
+        "applicability": 0.52,
+        "full_plan": 22.45,
+        "feedback": 4.79,
+        "hybrid_ms": 0.0
+      },
+      "peak_mem_mb": 0.68,
+      "rev1": {
+        "feasible": 14,
+        "rejected": 0,
+        "assertive": 6,
+        "exploratory": 8,
+        "generic_4check": 10,
+        "behavioral_non_generic": 4,
+        "genuine_fused": 0,
+        "p3_executable_steps": 14,
+        "categories": {
+          "authentication": 4,
+          "data_integrity": 2,
+          "error_handling": 2,
+          "input_validation": 2,
+          "state": 2,
+          "recovery": 1,
+          "responsive": 1
+        },
+        "top1": "[0.879] (authentication) Reject empty submission on User Login (Form 1)"
+      },
+      "rev2": {
+        "feasible": 13,
+        "rejected": 0,
+        "assertive": 8,
+        "exploratory": 5,
+        "generic_4check": 8,
+        "behavioral_non_generic": 5,
+        "genuine_fused": 0,
+        "p3_executable_steps": 13,
+        "categories": {
+          "authentication": 3,
+          "security": 1,
+          "accessibility": 1,
+          "error_handling": 1,
+          "data_integrity": 1,
+          "input_validation": 1,
+          "workflow": 2,
+          "state": 1,
+          "recovery": 1,
+          "responsive": 1
+        },
+        "top1": "[0.879] (authentication) Reject empty submission on User Login (Form 1)"
+      },
+      "rev3": {
+        "feasible": 10,
+        "rejected": 0,
+        "assertive": 8,
+        "exploratory": 2,
+        "generic_4check": 5,
+        "behavioral_non_generic": 5,
+        "genuine_fused": 3,
+        "p3_executable_steps": 10,
+        "categories": {
+          "authentication": 3,
+          "security": 1,
+          "accessibility": 1,
+          "input_validation": 1,
+          "workflow": 1,
+          "functional": 1,
+          "recovery": 1,
+          "responsive": 1
+        },
+        "top1": "[0.876] (authentication) Reject empty submission on User Login (Form 1)"
+      },
+      "hybrid_llm_summary": null
+    },
+    {
+      "app_id": "13_expandtesting",
+      "name": "ExpandTesting Practice",
+      "timings_ms": {
+        "context": 68.71,
+        "applicability": 7.77,
+        "full_plan": 579.2,
+        "feedback": 79.07,
+        "hybrid_ms": 0.0
+      },
+      "peak_mem_mb": 9.62,
+      "rev1": {
+        "feasible": 180,
+        "rejected": 12,
+        "assertive": 74,
+        "exploratory": 106,
+        "generic_4check": 166,
+        "behavioral_non_generic": 14,
+        "genuine_fused": 0,
+        "p3_executable_steps": 180,
+        "categories": {
+          "authentication": 8,
+          "accessibility": 26,
+          "security": 18,
+          "state": 24,
+          "data_integrity": 4,
+          "error_handling": 40,
+          "input_validation": 24,
+          "asynchronous": 2,
+          "recovery": 13,
+          "responsive": 21
+        },
+        "top1": "[0.907] (authentication) Reject empty submission on User Login (login)"
+      },
+      "rev2": {
+        "feasible": 147,
+        "rejected": 0,
+        "assertive": 67,
+        "exploratory": 80,
+        "generic_4check": 122,
+        "behavioral_non_generic": 25,
+        "genuine_fused": 0,
+        "p3_executable_steps": 147,
+        "categories": {
+          "security": 15,
+          "authentication": 6,
+          "asynchronous": 5,
+          "business_logic": 7,
+          "workflow": 23,
+          "input_validation": 14,
+          "state": 9,
+          "accessibility": 17,
+          "error_handling": 20,
+          "data_integrity": 2,
+          "recovery": 8,
+          "functional": 4,
+          "responsive": 17
+        },
+        "top1": "[0.923] (security) [Dual-RAG] State-Changing Form & Mutation Reque + Unhandle"
+      },
+      "rev3": {
+        "feasible": 93,
+        "rejected": 0,
+        "assertive": 67,
+        "exploratory": 26,
+        "generic_4check": 68,
+        "behavioral_non_generic": 25,
+        "genuine_fused": 30,
+        "p3_executable_steps": 93,
+        "categories": {
+          "functional": 24,
+          "authentication": 6,
+          "asynchronous": 5,
+          "security": 6,
+          "input_validation": 6,
+          "accessibility": 17,
+          "workflow": 4,
+          "recovery": 8,
+          "responsive": 17
+        },
+        "top1": "[0.914] (functional) Verify search/filter input 'Search an example...' updates "
+      },
+      "hybrid_llm_summary": null
+    },
+    {
+      "app_id": "14_restful_booker",
+      "name": "Restful Booker Platform",
+      "timings_ms": {
+        "context": 12.31,
+        "applicability": 1.97,
+        "full_plan": 133.32,
+        "feedback": 37.37,
+        "hybrid_ms": 5109.4
+      },
+      "peak_mem_mb": 1.96,
+      "rev1": {
+        "feasible": 39,
+        "rejected": 0,
+        "assertive": 19,
+        "exploratory": 20,
+        "generic_4check": 33,
+        "behavioral_non_generic": 6,
+        "genuine_fused": 0,
+        "p3_executable_steps": 39,
+        "categories": {
+          "authentication": 4,
+          "asynchronous": 2,
+          "data_integrity": 4,
+          "input_validation": 4,
+          "error_handling": 6,
+          "state": 6,
+          "accessibility": 4,
+          "recovery": 5,
+          "responsive": 4
+        },
+        "top1": "[0.895] (authentication) Reject empty submission on Admin Login (Form 1)"
+      },
+      "rev2": {
+        "feasible": 36,
+        "rejected": 0,
+        "assertive": 22,
+        "exploratory": 14,
+        "generic_4check": 25,
+        "behavioral_non_generic": 11,
+        "genuine_fused": 0,
+        "p3_executable_steps": 36,
+        "categories": {
+          "authentication": 3,
+          "security": 2,
+          "input_validation": 3,
+          "asynchronous": 2,
+          "accessibility": 3,
+          "workflow": 6,
+          "data_integrity": 2,
+          "error_handling": 3,
+          "state": 3,
+          "business_logic": 1,
+          "recovery": 4,
+          "responsive": 4
+        },
+        "top1": "[0.895] (authentication) Reject empty submission on Admin Login (Form 1)"
+      },
+      "rev3": {
+        "feasible": 31,
+        "rejected": 0,
+        "assertive": 26,
+        "exploratory": 5,
+        "generic_4check": 16,
+        "behavioral_non_generic": 15,
+        "genuine_fused": 8,
+        "p3_executable_steps": 31,
+        "categories": {
+          "authentication": 3,
+          "input_validation": 3,
+          "asynchronous": 4,
+          "security": 2,
+          "accessibility": 3,
+          "workflow": 3,
+          "functional": 3,
+          "recovery": 4,
+          "form": 2,
+          "responsive": 4
+        },
+        "top1": "[0.891] (authentication) Reject empty submission on Admin Login (Form 1)"
+      },
+      "hybrid_llm_summary": {
+        "invoked": true,
+        "provider": "openrouter",
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "llm_status": "succeeded",
+        "error_message": null,
+        "generated_raw": 4,
+        "passed_grounding": 4,
+        "rejected_at_grounding": 0,
+        "passed_final_validation": 4,
+        "rejected_at_validation": 0,
+        "accepted": 4,
+        "rejected": 0,
+        "rejected_details": []
+      }
+    },
+    {
+      "app_id": "15_demoqa",
+      "name": "DemoQA",
+      "timings_ms": {
+        "context": 20.14,
+        "applicability": 2.58,
+        "full_plan": 195.59,
+        "feedback": 31.77,
+        "hybrid_ms": 0.0
+      },
+      "peak_mem_mb": 3.33,
+      "rev1": {
+        "feasible": 75,
+        "rejected": 2,
+        "assertive": 43,
+        "exploratory": 32,
+        "generic_4check": 68,
+        "behavioral_non_generic": 7,
+        "genuine_fused": 0,
+        "p3_executable_steps": 75,
+        "categories": {
+          "security": 12,
+          "accessibility": 22,
+          "input_validation": 12,
+          "data_integrity": 4,
+          "error_handling": 10,
+          "responsive": 12,
+          "business_logic": 1,
+          "recovery": 2
+        },
+        "top1": "[0.844] (security) [methodology] Output Encoding & Reflected/DOM XSS Resilien"
+      },
+      "rev2": {
+        "feasible": 67,
+        "rejected": 0,
+        "assertive": 35,
+        "exploratory": 32,
+        "generic_4check": 56,
+        "behavioral_non_generic": 11,
+        "genuine_fused": 0,
+        "p3_executable_steps": 67,
+        "categories": {
+          "business_logic": 4,
+          "security": 6,
+          "accessibility": 11,
+          "data_integrity": 3,
+          "input_validation": 7,
+          "error_handling": 6,
+          "workflow": 15,
+          "responsive": 11,
+          "functional": 2,
+          "recovery": 2
+        },
+        "top1": "[0.864] (business_logic) Verify sorting order invariant via 'Show 10 Show 20 Show 3"
+      },
+      "rev3": {
+        "feasible": 51,
+        "rejected": 0,
+        "assertive": 36,
+        "exploratory": 15,
+        "generic_4check": 39,
+        "behavioral_non_generic": 12,
+        "genuine_fused": 14,
+        "p3_executable_steps": 51,
+        "categories": {
+          "business_logic": 2,
+          "functional": 14,
+          "accessibility": 11,
+          "security": 3,
+          "input_validation": 4,
+          "workflow": 3,
+          "responsive": 11,
+          "recovery": 2,
+          "form": 1
+        },
+        "top1": "[0.864] (business_logic) Verify sorting order invariant via 'Show 10 Show 20 Show 3"
+      },
+      "hybrid_llm_summary": null
+    },
+    {
+      "app_id": "16_ultimateqa",
+      "name": "UltimateQA Complicated Page",
+      "timings_ms": {
+        "context": 36.72,
+        "applicability": 8.86,
+        "full_plan": 531.18,
+        "feedback": 88.29,
+        "hybrid_ms": 0.0
+      },
+      "peak_mem_mb": 10.22,
+      "rev1": {
+        "feasible": 179,
+        "rejected": 6,
+        "assertive": 109,
+        "exploratory": 70,
+        "generic_4check": 131,
+        "behavioral_non_generic": 48,
+        "genuine_fused": 0,
+        "p3_executable_steps": 179,
+        "categories": {
+          "security": 10,
+          "input_validation": 36,
+          "authentication": 4,
+          "accessibility": 30,
+          "data_integrity": 18,
+          "error_handling": 34,
+          "asynchronous": 2,
+          "state": 14,
+          "recovery": 12,
+          "responsive": 19
+        },
+        "top1": "[0.873] (security) [methodology] Output Encoding & Reflected/DOM XSS Resilien"
+      },
+      "rev2": {
+        "feasible": 156,
+        "rejected": 0,
+        "assertive": 89,
+        "exploratory": 67,
+        "generic_4check": 111,
+        "behavioral_non_generic": 45,
+        "genuine_fused": 0,
+        "p3_executable_steps": 156,
+        "categories": {
+          "authentication": 9,
+          "security": 11,
+          "input_validation": 18,
+          "accessibility": 17,
+          "business_logic": 11,
+          "data_integrity": 9,
+          "asynchronous": 2,
+          "error_handling": 18,
+          "workflow": 24,
+          "state": 8,
+          "recovery": 10,
+          "responsive": 17,
+          "functional": 2
+        },
+        "top1": "[0.897] (authentication) Reject empty submission on Complicated Page (Form 4)"
+      },
+      "rev3": {
+        "feasible": 113,
+        "rejected": 0,
+        "assertive": 92,
+        "exploratory": 21,
+        "generic_4check": 65,
+        "behavioral_non_generic": 48,
+        "genuine_fused": 40,
+        "p3_executable_steps": 113,
+        "categories": {
+          "authentication": 9,
+          "input_validation": 18,
+          "security": 11,
+          "accessibility": 17,
+          "functional": 20,
+          "asynchronous": 2,
+          "workflow": 6,
+          "recovery": 10,
+          "responsive": 17,
+          "form": 3
+        },
+        "top1": "[0.894] (authentication) Reject empty submission on Complicated Page (Form 2)"
+      },
+      "hybrid_llm_summary": null
+    }
+  ],
+  "total_timings_ms": {
+    "ctx_ms": 675.2269999997225,
+    "app_ms": 102.87680005421862,
+    "plan_ms": 5632.193300058134,
+    "fb_ms": 816.6275999974459
+  },
+  "max_peak_mem_mb": 12.83
+}

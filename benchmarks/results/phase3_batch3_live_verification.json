@@ -1,0 +1,360 @@
+{
+  "saucedemo_fresh_hybrid": {
+    "run_id": "runv5_b5a385a1561f",
+    "p1_templates": 9,
+    "p1_functionalities": 13,
+    "iterations": 5,
+    "verdict_counts": {
+      "passed": 3,
+      "inconclusive": 2
+    },
+    "coverage": {
+      "total_scenarios": 50,
+      "attempts": 5,
+      "executed": 5,
+      "exploratory_covered": 0,
+      "verified_behavioral_covered": 3,
+      "confirmed_defects": 0
+    },
+    "budget": {
+      "browser_actions_executed": 47,
+      "navigations_executed": 29,
+      "execution_attempts": 5,
+      "confirmation_replays": 0,
+      "llm_calls": 0,
+      "setup_ms": 13366.6,
+      "steps_ms": 39689.29,
+      "observation_ms": 323.81,
+      "total_ms": 67741.48
+    },
+    "neo4j_status": {
+      "enabled": true,
+      "phase1": {
+        "saved": true,
+        "run_id": "runv5_b5a385a1561f",
+        "schema_version": "5.3.0",
+        "expected_counts": {
+          "templates": 9,
+          "substates": 9,
+          "controls": 114,
+          "forms": 2,
+          "functionalities": 13,
+          "workflows": 4,
+          "entities": 4,
+          "business_rules": 0,
+          "api_endpoints": 0,
+          "risk_indicators": 7,
+          "nfr_observations": 3,
+          "coverage_boundaries": 28
+        },
+        "readback_counts": {
+          "templates": 9,
+          "substates": 9,
+          "controls": 114,
+          "forms": 2,
+          "functionalities": 13,
+          "workflows": 4,
+          "entities": 4,
+          "business_rules": 0,
+          "api_endpoints": 0,
+          "risk_indicators": 7,
+          "nfr_observations": 3,
+          "coverage_boundaries": 28
+        },
+        "counts_match": true
+      },
+      "phase2": {
+        "saved": true,
+        "plan_id": "p2v5_cf8dc03d74ec",
+        "expected_intents": 50,
+        "readback_intents": 50,
+        "counts_match": true
+      },
+      "phase3_records_saved": 5
+    },
+    "sample_ranking_changes": [
+      [
+        "#4->#1 (score 0.880->0.880, +0.000): Verify item identity & price consistency from inventory_item_cart",
+        "#5->#2 (score 0.879->0.879, +0.000): [Dual-RAG Fused] Authentication Flow & Invalid-Creden + Login or "
+      ],
+      [
+        "ENTERED top-5 at #1 (score=0.858): [Dual-RAG Fused] Accessibility, Skip Links, Focus Man + DOM Query",
+        "#3->#2 (score 0.855->0.855, +0.000): Verify item identity & price consistency from product_catalog to "
+      ],
+      [
+        "#2->#1 (score 0.855->0.855, +0.000): Verify item identity & price consistency from product_catalog to ",
+        "#3->#2 (score 0.855->0.855, +0.000): Verify item identity & price consistency from inventory_product_c"
+      ]
+    ],
+    "viz_summary": {
+      "nodes": 41,
+      "edges": 75
+    }
+  },
+  "quotes_unfamiliar_det": {
+    "run_id": "runv5_207ebdcff3ee",
+    "p1_templates": 20,
+    "p1_functionalities": 20,
+    "iterations": 4,
+    "verdict_counts": {
+      "passed": 3,
+      "validated_defect": 1
+    },
+    "coverage": {
+      "total_scenarios": 39,
+      "attempts": 4,
+      "executed": 4,
+      "exploratory_covered": 0,
+      "verified_behavioral_covered": 4,
+      "confirmed_defects": 1
+    },
+    "runtime_discoveries": 0,
+    "budget": {
+      "browser_actions_executed": 12,
+      "navigations_executed": 5,
+      "execution_attempts": 4,
+      "confirmation_replays": 1,
+      "llm_calls": 0,
+      "setup_ms": 426.64,
+      "steps_ms": 18925.18,
+      "observation_ms": 309.52,
+      "total_ms": 29817.46
+    },
+    "neo4j_status": {
+      "enabled": true,
+      "phase1": {
+        "saved": true,
+        "run_id": "runv5_207ebdcff3ee",
+        "schema_version": "5.3.0",
+        "expected_counts": {
+          "templates": 20,
+          "substates": 20,
+          "controls": 425,
+          "forms": 1,
+          "functionalities": 20,
+          "workflows": 7,
+          "entities": 1,
+          "business_rules": 0,
+          "api_endpoints": 0,
+          "risk_indicators": 4,
+          "nfr_observations": 3,
+          "coverage_boundaries": 83
+        },
+        "readback_counts": {
+          "templates": 20,
+          "substates": 20,
+          "controls": 425,
+          "forms": 1,
+          "functionalities": 20,
+          "workflows": 7,
+          "entities": 1,
+          "business_rules": 0,
+          "api_endpoints": 0,
+          "risk_indicators": 4,
+          "nfr_observations": 3,
+          "coverage_boundaries": 83
+        },
+        "counts_match": true
+      },
+      "phase2": {
+        "saved": true,
+        "plan_id": "p2v5_b4305c9af8ba",
+        "expected_intents": 39,
+        "readback_intents": 39,
+        "counts_match": true
+      },
+      "phase3_records_saved": 3
+    }
+  },
+  "todomvc_det_vs_hybrid": {
+    "deterministic": {
+      "verdicts": {
+        "passed": 3
+      },
+      "llm_calls": 0,
+      "records": [
+        {
+          "title": "[methodology] Output Encoding & Reflected/DOM XSS Resilience (Beni on todos_list",
+          "verdict": "passed",
+          "reason": "Exploratory execution completed with clean technical health (0 HTTP 5xx, 0 uncaught JS errors)."
+        },
+        {
+          "title": "[Dual-RAG Fused] Output Encoding & Reflected/DOM XSS  + Unescaped User Input Rendere on todos_list",
+          "verdict": "passed",
+          "reason": "Behavioral oracle verified (no_xss_execution_escaped_output): 0 executable script/event-handler nodes injected and 0 une"
+        },
+        {
+          "title": "[Dual-RAG Fused] Accessibility, Skip Links, Focus Man + DOM Query Returns Null After on todos_list",
+          "verdict": "passed",
+          "reason": "Behavioral oracle verified (accessible_name_and_focus_invariant): Focused <input> has accessible name 'What needs to be "
+        }
+      ]
+    },
+    "hybrid": {
+      "verdicts": {
+        "passed": 2,
+        "execution_failed": 1
+      },
+      "llm_calls": 0,
+      "records": [
+        {
+          "title": "[methodology] Output Encoding & Reflected/DOM XSS Resilience (Beni on todos_list",
+          "verdict": "passed",
+          "reason": "Exploratory execution completed with clean technical health (0 HTTP 5xx, 0 uncaught JS errors)."
+        },
+        {
+          "title": "[Dual-RAG Fused] Output Encoding & Reflected/DOM XSS  + Unescaped User Input Rendere on todos_list",
+          "verdict": "passed",
+          "reason": "Behavioral oracle verified (no_xss_execution_escaped_output): 0 executable script/event-handler nodes injected and 0 une"
+        },
+        {
+          "title": "Cross-filter state consistency after bulk operations",
+          "verdict": "execution_failed",
+          "reason": "Step 2 (click) failed: Could not resolve locator for 'All' (click)"
+        }
+      ]
+    }
+  },
+  "cross_run_neo4j_memory": {
+    "run1_id": "runv5_2bb08203bd64",
+    "run1_verdicts": {
+      "validated_defect": 1
+    },
+    "run2_id": "runv5_4764d840fdc1",
+    "hydrated_count": 0,
+    "hydrated_sample": [],
+    "order_top_score_without_historical_memory": 0.6889,
+    "run2_top_selected_score_with_historical_memory": 0.6889
+  },
+  "neo4j_cypher_verification": {
+    "connected": true,
+    "run_summaries": {
+      "runv5_b5a385a1561f": {
+        "templates": 9,
+        "functionalities": 13,
+        "controls": 114,
+        "planned_intents": 50,
+        "executions": 5,
+        "validated_defects": 0
+      },
+      "runv5_207ebdcff3ee": {
+        "templates": 20,
+        "functionalities": 20,
+        "controls": 425,
+        "planned_intents": 39,
+        "executions": 4,
+        "validated_defects": 0
+      },
+      "runv5_2bb08203bd64": {
+        "templates": 1,
+        "functionalities": 2,
+        "controls": 2,
+        "planned_intents": 1,
+        "executions": 1,
+        "validated_defects": 0
+      },
+      "runv5_4764d840fdc1": {
+        "templates": 1,
+        "functionalities": 2,
+        "controls": 2,
+        "planned_intents": 5,
+        "executions": 1,
+        "validated_defects": 0
+      }
+    },
+    "traceability_samples": [
+      {
+        "run_id": "runv5_207ebdcff3ee",
+        "functionality": "Quotes to Scrape",
+        "intent": "[Dual-RAG Fused] Authentication Flow & Invalid-Creden + Login or Password Reset Cras on Quotes to Scrape",
+        "kbs": [
+          "hdkb_login_error_leak_07",
+          "tkb_auth_07"
+        ],
+        "verdict": "passed",
+        "confirmed": false
+      },
+      {
+        "run_id": "runv5_207ebdcff3ee",
+        "functionality": "Quotes to Scrape",
+        "intent": "Reject empty submission on Quotes to Scrape (Form 1)",
+        "kbs": [],
+        "verdict": "passed",
+        "confirmed": false
+      },
+      {
+        "run_id": "runv5_207ebdcff3ee",
+        "functionality": "Quotes to Scrape",
+        "intent": "Reject invalid credentials on Quotes to Scrape",
+        "kbs": [],
+        "verdict": "validated_defect",
+        "confirmed": true
+      },
+      {
+        "run_id": "runv5_207ebdcff3ee",
+        "functionality": "Quotes to Scrape",
+        "intent": "[Dual-RAG Fused] WCAG 2.2 Focus Not Obscured, Pointer + DOM Query Returns Null After on Quotes to Scrape",
+        "kbs": [
+          "hdkb_dom_selector_null_27",
+          "tkb_wcag22_focus_target_32"
+        ],
+        "verdict": "passed",
+        "confirmed": false
+      },
+      {
+        "run_id": "runv5_2bb08203bd64",
+        "functionality": "order_submission",
+        "intent": "Verify order submission health",
+        "kbs": [],
+        "verdict": "validated_defect",
+        "confirmed": true
+      },
+      {
+        "run_id": "runv5_4764d840fdc1",
+        "functionality": "order_submission",
+        "intent": "[Dual-RAG Fused] Accessibility, Skip Links, Focus Man + DOM Query Returns Null After on order_submission",
+        "kbs": [
+          "tkb_a11y_26",
+          "hdkb_dom_selector_null_27"
+        ],
+        "verdict": "passed",
+        "confirmed": false
+      },
+      {
+        "run_id": "runv5_b5a385a1561f",
+        "functionality": "inventory_item_cart_ops",
+        "intent": "Verify item identity & price consistency from inventory_item_cart_ops to shopping_cart",
+        "kbs": [],
+        "verdict": "passed",
+        "confirmed": false
+      },
+      {
+        "run_id": "runv5_b5a385a1561f",
+        "functionality": "inventory_product_cart_ops",
+        "intent": "Verify item identity & price consistency from inventory_product_cart_ops to shopping_cart",
+        "kbs": [],
+        "verdict": "inconclusive",
+        "confirmed": false
+      },
+      {
+        "run_id": "runv5_b5a385a1561f",
+        "functionality": "inventory_item_detail",
+        "intent": "[Dual-RAG Fused] Accessibility, Skip Links, Focus Man + DOM Query Returns Null After on inventory_item_detail",
+        "kbs": [
+          "hdkb_dom_selector_null_27",
+          "tkb_a11y_26"
+        ],
+        "verdict": "passed",
+        "confirmed": false
+      },
+      {
+        "run_id": "runv5_b5a385a1561f",
+        "functionality": "home_page",
+        "intent": "Reject empty submission on home_page (Login)",
+        "kbs": [],
+        "verdict": "passed",
+        "confirmed": false
+      }
+    ]
+  }
+}
