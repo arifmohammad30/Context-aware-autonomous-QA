@@ -7,7 +7,7 @@ interface Phase1PageProps {
   onContinuePhase2: (runId: string) => void
 }
 
-type P1Tab = 'functionalities' | 'structure' | 'controls' | 'workflows' | 'entities' | 'apis_risks' | 'audit16'
+type P1Tab = 'functionalities' | 'pages_controls' | 'workflows_data' | 'audit'
 
 export function Phase1Page({ selectedRun, onContinuePhase2 }: Phase1PageProps) {
   const [tab, setTab] = useState<P1Tab>('functionalities')
@@ -35,7 +35,9 @@ export function Phase1Page({ selectedRun, onContinuePhase2 }: Phase1PageProps) {
   if (!selectedRun || !p1) {
     return (
       <div className="card">
-        <div className="empty-state">Select or run a Phase 1 exploration to inspect the 16-category application model.</div>
+        <div className="empty-state">
+          Click <strong>+ New Run</strong> above to explore a web application and build its Phase 1 model.
+        </div>
       </div>
     )
   }
@@ -45,390 +47,342 @@ export function Phase1Page({ selectedRun, onContinuePhase2 }: Phase1PageProps) {
   const substates: any[] = p1.substates || []
   const forms: any[] = p1.forms || []
   const workflows: any[] = p1.workflows || []
-  const transitions: any[] = p1.transitions || []
   const entities: any[] = p1.entities || []
-  const rels: any[] = p1.entity_relationships || []
   const rules: any[] = p1.business_rules || []
   const apis: any[] = p1.api_endpoints || []
   const risks: any[] = p1.risk_indicators || []
-  const nfrs: any[] = p1.non_functional_observations || []
   const boundaries: any[] = p1.coverage_boundaries || []
   const audit16: any[] = p1.knowledge_audit_16 || []
 
   return (
-    <>
-      <div className="card">
-        <div className="card-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-            <Compass size={15} />
-            <h2 className="card-title">Phase 1 Model: {p1.target_url}</h2>
-            <span className="badge">{p1.architecture}</span>
-            <span className="badge">{p1.domain}</span>
-            <span className={`badge ${p1.auth_scope === 'authenticated_verified' ? 'ok' : 'info'}`}>
-              auth: {p1.auth_scope}
-            </span>
-          </div>
-          {!selectedRun.phase2 && (
-            <button className="btn btn-primary btn-sm" onClick={() => onContinuePhase2(selectedRun.run_id)}>
-              <Play size={13} /> Generate Phase 2 Plan
-            </button>
-          )}
+    <section className="card">
+      {/* Unified Header */}
+      <div className="card-header">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+          <Compass size={15} />
+          <h2 className="card-title">{p1.target_url}</h2>
+          <span className="badge">{p1.architecture} · {p1.domain}</span>
+          <span className={`badge ${p1.auth_scope === 'authenticated_verified' ? 'ok' : 'info'}`}>
+            {p1.auth_scope}
+          </span>
         </div>
-        <div className="card-body">
-          <div style={{ marginBottom: 12, color: 'var(--text-secondary)' }}>{p1.summary}</div>
-          <div className="kpi-grid">
-            <div className="kpi-card">
-              <div className="kpi-label">Routes Visited</div>
-              <div className="kpi-value">
-                {cov.routes_visited ?? 0}/{cov.routes_discovered ?? 0}
-              </div>
-              <div className="kpi-sub">
-                {templates.length} templates · {substates.length} substates
-              </div>
-            </div>
-            <div className="kpi-card">
-              <div className="kpi-label">Unique Control Cov</div>
-              <div className="kpi-value">{((cov.unique_control_coverage || 0) * 100).toFixed(1)}%</div>
-              <div className="kpi-sub">
-                {cov.unique_controls_executed ?? 0}/{cov.unique_controls_authorized ?? 0} unique controls
-              </div>
-            </div>
-            <div className="kpi-card">
-              <div className="kpi-label">State-Action Cov</div>
-              <div className="kpi-value">{((cov.state_action_coverage || 0) * 100).toFixed(1)}%</div>
-              <div className="kpi-sub">
-                {cov.actions_succeeded ?? 0}/{cov.actions_attempted ?? 0} actions succeeded
-              </div>
-            </div>
-            <div className="kpi-card">
-              <div className="kpi-label">Domain Knowledge</div>
-              <div className="kpi-value">{p1.functionalities?.length ?? 0} funcs</div>
-              <div className="kpi-sub">
-                {entities.length} entities · {rules.length} rules · {apis.length} APIs
-              </div>
-            </div>
-            <div className="kpi-card">
-              <div className="kpi-label">Workflows & Risks</div>
-              <div className="kpi-value">{workflows.length} wfs</div>
-              <div className="kpi-sub">
-                {risks.length} risks · {boundaries.length} boundaries
-              </div>
-            </div>
-          </div>
+        {!selectedRun.phase2 && (
+          <button className="btn btn-primary btn-sm" onClick={() => onContinuePhase2(selectedRun.run_id)}>
+            <Play size={13} /> Generate Phase 2 Plan
+          </button>
+        )}
+      </div>
+
+      {/* Plain-English Summary */}
+      {p1.summary && (
+        <div style={{ padding: '12px 18px', fontSize: 13.5, color: 'var(--text-secondary)' }}>
+          {p1.summary}
+        </div>
+      )}
+
+      {/* Quiet Inline Metric Strip (Zero Nested Boxes) */}
+      <div className="metric-strip">
+        <div className="metric-item">
+          <span className="metric-label">Routes</span>
+          <span className="metric-val">
+            {cov.routes_visited ?? templates.length}/{cov.routes_discovered ?? templates.length}
+          </span>
+          <span className="metric-hint">{templates.length} templates · {substates.length} states</span>
+        </div>
+        <div className="metric-item">
+          <span className="metric-label">Control Coverage</span>
+          <span className="metric-val">{((cov.unique_control_coverage || 0) * 100).toFixed(1)}%</span>
+          <span className="metric-hint">
+            {cov.unique_controls_executed ?? 0}/{cov.unique_controls_authorized ?? 0} unique
+          </span>
+        </div>
+        <div className="metric-item">
+          <span className="metric-label">Actions</span>
+          <span className="metric-val">
+            {cov.actions_succeeded ?? 0}/{cov.actions_attempted ?? 0}
+          </span>
+          <span className="metric-hint">succeeded</span>
+        </div>
+        <div className="metric-item">
+          <span className="metric-label">Functionalities</span>
+          <span className="metric-val">{p1.functionalities?.length ?? 0}</span>
+          <span className="metric-hint">{workflows.length} workflows</span>
+        </div>
+        <div className="metric-item">
+          <span className="metric-label">Data & APIs</span>
+          <span className="metric-val">{entities.length} entities</span>
+          <span className="metric-hint">{apis.length} APIs · {rules.length} rules</span>
         </div>
       </div>
 
-      <div className="card">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap' }}>
-          <div className="tab-bar" style={{ borderBottom: 'none' }}>
-            {[
-              ['functionalities', `Functionalities (${p1.functionalities?.length ?? 0})`],
-              ['structure', `Templates & States (${templates.length}/${substates.length})`],
-              ['controls', `Controls & Forms (${p1.controls?.length ?? 0}/${forms.length})`],
-              ['workflows', `Workflows & Transitions (${workflows.length}/${transitions.length})`],
-              ['entities', `Entities & Rules (${entities.length}/${rules.length})`],
-              ['apis_risks', `APIs, Risks & Boundaries (${apis.length}/${risks.length}/${boundaries.length})`],
-              ['audit16', `16-Category Audit (${audit16.length})`],
-            ].map(([id, label]) => (
-              <button
-                key={id}
-                className={`tab-btn ${tab === id ? 'active' : ''}`}
-                onClick={() => setTab(id as P1Tab)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          <div style={{ padding: '6px 14px', position: 'relative', width: 250 }}>
-            <Search size={13} style={{ position: 'absolute', left: 23, top: 16, color: 'var(--text-muted)' }} />
+      {/* 4 Clean Single-Line Tabs + Search */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', borderBottom: '1px solid var(--border)', background: 'var(--surface-subtle)' }}>
+        <div className="tab-bar" style={{ borderBottom: 'none', background: 'transparent' }}>
+          {[
+            ['functionalities', `Functionalities (${p1.functionalities?.length ?? 0})`],
+            ['pages_controls', `Pages & Controls (${templates.length} / ${p1.controls?.length ?? 0})`],
+            ['workflows_data', `Workflows & Data (${workflows.length + entities.length + apis.length})`],
+            ['audit', `Coverage & Audit (${audit16.length})`],
+          ].map(([id, label]) => (
+            <button
+              key={id}
+              className={`tab-btn ${tab === id ? 'active' : ''}`}
+              onClick={() => setTab(id as P1Tab)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        {(tab === 'functionalities' || tab === 'pages_controls') && (
+          <div style={{ padding: '6px 14px', position: 'relative', width: 220 }}>
+            <Search size={13} style={{ position: 'absolute', left: 23, top: 15, color: 'var(--text-muted)' }} />
             <input
               className="input"
-              style={{ paddingLeft: 26, height: 30 }}
-              placeholder="Filter items..."
+              style={{ paddingLeft: 26, height: 30, fontSize: 12.5 }}
+              placeholder="Filter…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
           </div>
-        </div>
-        <div style={{ borderTop: '1px solid var(--border)' }}>
-          {tab === 'functionalities' && (
-            <div className="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Functionality</th>
-                    <th>Category</th>
-                    <th>Routes</th>
-                    <th>Status</th>
-                    <th>Description</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {funcs.map((f: any) => (
-                    <tr key={f.functionality_id}>
-                      <td className="mono">{f.name}</td>
-                      <td><span className="badge">{f.category}</span></td>
-                      <td className="mono">{(f.route_patterns || []).join(', ')}</td>
-                      <td>
-                        <span className={`badge ${f.knowledge_status === 'observed' ? 'ok' : f.knowledge_status === 'inferred' ? 'info' : 'warn'}`}>
-                          {f.status} / {f.knowledge_status}
-                        </span>
-                      </td>
-                      <td>{f.description}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
+        )}
+      </div>
 
-          {tab === 'structure' && (
-            <div className="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Template ID</th>
-                    <th>Route Pattern</th>
-                    <th>Primary Heading</th>
-                    <th>Auth</th>
-                    <th>Visits</th>
+      {/* Tab 1: Functionalities */}
+      {tab === 'functionalities' && (
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Functionality</th>
+                <th>Category</th>
+                <th>Routes</th>
+                <th>Status</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              {funcs.length === 0 ? (
+                <tr><td colSpan={5} className="empty-state">No matching functionalities.</td></tr>
+              ) : (
+                funcs.map((f: any) => (
+                  <tr key={f.functionality_id}>
+                    <td className="mono" style={{ fontWeight: 600 }}>{f.name}</td>
+                    <td><span className="badge">{f.category}</span></td>
+                    <td className="mono">{(f.route_patterns || []).join(', ')}</td>
+                    <td>
+                      <span className={`badge ${f.knowledge_status === 'observed' ? 'ok' : f.knowledge_status === 'inferred' ? 'info' : 'warn'}`}>
+                        {f.knowledge_status}
+                      </span>
+                    </td>
+                    <td style={{ color: 'var(--text-secondary)' }}>{f.description}</td>
                   </tr>
-                </thead>
-                <tbody>
-                  {templates.map((t: any) => (
-                    <tr key={t.template_id}>
-                      <td className="mono">{t.template_id}</td>
-                      <td className="mono">{t.route_pattern}</td>
-                      <td>{t.primary_heading || t.title}</td>
-                      <td><span className="badge">{t.auth_state}</span></td>
-                      <td>{t.visit_count}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              {(p1.unvisited_routes || []).length > 0 && (
-                <div style={{ padding: 14, borderTop: '1px solid var(--border)', fontSize: 12.5 }}>
-                  <strong>Unvisited Discovered Routes ({p1.unvisited_routes.length}):</strong>{' '}
-                  <span className="mono">{p1.unvisited_routes.slice(0, 12).join(', ')}</span>
-                </div>
+                ))
               )}
-            </div>
-          )}
+            </tbody>
+          </table>
+        </div>
+      )}
 
-          {tab === 'controls' && (
-            <div className="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Label</th>
-                    <th>Action / Role</th>
-                    <th>Region</th>
-                    <th>Readiness</th>
-                    <th>Risk</th>
-                    <th>Executed</th>
+      {/* Tab 2: Pages & Controls */}
+      {tab === 'pages_controls' && (
+        <div>
+          <div className="sub-heading">Page Templates ({templates.length})</div>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Route Pattern</th>
+                  <th>Heading / Title</th>
+                  <th>Auth State</th>
+                  <th>Visits</th>
+                </tr>
+              </thead>
+              <tbody>
+                {templates.map((t: any) => (
+                  <tr key={t.template_id}>
+                    <td className="mono">{t.route_pattern}</td>
+                    <td>{t.primary_heading || t.title}</td>
+                    <td><span className="badge">{t.auth_state}</span></td>
+                    <td>{t.visit_count}</td>
                   </tr>
-                </thead>
-                <tbody>
-                  {controls.slice(0, 120).map((c: any) => (
-                    <tr key={c.control_id}>
-                      <td>{c.label}</td>
-                      <td className="mono">{c.action_type} · {c.role}</td>
-                      <td><span className="badge">{c.region}</span></td>
-                      <td>
-                        <span className={`badge ${c.readiness_status === 'actionable' ? 'ok' : c.readiness_status === 'disabled' ? 'warn' : 'err'}`}>
-                          {c.readiness_status}
-                        </span>
-                      </td>
-                      <td><span className="badge">{c.mutation_risk}</span></td>
-                      <td>{c.executed ? 'Yes' : 'No'}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
+                ))}
+              </tbody>
+            </table>
+          </div>
 
-          {tab === 'workflows' && (
-            <div className="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Workflow</th>
-                    <th>Status</th>
-                    <th>Route Sequence</th>
-                    <th>Steps</th>
+          <div className="sub-heading">
+            Interactive Controls ({controls.length} shown{forms.length > 0 ? ` · ${forms.length} forms` : ''})
+          </div>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Label</th>
+                  <th>Action / Role</th>
+                  <th>Region</th>
+                  <th>Readiness</th>
+                  <th>Executed</th>
+                </tr>
+              </thead>
+              <tbody>
+                {controls.slice(0, 60).map((c: any) => (
+                  <tr key={c.control_id}>
+                    <td>{c.label || c.control_id}</td>
+                    <td className="mono">{c.action_type} · {c.role}</td>
+                    <td>{c.region}</td>
+                    <td>
+                      <span className={`badge ${c.readiness_status === 'actionable' ? 'ok' : 'warn'}`}>
+                        {c.readiness_status}
+                      </span>
+                    </td>
+                    <td>{c.executed ? <span className="badge ok">Yes</span> : 'No'}</td>
                   </tr>
-                </thead>
-                <tbody>
-                  {workflows.map((w: any) => (
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* Tab 3: Workflows, Entities, Rules & APIs */}
+      {tab === 'workflows_data' && (
+        <div>
+          <div className="sub-heading">Workflows ({workflows.length})</div>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Workflow</th>
+                  <th>Status</th>
+                  <th>Steps</th>
+                  <th>Routes</th>
+                </tr>
+              </thead>
+              <tbody>
+                {workflows.length === 0 ? (
+                  <tr><td colSpan={4} className="empty-state">No multi-step workflows discovered.</td></tr>
+                ) : (
+                  workflows.map((w: any) => (
                     <tr key={w.workflow_id}>
-                      <td className="mono">{w.name}</td>
+                      <td style={{ fontWeight: 500 }}>{w.name}</td>
                       <td>
-                        <span className={`badge ${w.status === 'completed' ? 'ok' : w.status === 'partial' ? 'warn' : 'info'}`}>
-                          {w.status}
-                        </span>
+                        <span className={`badge ${w.status === 'completed' ? 'ok' : 'warn'}`}>{w.status}</span>
                       </td>
-                      <td className="mono">{(w.route_sequence || []).join(' → ')}</td>
-                      <td>{(w.step_summaries || []).slice(0, 4).join(' | ')}</td>
+                      <td>{(w.step_transition_ids || []).length}</td>
+                      <td className="mono">{(w.route_patterns || []).join(' → ')}</td>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
 
-          {tab === 'entities' && (
-            <div className="card-body" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <div className="sub-heading">Domain Entities ({entities.length}) · Business Rules ({rules.length}) · APIs ({apis.length})</div>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>Name / Endpoint</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody>
+                {entities.map((e: any) => (
+                  <tr key={e.entity_id}>
+                    <td><span className="badge info">Entity</span></td>
+                    <td className="mono">{e.name}</td>
+                    <td className="mono">{(e.fields || []).map((f: any) => f.name).join(', ') || '—'}</td>
+                  </tr>
+                ))}
+                {rules.map((r: any) => (
+                  <tr key={r.rule_id}>
+                    <td><span className="badge warn">Rule</span></td>
+                    <td className="mono">{r.rule_kind}</td>
+                    <td>{r.description}</td>
+                  </tr>
+                ))}
+                {apis.map((a: any) => (
+                  <tr key={a.endpoint_id}>
+                    <td><span className="badge ok">API</span></td>
+                    <td className="mono">{a.method} {a.url_pattern}</td>
+                    <td className="mono">Status {(a.observed_statuses || []).join(', ')} ({a.call_count} calls)</td>
+                  </tr>
+                ))}
+                {entities.length === 0 && rules.length === 0 && apis.length === 0 && (
+                  <tr><td colSpan={3} className="empty-state">No entities, business rules, or API endpoints observed.</td></tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* Tab 4: 16-Category Audit & Boundaries */}
+      {tab === 'audit' && (
+        <div>
+          <div className="sub-heading">16-Category Application Knowledge Audit</div>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Status</th>
+                  <th>Count</th>
+                  <th>Summary</th>
+                </tr>
+              </thead>
+              <tbody>
+                {audit16.map((a: any) => (
+                  <tr key={a.category}>
+                    <td className="mono">{a.category}</td>
+                    <td>
+                      <span className={`badge ${a.status === 'observed' ? 'ok' : a.status === 'inferred' ? 'info' : 'warn'}`}>
+                        {a.status}
+                      </span>
+                    </td>
+                    <td className="mono">{a.item_count}</td>
+                    <td style={{ color: 'var(--text-secondary)' }}>{a.summary}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {(risks.length > 0 || boundaries.length > 0) && (
+            <>
+              <div className="sub-heading">Risks ({risks.length}) & Coverage Boundaries ({boundaries.length})</div>
               <div className="table-wrap">
                 <table>
                   <thead>
                     <tr>
-                      <th>Domain Entity</th>
-                      <th>Attributes</th>
-                      <th>Operations</th>
-                      <th>Source</th>
+                      <th>Kind</th>
+                      <th>Route</th>
+                      <th>Detail</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {entities.length === 0 ? (
-                      <tr><td colSpan={4} className="empty-state">No domain entities observed on this application.</td></tr>
-                    ) : (
-                      entities.map((e: any) => (
-                        <tr key={e.entity_id}>
-                          <td className="mono"><strong>{e.name}</strong></td>
-                          <td className="mono">{Object.keys(e.attributes || {}).slice(0, 8).join(', ') || '—'}</td>
-                          <td>{(e.operations || []).join(', ') || '—'}</td>
-                          <td><span className="badge">{e.evidence_source}</span></td>
-                        </tr>
-                      ))
-                    )}
+                    {risks.map((r: any, i: number) => (
+                      <tr key={`r_${i}`}>
+                        <td><span className="badge err">{r.kind}</span></td>
+                        <td className="mono">{r.route_pattern || '—'}</td>
+                        <td>{r.detail}</td>
+                      </tr>
+                    ))}
+                    {boundaries.slice(0, 20).map((b: any, i: number) => (
+                      <tr key={`b_${i}`}>
+                        <td><span className="badge warn">{b.kind}</span></td>
+                        <td className="mono">{b.route_pattern || '—'}</td>
+                        <td>{b.detail}</td>
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
               </div>
-              {rels.length > 0 && (
-                <div>
-                  <strong>Entity Relationships ({rels.length}):</strong>{' '}
-                  {rels.map((r: any) => `${r.source_entity} —[${r.relation_type}]→ ${r.target_entity}`).join(' · ')}
-                </div>
-              )}
-              {rules.length > 0 && (
-                <div className="table-wrap">
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>Business Rule</th>
-                        <th>Kind / Scope</th>
-                        <th>Route</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {rules.map((br: any) => (
-                        <tr key={br.rule_id}>
-                          <td>{br.description}</td>
-                          <td><span className="badge">{br.rule_kind} · {br.scope}</span></td>
-                          <td className="mono">{br.route_pattern}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-            </div>
-          )}
-
-          {tab === 'apis_risks' && (
-            <div className="card-body" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-              <div>
-                <strong>Observed API Endpoints ({apis.length})</strong>
-                <div className="table-wrap" style={{ marginTop: 6 }}>
-                  <table>
-                    <thead>
-                      <tr><th>Method</th><th>Endpoint Pattern</th><th>Status</th><th>Mutating</th></tr>
-                    </thead>
-                    <tbody>
-                      {apis.length === 0 ? (
-                        <tr><td colSpan={4} style={{ color: 'var(--text-muted)' }}>No XHR/Fetch API calls observed (client-side or SSR app).</td></tr>
-                      ) : (
-                        apis.map((ep: any) => (
-                          <tr key={ep.exchange_id}>
-                            <td className="mono">{ep.method}</td>
-                            <td className="mono">{ep.endpoint_pattern}</td>
-                            <td><span className={`badge ${ep.status_code >= 500 ? 'err' : ep.status_code >= 400 ? 'warn' : 'ok'}`}>{ep.status_code}</span></td>
-                            <td>{ep.is_mutating ? 'Yes' : 'No'}</td>
-                          </tr>
-                        ))
-                      )}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              <div>
-                <strong>Risk Indicators ({risks.length}) & NFR Observations ({nfrs.length})</strong>
-                <div className="table-wrap" style={{ marginTop: 6 }}>
-                  <table>
-                    <thead>
-                      <tr><th>Kind</th><th>Severity</th><th>Route</th><th>Description</th></tr>
-                    </thead>
-                    <tbody>
-                      {risks.map((rk: any) => (
-                        <tr key={rk.risk_id}>
-                          <td className="mono">{rk.kind}</td>
-                          <td><span className={`badge ${rk.severity === 'high' ? 'err' : rk.severity === 'medium' ? 'warn' : 'info'}`}>{rk.severity}</span></td>
-                          <td className="mono">{rk.route_pattern}</td>
-                          <td>{rk.description}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              {boundaries.length > 0 && (
-                <div>
-                  <strong>Coverage Boundaries ({boundaries.length})</strong>
-                  <div style={{ marginTop: 6, display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                    {boundaries.slice(0, 16).map((b: any) => (
-                      <span key={b.boundary_id} className="badge warn" title={b.detail}>
-                        {b.kind} ({b.route_pattern})
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
-          {tab === 'audit16' && (
-            <div className="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Modeling Category</th>
-                    <th>Status</th>
-                    <th>Count</th>
-                    <th>Summary</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {audit16.map((a: any, i: number) => (
-                    <tr key={i}>
-                      <td><strong>{a.category}</strong></td>
-                      <td>
-                        <span className={`badge ${a.status === 'observed' ? 'ok' : a.status === 'inferred' ? 'info' : 'warn'}`}>
-                          {a.status}
-                        </span>
-                      </td>
-                      <td>{a.item_count}</td>
-                      <td>{a.summary}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            </>
           )}
         </div>
-      </div>
-    </>
+      )}
+    </section>
   )
 }

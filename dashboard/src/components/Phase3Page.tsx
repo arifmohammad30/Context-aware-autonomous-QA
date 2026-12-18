@@ -43,35 +43,33 @@ export function Phase3Page({ selectedRun, onContinuePhase3 }: Phase3PageProps) {
   const activeTrace = traces[selectedRecordIdx] || null
 
   return (
-    <>
-      <div className="kpi-grid">
-        <div className="kpi-card">
-          <div className="kpi-label">Iterations Completed</div>
-          <div className="kpi-value">{p3.iterations_completed ?? records.length}</div>
-          <div className="kpi-sub">Termination: {p3.termination_reason}</div>
-        </div>
-        <div className="kpi-card">
-          <div className="kpi-label">Passed</div>
-          <div className="kpi-value" style={{ color: 'var(--ok)' }}>{verdicts.passed || 0}</div>
-          <div className="kpi-sub">Verified behavior or exploratory health</div>
-        </div>
-        <div className="kpi-card">
-          <div className="kpi-label">Confirmed Defects (2/2)</div>
-          <div className="kpi-value" style={{ color: 'var(--err)' }}>{verdicts.validated_defect || 0}</div>
-          <div className="kpi-sub">{verdicts.potential_defect || 0} potential (1/2)</div>
-        </div>
-        <div className="kpi-card">
-          <div className="kpi-label">Inconclusive / Failed</div>
-          <div className="kpi-value">{(verdicts.inconclusive || 0) + (verdicts.execution_failed || 0)}</div>
-          <div className="kpi-sub">
-            {verdicts.inconclusive || 0} inconclusive · {verdicts.execution_failed || 0} exec failed
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <div className="card">
+        <div className="metric-strip" style={{ borderTop: 'none', borderBottom: 'none' }}>
+          <div className="metric-item">
+            <span className="metric-label">Executed</span>
+            <span className="metric-val">{p3.iterations_completed ?? records.length}</span>
+            <span className="metric-hint">{p3.termination_reason}</span>
           </div>
-        </div>
-        <div className="kpi-card">
-          <div className="kpi-label">Total Budget Used</div>
-          <div className="kpi-value">{((budget.total_ms || 0) / 1000).toFixed(1)}s</div>
-          <div className="kpi-sub">
-            {budget.browser_actions_executed || 0} actions · {budget.confirmation_replays || 0} replays · {budget.llm_calls || 0} LLM
+          <div className="metric-item">
+            <span className="metric-label">Passed</span>
+            <span className="metric-val" style={{ color: 'var(--ok)' }}>{verdicts.passed || 0}</span>
+            <span className="metric-hint">verified / healthy</span>
+          </div>
+          <div className="metric-item">
+            <span className="metric-label">Confirmed Defects (2/2)</span>
+            <span className="metric-val" style={{ color: 'var(--err)' }}>{verdicts.validated_defect || 0}</span>
+            <span className="metric-hint">{verdicts.potential_defect || 0} potential (1/2)</span>
+          </div>
+          <div className="metric-item">
+            <span className="metric-label">Inconclusive / Failed</span>
+            <span className="metric-val">{(verdicts.inconclusive || 0) + (verdicts.execution_failed || 0)}</span>
+            <span className="metric-hint">{verdicts.inconclusive || 0} inconcl · {verdicts.execution_failed || 0} err</span>
+          </div>
+          <div className="metric-item">
+            <span className="metric-label">Budget</span>
+            <span className="metric-val">{((budget.total_ms || 0) / 1000).toFixed(1)}s</span>
+            <span className="metric-hint">{budget.browser_actions_executed || 0} actions · {budget.confirmation_replays || 0} replays</span>
           </div>
         </div>
       </div>
@@ -218,6 +216,6 @@ export function Phase3Page({ selectedRun, onContinuePhase3 }: Phase3PageProps) {
           </div>
         )}
       </div>
-    </>
+    </div>
   )
 }

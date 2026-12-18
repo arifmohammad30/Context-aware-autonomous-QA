@@ -59,38 +59,33 @@ export function Phase2Page({ selectedRun, onContinuePhase2, onRunSingleIntent }:
   const llmCount = intents.filter((i) => i.generation_source === 'llm_assisted').length
 
   return (
-    <>
-      <div className="kpi-grid">
-        <div className="kpi-card">
-          <div className="kpi-label">Feasible Intents</div>
-          <div className="kpi-value">{intents.length}</div>
-          <div className="kpi-sub">Strategy: {p2.strategy} · Mode: {p2.mode}</div>
+    <div className="card">
+      <div className="metric-strip" style={{ borderTop: 'none' }}>
+        <div className="metric-item">
+          <span className="metric-label">Planned Intents</span>
+          <span className="metric-val">{intents.length}</span>
+          <span className="metric-hint">{p2.strategy} · {p2.mode}</span>
         </div>
-        <div className="kpi-card">
-          <div className="kpi-label">Assertive Oracles</div>
-          <div className="kpi-value">{assertiveCount}</div>
-          <div className="kpi-sub">
-            {intents.length ? `${((assertiveCount / intents.length) * 100).toFixed(1)}%` : '0%'} assertive
-          </div>
+        <div className="metric-item">
+          <span className="metric-label">Assertive Oracles</span>
+          <span className="metric-val">{assertiveCount}</span>
+          <span className="metric-hint">
+            {intents.length ? `${((assertiveCount / intents.length) * 100).toFixed(0)}%` : '0%'} assertive
+          </span>
         </div>
-        <div className="kpi-card">
-          <div className="kpi-label">Dual-RAG Fused</div>
-          <div className="kpi-value">{fusedCount}</div>
-          <div className="kpi-sub">Joint Testing KB + Defect KB</div>
+        <div className="metric-item">
+          <span className="metric-label">Dual-RAG Fused</span>
+          <span className="metric-val">{fusedCount}</span>
+          <span className="metric-hint">{llmCount} LLM · {rejected.length} rejected</span>
         </div>
-        <div className="kpi-card">
-          <div className="kpi-label">Hybrid LLM Scenarios</div>
-          <div className="kpi-value">{llmCount}</div>
-          <div className="kpi-sub">{rejected.length} rejected at validation</div>
-        </div>
-        <div className="kpi-card">
-          <div className="kpi-label">Applicable Cells</div>
-          <div className="kpi-value">{cm.total_applicable_cells ?? 0}</div>
-          <div className="kpi-sub">{cm.total_functionalities ?? 0} functionalities</div>
+        <div className="metric-item">
+          <span className="metric-label">Coverage Matrix</span>
+          <span className="metric-val">{cm.total_applicable_cells ?? 0} cells</span>
+          <span className="metric-hint">{cm.total_functionalities ?? 0} functionalities</span>
         </div>
       </div>
 
-      <div className="card">
+      <div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap' }}>
           <div className="tab-bar" style={{ borderBottom: 'none' }}>
             <button className={`tab-btn ${tab === 'intents' ? 'active' : ''}`} onClick={() => setTab('intents')}>
@@ -339,6 +334,6 @@ export function Phase2Page({ selectedRun, onContinuePhase2, onRunSingleIntent }:
           )}
         </div>
       </div>
-    </>
+    </div>
   )
 }

@@ -52,8 +52,9 @@ export default function App() {
   const [activeJob, setActiveJob] = useState<JobState | null>(null)
   const [globalError, setGlobalError] = useState<string | null>(null)
 
-  // Clean collapsible launcher state (V4.1 style)
-  const [showLauncher, setShowLauncher] = useState<boolean>(() => !localStorage.getItem(LS_RUN))
+  // Clean collapsible launcher state — closed by default once a run exists so screen has ONE focal point
+  const [showLauncher, setShowLauncher] = useState<boolean>(false)
+  const [phase3Tab, setPhase3Tab] = useState<'execution' | 'defects'>('execution')
   const [showAdvanced, setShowAdvanced] = useState(false)
   const [url, setUrl] = useState('http://127.0.0.1:8101')
   const [workflowMode, setWorkflowMode] = useState<WorkflowMode>('phase1_and_2')
@@ -515,8 +516,25 @@ export default function App() {
 
         {view === 'phase3' && (
           <>
-            <Phase3Page selectedRun={selectedRun} onContinuePhase3={handleContinuePhase3} />
-            <DefectCenterPage selectedRun={selectedRun} />
+            <div style={{ display: 'flex', gap: 6 }}>
+              <button
+                className={`btn btn-sm ${phase3Tab === 'execution' ? 'btn-primary' : ''}`}
+                onClick={() => setPhase3Tab('execution')}
+              >
+                Execution Timeline
+              </button>
+              <button
+                className={`btn btn-sm ${phase3Tab === 'defects' ? 'btn-primary' : ''}`}
+                onClick={() => setPhase3Tab('defects')}
+              >
+                Confirmed Defects & Neo4j Memory
+              </button>
+            </div>
+            {phase3Tab === 'execution' ? (
+              <Phase3Page selectedRun={selectedRun} onContinuePhase3={handleContinuePhase3} />
+            ) : (
+              <DefectCenterPage selectedRun={selectedRun} />
+            )}
           </>
         )}
 
