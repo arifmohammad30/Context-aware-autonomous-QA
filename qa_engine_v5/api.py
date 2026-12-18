@@ -5,7 +5,7 @@ from __future__ import annotations
 import pathlib
 from typing import Any, Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
@@ -123,6 +123,7 @@ def create_app(repo_root: pathlib.Path | None = None) -> FastAPI:
             "http://localhost:4173",
             "http://127.0.0.1:4173",
         ],
+        allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
@@ -173,6 +174,17 @@ def create_app(repo_root: pathlib.Path | None = None) -> FastAPI:
         if bundle is None:
             raise HTTPException(status_code=404, detail=f"Run '{run_id}' not found")
         return bundle
+
+    @app.get("/api/v5/jobs/{job_id}/screenshot")
+    def get_job_screenshot(job_id: str) -> Response:
+        frame = job_manager.get_live_frame(job_id)
+        if not frame:
+            raise HTTPException(status_code=404, detail="No live viewport frame available yet")
+        return Response(
+            content=frame,
+            media_type="image/jpeg",
+            headers={"Cache-Control": "no-store, max-age=0"},
+        )
 
     @app.get("/api/v5/runs/{run_id}/graph")
     def get_run_graph(run_id: str) -> dict[str, Any]:

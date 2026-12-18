@@ -90,6 +90,8 @@ class JobState(BaseModel):
     report_id: str | None = None
     partial_artifacts_saved: bool = False
     stage_logs: list[StageLogEntry] = Field(default_factory=list)
+    live_metrics: dict[str, Any] = Field(default_factory=dict)
+    live_frame_seq: int = 0
     neo4j_status: dict[str, Any] = Field(default_factory=dict)
     error: str | None = None
     created_at: str = Field(default_factory=utc_now)
@@ -294,6 +296,10 @@ class JobManagerV5:
         self.catalog = catalog
         self._jobs: dict[str, JobState] = {}
         self._tasks: dict[str, asyncio.Task[Any]] = {}
+        self._live_frames: dict[str, bytes] = {}
+
+    def get_live_frame(self, job_id: str) -> bytes | None:
+        return self._live_frames.get(job_id)
 
     def list_jobs(self) -> list[JobState]:
         return sorted(self._jobs.values(), key=lambda j: j.created_at, reverse=True)
@@ -307,6 +313,19 @@ class JobManagerV5:
     def _log(self, job: JobState, stage: str, message: str) -> None:
         job.current_stage = stage
         job.stage_logs.append(StageLogEntry(stage=stage, message=message))
+        if len(job.stage_logs) > 80:
+            job.stage_logs = job.stage_logs[-80:]
+
+    def _on_progress(self, job: JobState, payload: dict[str, Any]) -> None:
+        frame = payload.pop("frame_jpeg", None)
+        if isinstance(frame, (bytes, bytearray)) and len(frame) > 0:
+            self._live_frames[job.job_id] = bytes(frame)
+            job.live_frame_seq += 1
+        msg = str(payload.pop("message", "") or "")
+        stage = str(payload.pop("stage", job.current_stage) or job.current_stage)
+        job.live_metrics = payload
+        if msg:
+            self._log(job, stage, msg)
 
     def start_job(self, req: JobCreateRequest) -> JobState:
         # Hold credentials only in local closure (NEVER attach to JobState!)
@@ -375,7 +394,10 @@ class JobManagerV5:
                         max_duration_seconds=req.max_p1_duration,
                     ),
                 )
-                model = await WorkflowExplorerV5(p1_cfg).run()
+                model = await WorkflowExplorerV5(
+                    p1_cfg,
+                    progress_callback=lambda payload: self._on_progress(job, payload),
+                ).run()
                 job.run_id = model.run_id
                 p1_path = out_dir / f"{model.run_id}_phase1.json"
                 p1_path.write_text(model.model_dump_json(indent=2), encoding="utf-8")

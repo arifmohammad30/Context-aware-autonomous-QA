@@ -101,6 +101,19 @@ export interface JobState {
   report_id: string | null
   partial_artifacts_saved: boolean
   stage_logs: StageLogEntry[]
+  live_metrics?: {
+    current_url?: string
+    actions_attempted?: number
+    max_actions?: number
+    templates?: number
+    substates?: number
+    controls?: number
+    routes_visited?: number
+    routes_discovered?: number
+    apis?: number
+    elapsed_seconds?: number
+  }
+  live_frame_seq?: number
   neo4j_status: Record<string, unknown>
   error: string | null
   created_at: string

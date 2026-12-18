@@ -51,4 +51,6 @@ export const api = {
     apiJson<JobState>(`/api/v5/jobs/${encodeURIComponent(jobId)}/cancel`, {
       method: 'POST',
     }),
+  jobScreenshotUrl: (jobId: string, seq: number) =>
+    `${API_BASE}/api/v5/jobs/${encodeURIComponent(jobId)}/screenshot?seq=${seq}`,
 }

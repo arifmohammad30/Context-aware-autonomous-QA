@@ -9,7 +9,7 @@ import { Phase2Page } from './components/Phase2Page'
 import { Phase3Page } from './components/Phase3Page'
 import { RunHistoryPage } from './components/RunHistoryPage'
 import { SettingsPage } from './components/SettingsPage'
-import { Sidebar } from './components/Sidebar'
+import { TopNav } from './components/TopNav'
 import type {
   HealthResponse,
   JobCreateRequest,
@@ -21,21 +21,8 @@ import type {
   SavedRunSummary,
 } from './types'
 
-const SECTION_TITLES: Record<NavSection, string> = {
-  overview: 'Overview',
-  phase1: 'Application Understanding — Phase 1',
-  phase2: 'Testing Intelligence — Phase 2',
-  phase3: 'Execution & Validation — Phase 3',
-  defects: 'Defect Center',
-  graph: 'Knowledge Graph',
-  kb: 'Knowledge Bases',
-  history: 'Run History',
-  settings: 'Settings & System Health',
-}
-
 export default function App() {
   const [activeNav, setActiveNav] = useState<NavSection>('overview')
-  const [collapsed, setCollapsed] = useState(false)
   const [theme, setTheme] = useState<'light' | 'dark'>('light')
 
   const [health, setHealth] = useState<HealthResponse | null>(null)
@@ -75,8 +62,8 @@ export default function App() {
       setKb(kbData)
       setGlobalError(null)
       if (!selectedRun && rList.length > 0) {
-        // Prefer a run that already has Phase 2/3 data so all tabs show rich real evidence immediately
-        const richest = rList.find((r) => r.has_phase3 && r.has_phase2) || rList.find((r) => r.has_phase2) || rList[0]
+        const latestLive = rList.find((r) => r.origin_kind === 'live_run')
+        const richest = latestLive || rList.find((r) => r.has_phase3 && r.has_phase2) || rList[0]
         await loadRun(richest.run_id)
       }
     } catch (err: any) {
@@ -89,7 +76,7 @@ export default function App() {
     refreshAll()
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Poll active running job
+  // Poll active running job every 750ms for smooth live viewport + action feed
   useEffect(() => {
     if (!activeJob || !['queued', 'running', 'cancelling'].includes(activeJob.status)) {
       return
@@ -110,7 +97,7 @@ export default function App() {
       } catch {
         // ignore transient poll errors
       }
-    }, 1000)
+    }, 750)
     return () => window.clearInterval(timer)
   }, [activeJob, loadRun])
 
@@ -185,99 +172,82 @@ export default function App() {
   }
 
   return (
-    <div className="app-shell">
-      <Sidebar
+    <div className="workspace-shell">
+      <TopNav
         active={activeNav}
         onSelect={setActiveNav}
-        collapsed={collapsed}
-        onToggleCollapse={() => setCollapsed((c) => !c)}
         theme={theme}
         onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
         neo4j={neo4j}
         backendOnline={health?.status === 'ok'}
+        runs={runs}
+        selectedRun={selectedRun}
+        activeJob={activeJob}
+        onSelectRun={loadRun}
       />
 
-      <div className="main-col">
-        <header className="topbar">
-          <div className="topbar-title">
-            <span>{SECTION_TITLES[activeNav]}</span>
-            {selectedRun && (
-              <span className="badge mono" style={{ fontWeight: 500 }}>
-                {selectedRun.run_id}
-              </span>
-            )}
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            {activeJob && ['queued', 'running', 'cancelling'].includes(activeJob.status) && (
-              <span className="badge info">Job running: {activeJob.current_stage}</span>
-            )}
-            <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>QA-Engine v5.3.0</span>
-          </div>
-        </header>
+      <main className="workspace-main">
+        {globalError && <div className="banner-err">{globalError}</div>}
 
-        <main className="content">
-          {globalError && <div className="banner-err">{globalError}</div>}
+        {activeNav === 'overview' && (
+          <OverviewPage
+            runs={runs}
+            selectedRun={selectedRun}
+            activeJob={activeJob}
+            neo4j={neo4j}
+            launching={launching}
+            onLaunch={handleLaunch}
+            onCancel={handleCancel}
+            onSelectRun={loadRun}
+            onNavigate={setActiveNav}
+          />
+        )}
 
-          {activeNav === 'overview' && (
-            <OverviewPage
-              runs={runs}
-              selectedRun={selectedRun}
-              activeJob={activeJob}
-              neo4j={neo4j}
-              launching={launching}
-              onLaunch={handleLaunch}
-              onCancel={handleCancel}
-              onSelectRun={loadRun}
-              onNavigate={setActiveNav}
-            />
-          )}
+        {activeNav === 'phase1' && (
+          <Phase1Page selectedRun={selectedRun} onContinuePhase2={handleContinuePhase2} />
+        )}
 
-          {activeNav === 'phase1' && (
-            <Phase1Page selectedRun={selectedRun} onContinuePhase2={handleContinuePhase2} />
-          )}
+        {activeNav === 'phase2' && (
+          <Phase2Page
+            selectedRun={selectedRun}
+            onContinuePhase2={handleContinuePhase2}
+            onRunSingleIntent={handleRunSingleIntent}
+          />
+        )}
 
-          {activeNav === 'phase2' && (
-            <Phase2Page
-              selectedRun={selectedRun}
-              onContinuePhase2={handleContinuePhase2}
-              onRunSingleIntent={handleRunSingleIntent}
-            />
-          )}
+        {activeNav === 'phase3' && (
+          <Phase3Page selectedRun={selectedRun} onContinuePhase3={handleContinuePhase3} />
+        )}
 
-          {activeNav === 'phase3' && (
-            <Phase3Page selectedRun={selectedRun} onContinuePhase3={handleContinuePhase3} />
-          )}
+        {activeNav === 'defects' && <DefectCenterPage selectedRun={selectedRun} />}
 
-          {activeNav === 'defects' && <DefectCenterPage selectedRun={selectedRun} />}
+        {activeNav === 'graph' && <KnowledgeGraphPage selectedRun={selectedRun} neo4j={neo4j} />}
 
-          {activeNav === 'graph' && <KnowledgeGraphPage selectedRun={selectedRun} neo4j={neo4j} />}
+        {activeNav === 'kb' && <KnowledgeBasesPage kb={kb} />}
 
-          {activeNav === 'kb' && <KnowledgeBasesPage kb={kb} />}
+        {activeNav === 'history' && (
+          <RunHistoryPage
+            runs={runs}
+            selectedRunId={selectedRun?.run_id || null}
+            onSelectRun={(rid) => {
+              loadRun(rid)
+              setActiveNav('phase1')
+            }}
+            onContinuePhase2={handleContinuePhase2}
+          />
+        )}
 
-          {activeNav === 'history' && (
-            <RunHistoryPage
-              runs={runs}
-              selectedRunId={selectedRun?.run_id || null}
-              onSelectRun={(rid) => {
-                loadRun(rid)
-                setActiveNav('overview')
-              }}
-              onContinuePhase2={handleContinuePhase2}
-            />
-          )}
-
-          {activeNav === 'settings' && (
-            <SettingsPage
-              health={health}
-              neo4j={neo4j}
-              kb={kb}
-              theme={theme}
-              onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
-              onRefresh={refreshAll}
-            />
-          )}
-        </main>
-      </div>
+        {activeNav === 'settings' && (
+          <SettingsPage
+            health={health}
+            neo4j={neo4j}
+            kb={kb}
+            theme={theme}
+            onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+            onRefresh={refreshAll}
+          />
+        )}
+      </main>
     </div>
   )
 }
