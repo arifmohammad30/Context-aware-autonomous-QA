@@ -29,3 +29,7 @@ neo4j_logs/
 Thumbs.db
 .vscode/
 .idea/
+
+# Frontend Dashboard
+dashboard/node_modules/
+dashboard/dist/
