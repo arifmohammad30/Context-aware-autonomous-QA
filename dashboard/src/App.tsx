@@ -1,6 +1,12 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { api } from './api'
+import { DefectCenterPage } from './components/DefectCenterPage'
+import { KnowledgeBasesPage } from './components/KnowledgeBasesPage'
+import { KnowledgeGraphPage } from './components/KnowledgeGraphPage'
 import { OverviewPage } from './components/OverviewPage'
+import { Phase1Page } from './components/Phase1Page'
+import { Phase2Page } from './components/Phase2Page'
+import { Phase3Page } from './components/Phase3Page'
 import { RunHistoryPage } from './components/RunHistoryPage'
 import { SettingsPage } from './components/SettingsPage'
 import { Sidebar } from './components/Sidebar'
@@ -69,7 +75,9 @@ export default function App() {
       setKb(kbData)
       setGlobalError(null)
       if (!selectedRun && rList.length > 0) {
-        await loadRun(rList[0].run_id)
+        // Prefer a run that already has Phase 2/3 data so all tabs show rich real evidence immediately
+        const richest = rList.find((r) => r.has_phase3 && r.has_phase2) || rList.find((r) => r.has_phase2) || rList[0]
+        await loadRun(richest.run_id)
       }
     } catch (err: any) {
       setHealth(null)
@@ -139,23 +147,41 @@ export default function App() {
     })
   }
 
-  function renderBatchPlaceholder(title: string, batchLabel: string, liveSummary: string) {
-    return (
-      <div className="card">
-        <div className="card-header">
-          <h2 className="card-title">{title}</h2>
-          <span className="badge info">Scheduled for {batchLabel}</span>
-        </div>
-        <div className="card-body">
-          <p style={{ marginTop: 0, color: 'var(--text-secondary)' }}>{liveSummary}</p>
-          <p style={{ marginBottom: 0, fontSize: 12.5, color: 'var(--text-muted)' }}>
-            UI Batch 1 establishes the backend API, background job lifecycle, saved-run catalog, Neo4j health
-            integration, design system, and Overview/Launcher workflow. Dedicated deep-dive visualizers for this view
-            will be implemented in {batchLabel}.
-          </p>
-        </div>
-      </div>
-    )
+  async function handleContinuePhase3(runId: string) {
+    setActiveNav('overview')
+    await handleLaunch({
+      workflow_mode: 'phase3_from_saved',
+      saved_run_id: runId,
+      mode: 'deterministic',
+      strategy: 'adaptive',
+      max_p1_actions: 30,
+      max_p1_duration: 60,
+      max_p3_iterations: 4,
+      max_p3_duration: 90,
+      allow_active_security: false,
+      persist_neo4j: false,
+      use_historical_memory: false,
+      headless: true,
+    })
+  }
+
+  async function handleRunSingleIntent(runId: string, intentId: string) {
+    setActiveNav('overview')
+    await handleLaunch({
+      workflow_mode: 'single_intent',
+      saved_run_id: runId,
+      intent_id: intentId,
+      mode: 'deterministic',
+      strategy: 'adaptive',
+      max_p1_actions: 30,
+      max_p1_duration: 60,
+      max_p3_iterations: 1,
+      max_p3_duration: 60,
+      allow_active_security: false,
+      persist_neo4j: false,
+      use_historical_memory: false,
+      headless: true,
+    })
   }
 
   return (
@@ -183,9 +209,7 @@ export default function App() {
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             {activeJob && ['queued', 'running', 'cancelling'].includes(activeJob.status) && (
-              <span className="badge info">
-                Job running: {activeJob.current_stage}
-              </span>
+              <span className="badge info">Job running: {activeJob.current_stage}</span>
             )}
             <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>QA-Engine v5.3.0</span>
           </div>
@@ -207,6 +231,28 @@ export default function App() {
               onNavigate={setActiveNav}
             />
           )}
+
+          {activeNav === 'phase1' && (
+            <Phase1Page selectedRun={selectedRun} onContinuePhase2={handleContinuePhase2} />
+          )}
+
+          {activeNav === 'phase2' && (
+            <Phase2Page
+              selectedRun={selectedRun}
+              onContinuePhase2={handleContinuePhase2}
+              onRunSingleIntent={handleRunSingleIntent}
+            />
+          )}
+
+          {activeNav === 'phase3' && (
+            <Phase3Page selectedRun={selectedRun} onContinuePhase3={handleContinuePhase3} />
+          )}
+
+          {activeNav === 'defects' && <DefectCenterPage selectedRun={selectedRun} />}
+
+          {activeNav === 'graph' && <KnowledgeGraphPage selectedRun={selectedRun} neo4j={neo4j} />}
+
+          {activeNav === 'kb' && <KnowledgeBasesPage kb={kb} />}
 
           {activeNav === 'history' && (
             <RunHistoryPage
@@ -230,56 +276,6 @@ export default function App() {
               onRefresh={refreshAll}
             />
           )}
-
-          {activeNav === 'phase1' &&
-            renderBatchPlaceholder(
-              'Application Understanding — Phase 1',
-              'UI Batch 2',
-              selectedRun
-                ? `Loaded Phase 1 model ${selectedRun.run_id} (${selectedRun.phase1?.templates?.length ?? 0} templates, ${selectedRun.phase1?.functionalities?.length ?? 0} functionalities, ${selectedRun.phase1?.controls?.length ?? 0} controls, ${selectedRun.phase1?.entities?.length ?? 0} entities).`
-                : 'Select or launch a run to inspect its 16-category application model.',
-            )}
-
-          {activeNav === 'phase2' &&
-            renderBatchPlaceholder(
-              'Testing Intelligence — Phase 2',
-              'UI Batch 2',
-              selectedRun?.phase2
-                ? `Loaded Phase 2 plan ${selectedRun.phase2.plan_id} (${selectedRun.phase2.ranked_intents?.length ?? 0} ranked intents, strategy=${selectedRun.phase2.strategy}).`
-                : 'No Phase 2 plan generated for the selected run yet. Launch Phase 2 from Overview or Run History.',
-            )}
-
-          {activeNav === 'phase3' &&
-            renderBatchPlaceholder(
-              'Execution & Validation — Phase 3',
-              'UI Batch 3',
-              selectedRun?.phase3
-                ? `Loaded Phase 3 closed-loop report ${selectedRun.phase3.report_id} (${selectedRun.phase3.iterations_completed} iterations).`
-                : 'No Phase 3 execution report for the selected run yet.',
-            )}
-
-          {activeNav === 'defects' &&
-            renderBatchPlaceholder(
-              'Defect Center',
-              'UI Batch 3',
-              'Displays confirmed 2/2 validated defects and potential defects with fault signatures, attribution, and reproduction steps.',
-            )}
-
-          {activeNav === 'graph' &&
-            renderBatchPlaceholder(
-              'Interactive Knowledge Graph',
-              'UI Batch 2',
-              `Backend graph projection endpoint (/api/v5/runs/{run_id}/graph) and Neo4j live status (${neo4j?.connected ? 'Connected' : 'Offline'}) are active and ready for the interactive graph viewer.`,
-            )}
-
-          {activeNav === 'kb' &&
-            renderBatchPlaceholder(
-              'Knowledge Bases (Dual-RAG)',
-              'UI Batch 3',
-              kb
-                ? `Connected to live backend KB endpoint: ${kb.testing_kb_count} Testing KB methodologies and ${kb.defect_kb_count} Historical Defect KB entries loaded.`
-                : 'Loading live Knowledge Base counts from backend...',
-            )}
         </main>
       </div>
     </div>

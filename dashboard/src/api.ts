@@ -32,8 +32,13 @@ async function apiJson<T>(path: string, init?: RequestInit): Promise<T> {
 export const api = {
   health: () => apiJson<HealthResponse>('/api/v5/health'),
   neo4jStatus: () => apiJson<Neo4jStatus>('/api/v5/neo4j/status'),
+  neo4jDefects: () => apiJson<{ connected: boolean; defects: Record<string, any>[] }>('/api/v5/neo4j/defects'),
   listRuns: () => apiJson<SavedRunSummary[]>('/api/v5/runs'),
   getRun: (runId: string) => apiJson<RunBundle>(`/api/v5/runs/${encodeURIComponent(runId)}`),
+  getRunGraph: (runId: string) =>
+    apiJson<{ schema_version: string; summary: { nodes: number; edges: number }; nodes: any[]; edges: any[] }>(
+      `/api/v5/runs/${encodeURIComponent(runId)}/graph`,
+    ),
   getKnowledgeBases: () => apiJson<KnowledgeBaseResponse>('/api/v5/kb'),
   listJobs: () => apiJson<JobState[]>('/api/v5/jobs'),
   getJob: (jobId: string) => apiJson<JobState>(`/api/v5/jobs/${encodeURIComponent(jobId)}`),

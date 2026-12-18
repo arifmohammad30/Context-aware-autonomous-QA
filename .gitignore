@@ -33,3 +33,4 @@ Thumbs.db
 # Frontend Dashboard
 dashboard/node_modules/
 dashboard/dist/
+*.tsbuildinfo
